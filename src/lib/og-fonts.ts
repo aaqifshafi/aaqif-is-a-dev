@@ -17,10 +17,10 @@ export async function loadOgFonts() {
 
 // Shared design tokens (dark theme)
 export const OG = {
-  BG:      "#0e0e0e",
-  PRIMARY: "#ffffff",
-  MUTED:   "#c4c7c8",
-  SUBTLE:  "#444748",
+  BG:      "#0c0c0b",
+  PRIMARY: "#f5f1ea",
+  MUTED:   "#b8b2a8",
+  SUBTLE:  "#46433e",
   GRID:    "rgba(255,255,255,0.035)",
   SAFE:    72,
   W:       1200,

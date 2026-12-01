@@ -197,12 +197,12 @@ export function CommandMenu({ className }: CommandMenuProps) {
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
         className={cn(
-          "group flex cursor-pointer items-center gap-2 border border-outline-variant bg-surface p-2.5 text-outline transition-[color,border-color,transform] duration-150 ease-snappy hover:border-outline hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:px-3 md:py-1.5",
+          "group flex cursor-pointer items-center gap-2 border border-outline-variant bg-surface p-2.5 text-outline transition-[color,border-color,scale,translate] duration-150 ease-snappy hover:border-border-strong hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:px-3 md:py-1.5",
           className,
         )}
       >
         <IconSearch aria-hidden className="size-4" />
-        <span aria-hidden className="hidden font-technical text-[10px] md:inline">
+        <span aria-hidden className="hidden font-technical text-[11px] md:inline">
           Search...
         </span>
         <span aria-hidden className="ml-4 hidden items-center gap-0.5 md:flex">

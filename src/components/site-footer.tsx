@@ -17,7 +17,7 @@ const underline =
 
 export function SiteFooter() {
   return (
-    <footer className="w-full">
+    <footer className="w-full pb-[env(safe-area-inset-bottom)]">
       <GridDivider />
 
       {/* Inspired by */}

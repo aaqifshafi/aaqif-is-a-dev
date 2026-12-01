@@ -102,7 +102,7 @@ export function WorkVideo({ video, label, priority, className }: WorkVideoProps)
         className={cn(
           "absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full",
           "border border-border bg-background/80 text-primary backdrop-blur-sm",
-          "transition-[opacity,transform] duration-150 ease-snappy active:scale-[0.97]",
+          "transition-[opacity,scale,translate] duration-150 ease-snappy active:scale-[0.97]",
           "focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           // Touch screens can't hover, so keep it visible there; reveal on hover elsewhere.
           // It also stays visible whenever the video is paused, so "Play" is never hidden.

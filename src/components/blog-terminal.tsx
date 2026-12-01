@@ -139,11 +139,11 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
       >
         <div aria-hidden className="flex items-center gap-2 border-b border-border bg-surface-container-low px-4 py-2.5">
           <span className="flex gap-1.5">
-            <span className="size-2 rounded-full bg-outline/60" />
-            <span className="size-2 rounded-full bg-outline/40" />
-            <span className="size-2 rounded-full bg-outline/30" />
+            <span className="size-2 rounded-full bg-border-strong/60" />
+            <span className="size-2 rounded-full bg-border-strong/40" />
+            <span className="size-2 rounded-full bg-border-strong/30" />
           </span>
-          <span className="ml-1 font-technical text-[10px] text-outline">~/blog — zsh</span>
+          <span className="ml-1 font-technical text-[11px] text-outline">~/blog — zsh</span>
         </div>
 
         <div className="space-y-4 p-6 font-technical text-[11px] leading-relaxed text-on-surface-variant sm:p-8">
@@ -181,7 +181,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
               aria-label="Back to home"
               onClick={() => play("page-exit")}
               tabIndex={finished ? 0 : -1}
-              className="group/cd inline-flex items-center gap-1 rounded-sm text-on-surface outline-none transition-[color,transform] duration-150 ease-snappy hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:scale-[0.97]"
+              className="group/cd inline-flex items-center gap-1 rounded-sm text-on-surface outline-none transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:scale-[0.97]"
             >
               <span aria-hidden>{SECOND_COMMAND.slice(0, shown2)}</span>
               <TerminalCaret state={caretFor(2)} />

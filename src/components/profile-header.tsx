@@ -2,6 +2,7 @@ import { IconClock, IconMapPin } from "@tabler/icons-react";
 import { AvailabilityBadge } from "@/components/availability-badge";
 import { AvatarImage } from "@/components/avatar-image";
 import { CopyEmail } from "@/components/copy-email";
+import { CurrentlyBuilding } from "@/components/currently-building";
 import { GridColumn } from "@/components/grid-frame";
 import { LiveClock } from "@/components/live-clock";
 import { Reveal } from "@/components/reveal";
@@ -46,22 +47,25 @@ export function ProfileHeader() {
             available={profile.available}
             className="text-[11px]"
           />
-          <span className="text-outline">·</span>
+          {/* Separators only where the row fits on one line; on a phone it wraps
+              and a trailing dot would dangle at the end of the first line. */}
+          <span aria-hidden className="hidden text-outline sm:inline">·</span>
           <span className="inline-flex items-center gap-1.5 text-on-surface-variant">
             <IconMapPin className="size-3 shrink-0" aria-hidden />
             {profile.location}
           </span>
-          <span className="text-outline">·</span>
+          <span aria-hidden className="hidden text-outline sm:inline">·</span>
           <span className="inline-flex items-center gap-1.5 text-on-surface-variant">
             <IconClock className="size-3 shrink-0" aria-hidden />
             <LiveClock timeZone={profile.timezone} />
           </span>
         </Reveal>
 
-        <Reveal immediate delay={bootDelay.heroTagline}>
-          <p className="max-w-[60ch] text-pretty text-base leading-relaxed text-on-surface-variant sm:text-lg">
+        <Reveal immediate delay={bootDelay.heroTagline} className="flex flex-col gap-3">
+          <p className="text-[13px] leading-[1.8] text-pretty text-on-surface-variant sm:text-sm">
             {profile.tagline}
           </p>
+          <CurrentlyBuilding />
         </Reveal>
 
         <Reveal

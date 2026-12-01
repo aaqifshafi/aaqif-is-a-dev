@@ -26,12 +26,16 @@ otherwise unchanged, calm layout.
 
 ## 2. Color & roles
 
-Near-monochrome with **two semantic colors**. Light and dark both first-class.
+Near-monochrome on **warm neutrals** (stone, not zinc) with **two semantic colors**. Light and dark
+both first-class. The warm base is deliberate: brand-colored chips and logos glow on it instead of
+clashing with a cold blue-grey.
 
 - **Background / surface ramp:** `--background` → `--surface` → `--surface-container` give depth
-  by tonal layering plus 1px `--border` lines. Dark base `#0e0e0e`; light base `#fbfbfa`.
-- **Text:** `--primary` (headings/active), `--on-surface` (body), `--on-surface-variant`
-  (secondary, ≤65ch), `--outline` (mono meta). Verify body ≥4.5:1 in both themes.
+  by tonal layering plus 1px `--border` lines. Dark base `#0c0c0b`; light base `#faf8f4` (paper).
+- **Text (three steps, no more):** `--primary` (headings/active; warm off-white `#f5f1ea`, never pure `#fff`), `--on-surface` (body), `--on-surface-variant`
+  (secondary, ≤65ch), `--outline` (mono meta: dates, tags, issuers, kickers; ≥4.5:1 in
+  both themes). Hover/focus borders use `--border-strong`, one step up from `--border`, never
+  `--outline`, so meta text can stay legible without brightening every border.
 - **Blue — `--accent-blue` `#0070f3`:** the single *interactive/marker* accent — section `//`
   kickers, focus rings, the certifications check, links. <5% of surface.
 - **Emerald — `#10b981`:** the *live-status* color only — availability dot, the active-job dot.
@@ -39,17 +43,22 @@ Near-monochrome with **two semantic colors**. Light and dark both first-class.
 - **Heatmap ramp:** `--heat-0…4` (less → more). Tech-stack glyphs may carry incidental brand tints
   at ≤14px; those are glyph colors, not palette.
 
-## 3. Typography — the Geist superfamily
+## 3. Typography — Geist Mono + Geist Pixel
 
-Loaded via the official `geist` npm package (self-hosted, zero layout shift). One family, three roles:
+Loaded via the official `geist` npm package (self-hosted, zero layout shift). **One text voice:**
+everything set as text is Geist Mono; Geist Pixel is the display face. Geist Sans is retired from the
+UI (it survives only in the generated OG images). `--font-body` and `--font-sans` both point at mono, so
+nothing can fall back to a system face.
 
-- **Display / body — Geist Sans:** headings `text-xl`–`3xl`, semibold, `tracking-tight`,
-  `text-balance`. Body 16px+, `leading-relaxed`, `text-pretty`, measure ≤65ch.
-- **Technical — Geist Mono (`font-technical`):** the small layer — `//` kickers, metadata, dates,
-  tags, nav, footer, the live clock (with `tabular-nums`). Sizes 10–12px.
-- **Signature — Geist Pixel Square (`font-pixel`):** used **sparingly, ≥16px** — the `AQ`
-  wordmark (nav + avatar) and the hero name (through the `TextScramble` decode). Never at 9–11px.
-- **Banned:** Inter; serifs; system-font display fallbacks; any family outside the Geist superfamily.
+- **Mono scale, three steps:** `11px` meta (kickers, status line, dates, tags, nav, pills, issuers) ·
+  `12px` UI and secondary prose (tech chips, card blurbs, cert titles, the title line) · `13px → 14px`
+  lead prose (hero bio, contact intro), `leading-[1.8]`. Keycaps may sit at 10px; nothing else does.
+  Adjacent 1px steps (10/11/12/13/14 at once) are banned: they read as inconsistency, not hierarchy.
+- **Inline brand chips** in running text are `12px` mono in a `20px` pill (`h-5`), `align-middle`, a
+  10% wash of the brand color with a per-theme ink; they sit inside the line, never on top of it.
+- **Signature — Geist Pixel Square (`font-pixel`):** used **sparingly, ≥16px** — the `AQ` wordmark,
+  the hero name, section titles, case-study and card names. Never at 9–11px.
+- **Banned:** Inter; serifs; system-font fallbacks; any family outside Geist Mono / Geist Pixel in UI.
 
 ## 4. Layout
 

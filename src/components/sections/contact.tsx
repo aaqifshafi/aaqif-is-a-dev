@@ -19,10 +19,12 @@ import { cn } from "@/lib/utils";
 const initial: ContactState = { status: "idle" };
 
 const fieldLabel =
-  "font-technical text-[10px] uppercase tracking-widest text-outline";
+  "font-technical text-[11px] uppercase tracking-widest text-outline";
 
+// 16px on touch screens: iOS zooms the page into any smaller input and never
+// zooms back out. Mouse users keep the 12px mono.
 const inputClass =
-  "font-technical text-xs placeholder:text-outline/40 focus-visible:border-b-outline";
+  "font-technical text-xs placeholder:text-outline focus-visible:border-b-border-strong pointer-coarse:text-base";
 
 export function Contact() {
   const [state, action, isPending] = useActionState(sendContactMessage, initial);
@@ -106,6 +108,9 @@ export function Contact() {
                   placeholder="you@example.com"
                   required
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   {...typeSound}
                   className={inputClass}
                 />
@@ -142,7 +147,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-technical text-xs text-on-surface-variant transition-[color,border-color,opacity] hover:border-outline hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-technical text-xs text-on-surface-variant transition-[color,border-color,opacity,scale,translate] duration-150 ease-snappy hover:border-border-strong hover:text-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <MorphIcon
                 name={isPending ? "loader" : "send"}
