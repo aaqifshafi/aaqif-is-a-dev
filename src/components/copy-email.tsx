@@ -31,7 +31,7 @@ export function CopyEmail({ email, className }: CopyEmailProps) {
       onClick={copy}
       aria-label={copied ? "Email copied" : `Copy email address ${email}`}
       className={cn(
-        "group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-technical text-[11px] text-on-surface-variant transition-[color,border-color,transform] duration-150 ease-snappy hover:border-outline hover:text-primary active:scale-[0.97]",
+        "group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-technical text-[11px] text-on-surface-variant transition-[color,border-color,scale,translate] duration-150 ease-snappy hover:border-border-strong hover:text-primary active:scale-[0.97]",
         className,
       )}
     >

@@ -23,7 +23,7 @@ function WorkCard({ project }: { project: WorkProject }) {
 
   return (
     <Reveal>
-      <article className="group relative overflow-hidden rounded-xl border border-border bg-surface/40 transition-colors hover:border-outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
+      <article className="group relative overflow-hidden rounded-xl border border-border bg-surface/40 transition-[background-color,border-color,scale] duration-200 ease-snappy hover:border-border-strong hover:bg-surface has-[a:active]:scale-[0.99] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
         <WorkMedia project={project} className="border-b border-border" />
 
         <div className="flex flex-col gap-3 p-5 sm:p-6">
@@ -32,7 +32,7 @@ function WorkCard({ project }: { project: WorkProject }) {
               <WorkLogoTile icon={project.icon} />
               <div className="flex flex-col gap-0.5">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-pixel text-sm text-primary">
+                  <h3 className="font-pixel text-base text-primary">
                     <Link
                       href={href}
                       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
@@ -50,7 +50,7 @@ function WorkCard({ project }: { project: WorkProject }) {
                   {project.active && <ActiveBadge />}
                 </div>
                 <span className="font-technical text-[11px] text-outline">
-                  {project.role} · {project.period}
+                  {project.role} · <span className="whitespace-nowrap">{project.period}</span>
                 </span>
               </div>
             </div>
@@ -60,7 +60,7 @@ function WorkCard({ project }: { project: WorkProject }) {
             />
           </div>
 
-          <p className="font-technical text-xs leading-relaxed text-on-surface-variant">
+          <p className="font-technical text-xs leading-relaxed text-pretty text-on-surface-variant">
             {project.blurb}
           </p>
 

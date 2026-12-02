@@ -32,6 +32,7 @@
   --color-surface-variant: var(--surface-variant);
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
+  --color-border-strong: var(--border-strong);
   --color-on-surface: var(--on-surface);
   --color-on-surface-variant: var(--on-surface-variant);
   --color-accent-blue: var(--accent-blue);
@@ -65,13 +66,24 @@
 
   /* fonts — one family: Geist Sans (display/body), Geist Mono (technical),
      Geist Pixel (signature/personality layer, used sparingly at >=16px) */
-  --font-sans: var(--font-geist-sans);
-  --font-heading: var(--font-geist-sans);
-  --font-headline: var(--font-geist-sans);
-  --font-body: var(--font-geist-sans);
+  /* One voice (DESIGN.md §3): Geist Mono for everything set as text, Geist
+     Pixel for display. `sans` aliases mono so nothing falls back to a system face. */
+  --font-sans: var(--font-geist-mono);
+  --font-heading: var(--font-geist-mono);
+  --font-headline: var(--font-geist-mono);
+  --font-body: var(--font-geist-mono);
   --font-mono: var(--font-geist-mono);
   --font-technical: var(--font-geist-mono);
   --font-pixel: var(--font-geist-pixel-square);
+
+  /* brand chips in the bio: tint is the brand's own color, ink is a
+     contrast-checked text color per theme */
+  --color-brand-designfolio: var(--brand-designfolio);
+  --color-brand-designfolio-ink: var(--brand-designfolio-ink);
+  --color-brand-pob: var(--brand-pob-fg);
+  --color-brand-pob-ink: var(--brand-pob-ink);
+  --color-brand-tapaway: var(--brand-tapaway-fg);
+  --color-brand-tapaway-ink: var(--brand-tapaway-ink);
 
   /* shared motion easing (DESIGN.md §7) */
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -116,60 +128,63 @@
 
 /* LIGHT — "Paper Blueprint" (extension; the Stitch design is dark-only) */
 :root {
-  --background: #fbfbfa;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #0a0a0a;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --background: #faf8f4;
+  --foreground: #1c1a17;
+  --card: #fffdf9;
+  --card-foreground: #1c1a17;
+  --popover: #fffdf9;
+  --popover-foreground: #1c1a17;
+  --primary: #141210;
+  --primary-foreground: #faf8f4;
+  --secondary: #f3f0ea;
+  --secondary-foreground: #1c1a17;
+  --muted: #f3f0ea;
+  --muted-foreground: #57524b;
+  --accent: #f3f0ea;
+  --accent-foreground: #1c1a17;
   --destructive: #b91c1c;
-  --border: #e4e4e7;
-  --input: #d4d4d8;
+  --border: #e6e2da;
+  --input: #d6d1c7;
+  /* hover / focus border: one step up from --border */
+  --border-strong: #a8a296;
   --ring: #0070f3;
 
-  --surface: #ffffff;
-  --surface-container: #f4f4f5;
-  --surface-container-low: #f7f7f8;
-  --surface-variant: #e4e4e7;
-  --outline: #a1a1aa;
-  --outline-variant: #e4e4e7;
-  --on-surface: #18181b;
-  --on-surface-variant: #52525b;
+  --surface: #fffdf9;
+  --surface-container: #f3f0ea;
+  --surface-container-low: #f6f4ef;
+  --surface-variant: #e6e2da;
+  /* mono meta text: 4.8:1 on the page */
+  --outline: #736d65;
+  --outline-variant: #e6e2da;
+  --on-surface: #1c1a17;
+  --on-surface-variant: #57524b;
   --accent-blue: #0070f3;
-  --grid-line: #dedddb;
-  --grid-hatch: #e4e4e0;
-  --grid-node: #b5b4b0;
+  --grid-line: #e0dcd4;
+  --grid-hatch: #e7e3db;
+  --grid-node: #b8b2a6;
 
-  --heat-0: #e4e4e7;
-  --heat-1: #a1a1aa;
-  --heat-2: #71717a;
-  --heat-3: #3f3f46;
-  --heat-4: #0a0a0a;
+  --heat-0: #e6e2da;
+  --heat-1: #a8a296;
+  --heat-2: #736d65;
+  --heat-3: #46413a;
+  --heat-4: #141210;
 
   --radius: 0.625rem;
 
-  --sidebar: #fbfbfa;
-  --sidebar-foreground: #18181b;
-  --sidebar-primary: #0a0a0a;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: #e4e4e7;
+  --sidebar: #faf8f4;
+  --sidebar-foreground: #1c1a17;
+  --sidebar-primary: #141210;
+  --sidebar-primary-foreground: #faf8f4;
+  --sidebar-accent: #f3f0ea;
+  --sidebar-accent-foreground: #1c1a17;
+  --sidebar-border: #e6e2da;
   --sidebar-ring: #0070f3;
 
-  --chart-1: #0a0a0a;
-  --chart-2: #3f3f46;
-  --chart-3: #71717a;
-  --chart-4: #a1a1aa;
-  --chart-5: #d4d4d8;
+  --chart-1: #141210;
+  --chart-2: #46413a;
+  --chart-3: #736d65;
+  --chart-4: #a8a296;
+  --chart-5: #d6d1c7;
 
   /* brand marks — the real colors the work logos bloom into on card hover.
      Taken from each product's own app icon; identical in both themes. */
@@ -179,64 +194,77 @@
   --brand-tapaway-fg: #d3f500;
   --brand-gistr-bg: #c2fe3c;
   --brand-gistr-fg: #232323;
+  --brand-designfolio: #ff553e;
+
+  /* readable brand text on the light page */
+  --brand-designfolio-ink: #c2341f;
+  --brand-pob-ink: #9a5b00;
+  --brand-tapaway-ink: #4d6b00;
 }
 
 /* DARK — Monolith Engine (the canonical Stitch design, default theme) */
 .dark {
-  --background: #0e0e0e;
-  --foreground: #e2e2e2;
-  --card: #131313;
-  --card-foreground: #e2e2e2;
-  --popover: #161616;
-  --popover-foreground: #e2e2e2;
-  --primary: #ffffff;
-  --primary-foreground: #0e0e0e;
-  --secondary: #1f1f1f;
-  --secondary-foreground: #e2e2e2;
-  --muted: #1b1b1b;
-  --muted-foreground: #c4c7c8;
-  --accent: #1f1f1f;
-  --accent-foreground: #ffffff;
+  --background: #0c0c0b;
+  --foreground: #ebe6df;
+  --card: #141412;
+  --card-foreground: #ebe6df;
+  --popover: #171614;
+  --popover-foreground: #ebe6df;
+  --primary: #f5f1ea;
+  --primary-foreground: #0c0c0b;
+  --secondary: #1e1d1b;
+  --secondary-foreground: #ebe6df;
+  --muted: #1a1917;
+  --muted-foreground: #b8b2a8;
+  --accent: #1e1d1b;
+  --accent-foreground: #f5f1ea;
   --destructive: #ffb4ab;
-  --border: #222222;
-  --input: #353535;
+  --border: #252420;
+  --input: #34322f;
+  --border-strong: #46433e;
   --ring: #0070f3;
 
-  --surface: #131313;
-  --surface-container: #1f1f1f;
-  --surface-container-low: #1b1b1b;
-  --surface-variant: #353535;
-  --outline: #444748;
-  --outline-variant: #222222;
-  --on-surface: #e2e2e2;
-  --on-surface-variant: #c4c7c8;
+  --surface: #141412;
+  --surface-container: #1e1d1b;
+  --surface-container-low: #1a1917;
+  --surface-variant: #34322f;
+  /* mono meta text: 5.4:1 on the page */
+  --outline: #8c867d;
+  --outline-variant: #252420;
+  --on-surface: #ebe6df;
+  --on-surface-variant: #b8b2a8;
   --accent-blue: #0070f3;
-  --grid-line: #2a2a2a;
-  --grid-hatch: #202020;
-  --grid-node: #4d4d4d;
+  --grid-line: #2a2926;
+  --grid-hatch: #201f1d;
+  --grid-node: #4e4b46;
 
-  --heat-0: #1a1a1a;
-  --heat-1: #353535;
-  --heat-2: #636565;
-  --heat-3: #8e9192;
-  --heat-4: #ffffff;
+  --heat-0: #1a1917;
+  --heat-1: #34322f;
+  --heat-2: #64605a;
+  --heat-3: #928c83;
+  --heat-4: #f5f1ea;
 
   --radius: 0.625rem;
 
-  --sidebar: #0e0e0e;
-  --sidebar-foreground: #e2e2e2;
-  --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #0e0e0e;
-  --sidebar-accent: #1f1f1f;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #222222;
+  --sidebar: #0c0c0b;
+  --sidebar-foreground: #ebe6df;
+  --sidebar-primary: #f5f1ea;
+  --sidebar-primary-foreground: #0c0c0b;
+  --sidebar-accent: #1e1d1b;
+  --sidebar-accent-foreground: #f5f1ea;
+  --sidebar-border: #252420;
   --sidebar-ring: #0070f3;
 
-  --chart-1: #ffffff;
-  --chart-2: #8e9192;
-  --chart-3: #636565;
-  --chart-4: #444748;
-  --chart-5: #353535;
+  --chart-1: #f5f1ea;
+  --chart-2: #928c83;
+  --chart-3: #64605a;
+  --chart-4: #46433e;
+  --chart-5: #34322f;
+
+  /* readable brand text on the dark page */
+  --brand-designfolio-ink: #ff8a78;
+  --brand-pob-ink: #ffc152;
+  --brand-tapaway-ink: #dcf55a;
 }
 
 @layer base {
@@ -244,9 +272,28 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans;
+    @apply font-body;
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    /* native feel on phones: no grey flash on tap (every control has its own
+       :active state instead), no font inflation in landscape */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Taps fire immediately (no double-tap-zoom wait). Controls don't select
+     their label or pop the callout on long-press; body text stays selectable. */
+  a,
+  button,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   body {
     @apply font-body antialiased min-h-dvh bg-background text-foreground;

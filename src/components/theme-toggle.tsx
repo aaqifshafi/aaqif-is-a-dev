@@ -39,7 +39,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
       onClick={toggle}
       className={cn(
-        "flex size-8 items-center justify-center text-on-surface-variant transition-[color,transform] duration-150 ease-snappy hover:text-primary active:scale-90",
+        "flex size-8 items-center justify-center text-on-surface-variant transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary active:scale-90",
         className,
       )}
     >

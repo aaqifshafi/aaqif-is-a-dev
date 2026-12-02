@@ -22,6 +22,8 @@ export const profile = {
   bookingUrl: "https://cal.com/aaqifshafi/quick-chat-with-aaqif",
   /** Cal.com event slug (`user/event`) used by the in-page booking embed. */
   calLink: "aaqifshafi/quick-chat-with-aaqif",
+  /** Work slugs named in the hero's "Currently building" line, in order. */
+  currently: ["people-of-bengaluru", "tapaway"],
   tagline:
     "I ship products that work — APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir.",
 } as const;

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
-import { GeistSans } from "geist/font/sans";
 import { CloudflareAnalytics } from "@/components/cloudflare-analytics";
 import { GridRails } from "@/components/grid-frame";
 import { MotionProvider } from "@/components/motion-provider";
 import { SoundProvider } from "@/components/sound-provider";
+import { ThemeColorSync } from "@/components/theme-color-sync";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Edge-to-edge on phones (`viewportFit: cover`, content padded back with
+ * `env(safe-area-inset-*)`), the keyboard resizes the layout on Android like
+ * it does on iOS, and the status bar starts in the default (dark) page color;
+ * `ThemeColorSync` keeps it in step when the theme is toggled. Zoom stays on.
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#0c0c0b",
+  colorScheme: "dark light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,10 +58,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        GeistSans.variable,
         GeistMono.variable,
         GeistPixelSquare.variable,
-        "font-sans",
+        "font-body",
       )}
       suppressHydrationWarning
     >
@@ -59,6 +73,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <ThemeColorSync />
           <MotionProvider>
             <TooltipProvider>{children}</TooltipProvider>
           </MotionProvider>

@@ -7,7 +7,7 @@ type TechChipProps = { icon: TechIcon; name: string; url?: string };
 
 function TechChip({ icon: Icon, name, url }: TechChipProps) {
   const className =
-    "flex items-center gap-1.5 rounded-md border border-border bg-surface/60 px-2.5 py-1.5 font-technical text-xs text-on-surface-variant transition-colors hover:border-outline hover:text-primary";
+    "flex items-center gap-1.5 rounded-md border border-border bg-surface/60 px-2.5 py-1.5 font-technical text-xs text-on-surface-variant transition-[color,border-color,scale] duration-150 ease-snappy hover:border-border-strong hover:text-primary active:scale-[0.97]";
 
   if (url) {
     return (
