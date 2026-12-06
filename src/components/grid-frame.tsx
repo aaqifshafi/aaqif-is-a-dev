@@ -26,17 +26,20 @@ export function GridColumn({ children, className }: GridColumnProps) {
  * One element spanning the document, not a border per block: a dashed border
  * restarts its phase on every element, stuttering at each section seam. It
  * lives in `<body>` rather than being `fixed` so its width tracks the content
- * width, clear of the scrollbar. `z-[45]` puts it over the sticky nav (`z-40`)
- * but under dialogs (`z-50`).
+ * width, clear of the scrollbar. `z-[45]` puts it over the page and the
+ * floating dock (`z-40`) but under dialogs (`z-50`).
  *
  * Below `md:` the column is full-bleed, so the rails land flush on the
  * viewport edges and frame the screen itself.
+ *
+ * They start where the sky scene ends and fade in and out at both ends, so
+ * the frame holds the content without cutting through the illustration.
  */
 export function GridRails() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-y-0 right-0 left-0 z-[45] mx-auto w-full max-w-2xl"
+      className="pointer-events-none absolute top-(--sky-h) right-0 bottom-0 left-0 z-[45] mx-auto w-full max-w-2xl [mask-image:linear-gradient(to_bottom,transparent,#000_4rem,#000_calc(100%-4rem),transparent)]"
     >
       <span className="bg-rail absolute inset-y-0 left-0 w-px" />
       <span className="bg-rail absolute inset-y-0 right-0 w-px" />

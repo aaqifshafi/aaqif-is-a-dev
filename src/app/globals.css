@@ -101,6 +101,36 @@
     }
   }
 
+  /* ⌘K palette opened by click: it settles 4px down into place from 97%
+     as its scrim fades in, and leaves a little faster than it came. Opened
+     from the keyboard, it appears and goes without either. */
+  --animate-palette-in: palette-in 200ms var(--ease-snappy) both;
+  --animate-palette-out: palette-out 150ms var(--ease-snappy) both;
+  --animate-scrim-in: scrim-in 200ms var(--ease-snappy) both;
+  --animate-scrim-out: scrim-out 150ms var(--ease-snappy) both;
+  @keyframes palette-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+  @keyframes palette-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes scrim-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   /* radius scale (shadcn convention) — soft, modern rounding */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -280,6 +310,11 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
+  /* Vaul pins the body while a sheet is open (iOS) and scrolls back to the
+     reading position on close: that restore must land at once, not glide. */
+  html:has([data-vaul-drawer]) {
+    scroll-behavior: auto;
+  }
 
   /* Taps fire immediately (no double-tap-zoom wait). Controls don't select
      their label or pop the callout on long-press; body text stays selectable. */
@@ -294,6 +329,13 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+  /* Tailwind v4 leaves buttons on the default arrow, and every control here
+     should read as clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
   body {
     @apply font-body antialiased min-h-dvh bg-background text-foreground;
@@ -341,19 +383,26 @@
     animation-fill-mode: both;
     z-index: -1;
   }
+  /* The new theme grows as a soft-edged circle from --reveal-x/y (set by
+     setThemeWithTransition: the control that was clicked, or the middle of
+     the screen). Size and position animate together, so the circle's centre
+     stays on the origin while it grows to --reveal-size. */
   ::view-transition-new(root) {
     mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="20" cy="20" r="18" fill="white" filter="url(%23blur)"/></svg>')
-      center / 0 no-repeat;
-    animation: scale 1s;
+      var(--reveal-x, 50vw) var(--reveal-y, 50vh) / 0 no-repeat;
+    animation: theme-reveal 1s;
     animation-fill-mode: both;
   }
   .dark::view-transition-new(root) {
-    animation: scale 1s;
+    animation: theme-reveal 1s;
     animation-fill-mode: both;
   }
-  @keyframes scale {
+  @keyframes theme-reveal {
     to {
-      mask-size: 200vmax;
+      mask-size: var(--reveal-size, 200vmax);
+      mask-position:
+        calc(var(--reveal-x, 50vw) - var(--reveal-size, 200vmax) / 2)
+        calc(var(--reveal-y, 50vh) - var(--reveal-size, 200vmax) / 2);
     }
   }
 }
@@ -401,4 +450,161 @@
     var(--grid-line) 0 var(--rail-dash),
     transparent var(--rail-dash) calc(var(--rail-dash) + var(--rail-gap))
   );
+}
+
+/* ===========================================================================
+   SKY — the header scene (see `SkyScene`)
+
+   The scene opens every page; the profile row overlaps its bottom edge and the
+   grid rails start where it ends. Its layers are painted once, then moved only
+   by the compositor: they sink at different rates as the page scrolls (far
+   layers lag, so the moon sets behind the ridges), and stars, clouds and the
+   odd shooting star move on plain CSS animations. Under reduced motion the
+   parallax is off and the global rule ends every loop on a still frame.
+   =========================================================================== */
+:root {
+  --sky-h: 9.5rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --sky-h: 12rem;
+  }
+}
+
+/* Parallax depth: set --depth (0 = moves with the page, 1 = pinned). */
+@utility sky-depth {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: sky-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--sky-h);
+    }
+  }
+}
+@keyframes sky-depth {
+  to {
+    translate: 0 calc(var(--sky-h) * var(--depth, 0));
+  }
+}
+
+/* Two star layers breathing out of phase; set --twinkle for the period. */
+@utility sky-twinkle {
+  animation: sky-twinkle var(--twinkle, 6s) ease-in-out infinite;
+}
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* Clouds on a strip two scenes wide: sliding half its width wraps seamlessly. */
+@utility sky-drift {
+  animation: sky-drift 180s linear infinite;
+}
+@keyframes sky-drift {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* A shooting star: half a second of travel, then a long quiet stretch. The
+   travel follows the streak's own slope (21 dots down per 61 across). */
+@utility sky-meteor {
+  opacity: 0;
+  animation: sky-meteor 14s linear 4s infinite;
+}
+@keyframes sky-meteor {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  4.5% {
+    opacity: 0;
+    translate: -9rem 3.1rem;
+  }
+  100% {
+    opacity: 0;
+    translate: -9rem 3.1rem;
+  }
+}
+
+/* ===========================================================================
+   LIQUID GLASS — the floating control dock
+
+   Frosted rather than glossy: a mostly opaque fill over a soft blur, a quiet
+   rim lit from the top left, and only a hint of sheen on the upper half.
+   Needs a positioned element (the rim and sheen are absolutely placed
+   pseudo-elements).
+   =========================================================================== */
+:root {
+  --glass-fill: rgb(255 255 255 / 0.74);
+  --glass-fill-hover: rgb(28 26 23 / 0.05);
+  --glass-edge-top: rgb(255 255 255 / 0.6);
+  --glass-edge-bottom: rgb(28 26 23 / 0.04);
+  --glass-rim: linear-gradient(140deg, rgb(255 255 255 / 0.8), rgb(28 26 23 / 0.07) 40%, rgb(28 26 23 / 0.07) 70%, rgb(255 255 255 / 0.45));
+  --glass-sheen: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 10px 30px -14px rgb(60 50 30 / 0.28), 0 2px 6px -3px rgb(60 50 30 / 0.14);
+}
+.dark {
+  --glass-fill: rgb(30 29 27 / 0.74);
+  --glass-fill-hover: rgb(255 255 255 / 0.07);
+  --glass-edge-top: rgb(255 255 255 / 0.09);
+  --glass-edge-bottom: rgb(255 255 255 / 0.02);
+  --glass-rim: linear-gradient(140deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.04) 70%, rgb(255 255 255 / 0.12));
+  --glass-sheen: rgb(255 255 255 / 0.035);
+  --glass-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.5);
+}
+
+@utility glass {
+  isolation: isolate;
+  background-color: var(--glass-fill);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge-top),
+    inset 0 -1px 0 0 var(--glass-edge-bottom),
+    var(--glass-shadow);
+  /* rim: a 1px gradient border, cut out of a full-size layer with a mask */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-rim);
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  /* sheen: light pooling on the upper half */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 50%;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, var(--glass-sheen), transparent);
+    pointer-events: none;
+  }
+}
+
+/* ===========================================================================
+   SCRIM — the dim between the page and a sheet or dialog
+
+   A plain dim, no blur: the page stays legible behind (as with macOS
+   Spotlight), and opening costs no full-page backdrop repaint.
+   =========================================================================== */
+:root {
+  --scrim: rgb(28 26 23 / 0.14);
+}
+.dark {
+  --scrim: rgb(0 0 0 / 0.5);
 }

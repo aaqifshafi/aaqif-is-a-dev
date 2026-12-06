@@ -2,7 +2,6 @@ import type {
   Book,
   Certification,
   ManifestItem,
-  NavLink,
   SocialLink,
   TechItem,
   WorkProject,
@@ -15,6 +14,11 @@ export const profile = {
   handle: "@aaqifshafi",
   title: "Full-Stack Product Engineer",
   photo: "/avatar.png",
+  /**
+   * The same portrait by daylight, for the light theme (`AvatarImage` swaps
+   * them with the theme). Null until there is one: both themes show `photo`.
+   */
+  photoLight: null,
   location: "Kashmir, India",
   timezone: "Asia/Kolkata",
   available: true,
@@ -28,10 +32,16 @@ export const profile = {
     "I ship products that work — APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir.",
 } as const;
 
-export const navLinks: NavLink[] = [
-  { label: "Work", href: "/#work" },
-  { label: "Blog", href: "/blog" },
-];
+/** The "Hire me" block in the contact section. */
+export const hire = {
+  heading: "Have something to build?",
+  intro: "Here's what working with me looks like.",
+  offer: [
+    "Products built end to end, from the API to the last pixel",
+    "Interfaces that feel fast and native on every screen",
+    "Updates every weekday, on IST (GMT+5:30)",
+  ],
+} as const;
 
 export const manifest: ManifestItem[] = [
   { sigil: "~", value: "Kashmir, IN" },
@@ -436,8 +446,11 @@ export const techStack: TechItem[] = [
   { name: "Git", icon: "git", url: "https://git-scm.com" },
   { name: "GitHub", icon: "github", url: "https://github.com" },
   { name: "VS Code", icon: "vscode", url: "https://code.visualstudio.com" },
+  { name: "Zed", icon: "zed", url: "https://zed.dev" },
   { name: "Claude Code", icon: "claude", url: "https://claude.ai/code" },
   { name: "Cursor", icon: "cursor", url: "https://cursor.com" },
+  { name: "T3 Code", icon: "t3code", url: "https://t3.codes" },
+  { name: "Rex", icon: "rex", url: "https://www.superlogical.com/rex" },
 ];
 
 export const certifications: Certification[] = [
@@ -446,6 +459,7 @@ export const certifications: Certification[] = [
     title: "Next.js SEO Fundamentals",
     issuer: "Vercel / Next.js",
     year: "2025",
+    image: "/assets/certs/nextjs-seo-fundamentals.webp",
     href: "https://drive.google.com/file/d/1QnKTYRylaU_hvi4cxWBSsIY_oVMZbPxP/view?usp=sharing",
   },
   {
@@ -453,6 +467,7 @@ export const certifications: Certification[] = [
     title: "Full Stack Open Source Cohort 1",
     issuer: "100xDevs · Harkirat Singh",
     year: "2023",
+    image: "/assets/certs/100xdevs-cohort-1.webp",
     href: "https://drive.google.com/file/d/1Ls-Kw9siarPSzPG2vizPKc5byEdNH8HJ/view?usp=sharing",
   },
   {
@@ -460,6 +475,7 @@ export const certifications: Certification[] = [
     title: "Python with Data Science & Machine Learning",
     issuer: "NIELIT",
     year: "2023",
+    image: "/assets/certs/nielit-python-data-science.webp",
     href: "https://drive.google.com/file/d/1bOFZB5rkoPfTDTKLq293EGGKmNRY_LeB/view?usp=drive_link",
   },
   {
@@ -467,6 +483,7 @@ export const certifications: Certification[] = [
     title: "Responsive Web Design",
     issuer: "freeCodeCamp",
     year: "2023",
+    image: "/assets/certs/freecodecamp-responsive-web-design.webp",
     href: "https://www.freecodecamp.org/certification/aaqifshafi/responsive-web-design",
   },
   {
@@ -474,6 +491,7 @@ export const certifications: Certification[] = [
     title: "The Complete 2023 Web Development Bootcamp",
     issuer: "Udemy",
     year: "2023",
+    image: "/assets/certs/udemy-web-development-bootcamp.webp",
     href: "https://www.udemy.com/certificate/UC-5cc6a295-a354-4817-b93b-aca290fbc7d5/",
   },
   {
@@ -481,6 +499,7 @@ export const certifications: Certification[] = [
     title: "HTML, CSS, and Javascript for Web Developers",
     issuer: "Johns Hopkins University",
     year: "2022",
+    image: "/assets/certs/johns-hopkins-html-css-javascript.webp",
     href: "https://www.coursera.org/account/accomplishments/verify/DYPGW6U9ZE3B?utm_product=course",
   },
   {
@@ -488,6 +507,7 @@ export const certifications: Certification[] = [
     title: "Fundamentals of Digital Marketing",
     issuer: "Google Digital Garage",
     year: "2021",
+    image: "/assets/certs/google-digital-marketing.webp",
     href: "https://drive.google.com/file/d/1U6spOmhYWtZVDSOHw9nYe4XEsrQ3g3CM/view?usp=drive_link",
   },
 ];

@@ -126,6 +126,15 @@ export const CursorIcon = ({ className }: IconProps) => (
   />
 );
 
+export const T3CodeIcon = ({ className }: IconProps) => (
+  <img
+    src="/assets/brandlogos/t3code.png"
+    className={className}
+    alt=""
+    aria-hidden="true"
+  />
+);
+
 export const BunIcon = ({ className }: IconProps) => (
   <img
     src="/assets/brandlogos/bun.svg"
@@ -148,4 +157,22 @@ export const RedisIcon = ({ className }: IconProps) => (
     <rect x="2" y="10" width="20" height="4" rx="2" />
     <rect x="2" y="16" width="20" height="4" rx="2" />
   </svg>
+);
+
+export const ZedIcon = ({ className }: IconProps) => (
+  <img
+    src="/assets/brandlogos/zed.png"
+    className={className}
+    alt=""
+    aria-hidden="true"
+  />
+);
+
+export const RexIcon = ({ className }: IconProps) => (
+  <img
+    src="/assets/brandlogos/rex.png"
+    className={className}
+    alt=""
+    aria-hidden="true"
+  />
 );

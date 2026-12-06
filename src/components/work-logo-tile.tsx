@@ -4,8 +4,23 @@ import type { ExperienceIcon } from "@/types/portfolio";
 
 export type WorkLogoTileProps = {
   icon: ExperienceIcon;
+  /**
+   * What brings the color in: hovering (or focusing) the enclosing `.group`
+   * card, or the ⌘K palette row it sits in becoming the selected one.
+   */
+  bloomOn?: "hover" | "selected";
   className?: string;
 };
+
+/**
+ * Card hover is a slow bloom (1s in, 0.5s out) so it never lingers; a
+ * palette row is passed through fast by the arrow keys, so there it's quick.
+ */
+const bloom = {
+  hover:
+    "transition-opacity duration-500 ease-[ease] group-hover:opacity-100 group-hover:duration-1000 group-has-[a:focus-visible]:opacity-100",
+  selected: "transition-opacity duration-150 ease-snappy group-data-selected/command-item:opacity-100",
+} as const;
 
 /**
  * A work card's company mark. Muted (monochrome) at rest; when the enclosing
@@ -16,12 +31,14 @@ export type WorkLogoTileProps = {
  * quicker out (0.5s) so it never lingers. Opacity-only, so it stays cheap; the
  * global reduced-motion rule makes it an instant swap.
  */
-export function WorkLogoTile({ icon, className }: WorkLogoTileProps) {
+export function WorkLogoTile({ icon, bloomOn = "hover", className }: WorkLogoTileProps) {
   const Icon = workIcons[icon];
   const brandLogo = workBrandLogos[icon];
 
-  const colorLayer =
-    "absolute -inset-px flex items-center justify-center rounded-[inherit] opacity-0 transition-opacity duration-500 ease-[ease] group-hover:opacity-100 group-hover:duration-1000 group-has-[a:focus-visible]:opacity-100";
+  const colorLayer = cn(
+    "absolute -inset-px flex items-center justify-center rounded-[inherit] opacity-0",
+    bloom[bloomOn],
+  );
 
   if (brandLogo) {
     const { Logo, tileClassName } = brandLogo;

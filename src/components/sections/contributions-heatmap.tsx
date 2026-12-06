@@ -14,8 +14,13 @@ export function ContributionsHeatmap() {
   const contributions = getCachedContributions(GITHUB_USERNAME);
 
   return (
-    <SectionShell id="contributions" kicker="activity" title="Contributions">
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface/40 p-5 sm:p-6">
+    <SectionShell
+      id="contributions"
+      kicker="activity"
+      title="Contributions"
+      contentClassName="py-6 sm:py-8"
+    >
+      <div className="overflow-x-auto rounded-xl border border-border bg-surface/40 p-3 sm:p-4">
         <Suspense fallback={<GitHubContributionsFallback />}>
           <GitHubContributions
             contributions={contributions}

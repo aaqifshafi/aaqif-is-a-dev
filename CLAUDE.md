@@ -4,6 +4,8 @@ This file gives Claude Code persistent guidance for working in this repository. 
 
 ## Project overview
 
+Before building or changing UI, read `DESIGN.md`.
+
 This is **aaqif.is-a.dev** — a personal portfolio website. It is built with Next.js, styled with shadcn/ui and Tailwind CSS v4, and aims to be a clean, fully componentized codebase with one consistent styling system and tasteful, purposeful motion. Designs come from an external design tool and are rebuilt here as typed, componentized React (see the separate implementation plan).
 
 ## Stack

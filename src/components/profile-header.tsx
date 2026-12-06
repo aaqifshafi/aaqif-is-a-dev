@@ -15,13 +15,15 @@ import { profile, socialLinks } from "@/lib/portfolio-data";
 export function ProfileHeader() {
   return (
     <header>
-      <GridColumn className="flex flex-col gap-6 py-14 sm:py-20">
-        <Reveal
-          immediate
-          delay={bootDelay.profile}
-          className="flex items-center gap-4"
-        >
-          <AvatarImage photo={profile.photo} name={profile.name} />
+      {/* The photo overlaps the sky's bottom edge; the dock floats on its right. */}
+      <GridColumn className="flex flex-col gap-6 pb-14 sm:pb-20">
+        <Reveal immediate delay={bootDelay.profile} className="flex flex-col gap-4">
+          <AvatarImage
+            photo={profile.photo}
+            photoLight={profile.photoLight}
+            name={profile.name}
+            className="-mt-8 ring-4 ring-background sm:-mt-[2.375rem]"
+          />
           <div className="flex flex-col gap-0.5">
             <TextScramble
               as="h1"

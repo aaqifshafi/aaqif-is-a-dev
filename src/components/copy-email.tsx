@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { MorphIcon } from "@/components/morph-icon";
-import { play } from "@/lib/sound";
+import { useCopy } from "@/hooks/use-copy";
 import { cn } from "@/lib/utils";
 
 export type CopyEmailProps = {
@@ -12,18 +11,7 @@ export type CopyEmailProps = {
 
 /** Pill button that copies the email to the clipboard with a check-mark swap. */
 export function CopyEmail({ email, className }: CopyEmailProps) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      play("success");
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // clipboard unavailable — silently ignore
-    }
-  };
+  const { copied, copy } = useCopy(email);
 
   return (
     <button

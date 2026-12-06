@@ -22,7 +22,7 @@ import {
   IconTerminal,
 } from "@tabler/icons-react";
 
-import { BunIcon, ClaudeIcon, CursorIcon, RedisIcon } from "@/components/icons/custom-icons";
+import { BunIcon, ClaudeIcon, CursorIcon, RedisIcon, RexIcon, T3CodeIcon, ZedIcon } from "@/components/icons/custom-icons";
 import type { TechIconKey } from "@/types/portfolio";
 
 export type TechIcon = ComponentType<{ className?: string }>;
@@ -60,5 +60,8 @@ export const techIcons: Record<TechIconKey, TechIcon> = {
   bun:        BunIcon,
   claude:     ClaudeIcon,
   cursor:     CursorIcon,
+  t3code:     T3CodeIcon,
+  zed:        ZedIcon,
+  rex:        RexIcon,
   terminal:   withColor(IconTerminal,        "#4EAA25"),
 };

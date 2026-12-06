@@ -1,26 +1,14 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { MorphIcon } from "@/components/morph-icon";
-import { useMounted } from "@/hooks/use-mounted";
-import { play } from "@/lib/sound";
-import { setThemeWithTransition } from "@/lib/theme";
+import { centreOf, useToggleTheme } from "@/hooks/use-toggle-theme";
 import { cn } from "@/lib/utils";
 
 export type ThemeToggleProps = { className?: string };
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useMounted();
-  const isDark = !mounted || resolvedTheme === "dark";
-
-  const toggle = useCallback(() => {
-    const next = isDark ? "light" : "dark";
-    // Lights on rises, lights off falls.
-    play(next === "light" ? "toggle-on" : "toggle-off");
-    setThemeWithTransition(setTheme, next);
-  }, [isDark, setTheme]);
+  const { isDark, toggle } = useToggleTheme();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -37,7 +25,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       type="button"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-      onClick={toggle}
+      onClick={(e) => toggle(centreOf(e.currentTarget))}
       className={cn(
         "flex size-8 items-center justify-center text-on-surface-variant transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary active:scale-90",
         className,

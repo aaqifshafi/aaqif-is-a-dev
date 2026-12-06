@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BlogComingSoon } from "@/components/blog-coming-soon";
 import { SiteFooter } from "@/components/site-footer";
-import { TopNav } from "@/components/top-nav";
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Blog — Aaqif",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <TopNav />
+      <SiteHeader />
       <BlogComingSoon />
       <SiteFooter />
     </>

@@ -1,11 +1,5 @@
 /** Shared content types for the portfolio. Content lives in `src/lib/portfolio-data.ts`. */
 
-export type NavLink = {
-  /** Displayed in JetBrains Mono, prefixed with `//` in the UI. */
-  label: string;
-  href: string;
-};
-
 export type SocialLink = {
   /** Two-digit index shown beside the label (e.g. "01"). */
   index: string;
@@ -122,6 +116,9 @@ export type TechIconKey =
   | "redis"
   | "claude"
   | "cursor"
+  | "t3code"
+  | "zed"
+  | "rex"
   | "bun";
 
 export type TechItem = {
@@ -137,5 +134,7 @@ export type Certification = {
   title: string;
   issuer: string;
   year: string;
+  /** The certificate itself, a scan or export under `public/assets/certs`. */
+  image: string;
   href?: string;
 };

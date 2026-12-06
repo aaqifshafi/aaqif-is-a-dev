@@ -34,12 +34,11 @@ export const fadeRise: Variants = {
 /**
  * Coordinated delays (ms) for the opening "boot sequence" so the above-the-fold
  * cascade reads as one orchestrated entrance instead of scattered magic numbers:
- * nav → sidebar rows → hero name → hero tagline → first section.
+ * profile photo → control dock → status line → bio → contact row.
  */
 export const bootDelay = {
-  nav: 0,
-  navActions: 90,
   profile: 60,
+  dock: 110,
   manifest: 150,
   social: 240,
   reading: 330,
@@ -65,3 +64,34 @@ export const staggerItem: Variants = {
     transition: { duration: duration.base, ease: easeSnappy },
   },
 };
+
+/**
+ * List ↔ grid morphs (Work, Certifications): items, the container's height
+ * and the toggle all share this one timing, so the change reads as one move.
+ * The iOS drawer curve: quick to leave, long soft landing.
+ */
+export const morph = {
+  duration: 0.45,
+  ease: easeDrawer,
+} as const;
+
+/** The same curve as `morph`, for CSS and WAAPI (`element.animate`). */
+export const morphCss = {
+  duration: morph.duration * 1000,
+  easing: `cubic-bezier(${easeDrawer.join(", ")})`,
+} as const;
+
+/**
+ * The floating hover preview (list views). It trails the pointer on a soft,
+ * critically damped spring (about a third of a second behind), so it drifts
+ * after the cursor instead of sticking to it. It waits a beat before opening,
+ * so sweeping across the list doesn't flash it, then opens from the side
+ * nearest the pointer; it closes at once and a little faster. Moving between
+ * rows crossfades the content (`swap`, ms) without reopening.
+ */
+export const preview = {
+  follow: { stiffness: 150, damping: 24, mass: 1 },
+  open: { duration: 0.34, ease: easeSnappy, delay: 0.14 },
+  close: { duration: 0.18, ease: easeSnappy },
+  swap: 280,
+} as const;
