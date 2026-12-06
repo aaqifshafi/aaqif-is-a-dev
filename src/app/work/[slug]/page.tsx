@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { GridColumn } from "@/components/grid-frame";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { TopNav } from "@/components/top-nav";
+import { SiteHeader } from "@/components/site-header";
 import { WorkDetailHeader } from "@/components/work-detail-header";
 import { WorkDetailSections } from "@/components/work-detail-sections";
 import { WorkDetailStack } from "@/components/work-detail-stack";
@@ -44,9 +44,9 @@ export default async function WorkDetailPage({
 
   return (
     <>
-      <TopNav />
+      <SiteHeader />
       <main className="flex w-full grow flex-col">
-        <GridColumn className="flex grow flex-col gap-12 py-14 sm:py-20">
+        <GridColumn className="flex grow flex-col gap-12 pt-4 pb-14 sm:pt-6 sm:pb-20">
 
           <Reveal immediate>
             <Link

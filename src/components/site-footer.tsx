@@ -17,7 +17,7 @@ const underline =
 
 export function SiteFooter() {
   return (
-    <footer className="w-full pb-[env(safe-area-inset-bottom)]">
+    <footer className="w-full">
       <GridDivider />
 
       {/* Inspired by */}
@@ -52,7 +52,7 @@ export function SiteFooter() {
       </GridColumn>
 
       {/* Bottom bar */}
-      <GridColumn className="flex flex-col items-center justify-between gap-4 border-t border-t-border/40 py-5 font-technical text-[11px] text-outline sm:flex-row sm:items-center">
+      <GridColumn className="flex flex-col items-center justify-between gap-4 border-t border-t-border/40 pt-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] font-technical text-[11px] text-outline sm:flex-row sm:items-center">
         <div className="flex flex-wrap justify-center gap-4">
           {footer.links.map((link) => (
             <ScrambleLink key={link.label} href={link.href} external className={underline}>

@@ -11,7 +11,8 @@ export type SoundToggleProps = { className?: string };
 /**
  * Turns the site's interaction sounds on or off (on by default; the choice is
  * remembered). Turning on plays a soft rising toggle as confirmation; turning
- * off is silent. `M` toggles it from the keyboard, like `T` for the theme.
+ * off plays the falling one just before going quiet. `M` toggles it from the
+ * keyboard, like `T` for the theme.
  */
 export function SoundToggle({ className }: SoundToggleProps) {
   const enabled = useSyncExternalStore(
@@ -22,6 +23,8 @@ export function SoundToggle({ className }: SoundToggleProps) {
 
   const toggle = useCallback(async () => {
     if (enabled) {
+      // The last sound before going quiet, so turning off is heard too.
+      play("toggle-off");
       setSoundEnabled(false);
       return;
     }

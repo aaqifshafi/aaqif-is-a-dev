@@ -1,68 +1,26 @@
-"use client";
+// No "use client": ControlDock, the client boundary, is its one importer.
 
-import { getCalApi } from "@calcom/embed-react";
+import { IconSearch } from "@tabler/icons-react";
 import {
-  IconArrowUpRight,
-  IconBook,
-  IconBrandGithub,
-  IconCalendarEvent,
-  IconCheck,
-  IconCopy,
-  IconCpu,
-  IconFileText,
-  IconHome,
-  IconMail,
-  IconMoon,
-  IconRosetteDiscountCheck,
-  IconSearch,
-  IconStack2,
-  IconSun,
-  IconTimeline,
-} from "@tabler/icons-react";
-import { usePathname, useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
-import { type ComponentType, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
-import { workIcons } from "@/components/icons/work-icons";
+import { CommandPalette, type PaletteInput } from "@/components/command-palette";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-} from "@/components/ui/command";
-import {
-  certifications,
-  profile,
-  socialLinks,
-  work,
-} from "@/lib/portfolio-data";
-import { setThemeWithTransition } from "@/lib/theme";
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+} from "@/components/ui/drawer";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
-
-type IconType = ComponentType<{ className?: string }>;
-
-type Section = { id: string; label: string; icon: IconType; keywords?: string[] };
-
-/** Homepage sections, in page order. `id` matches each SectionShell's id. */
-const sections: Section[] = [
-  { id: "stack", label: "Tech Stack", icon: IconCpu, keywords: ["tools", "skills"] },
-  { id: "contributions", label: "Contributions", icon: IconTimeline, keywords: ["github", "activity", "commits"] },
-  { id: "work", label: "Work", icon: IconStack2, keywords: ["experience", "projects", "jobs"] },
-  { id: "certifications", label: "Certifications", icon: IconRosetteDiscountCheck, keywords: ["credentials", "courses"] },
-  { id: "contact", label: "Contact", icon: IconMail, keywords: ["get in touch", "message", "hire"] },
-];
-
-const projects = work.filter((project) => !project.hidden);
-
-/** Radix returns focus to the trigger after the dialog closes (on a 0ms timer); wait past that. */
-const AFTER_CLOSE_MS = 50;
-
-const iconClass = "size-4 shrink-0 text-outline";
 
 // The platform never changes after load, so there's nothing to subscribe to.
 const noopSubscribe = () => () => {};
@@ -75,305 +33,182 @@ function useIsMac() {
   );
 }
 
-function openExternal(href: string) {
-  window.open(href, "_blank", "noopener,noreferrer");
-}
+const TITLE = "Search";
+const DESCRIPTION =
+  "Search sections, projects, case studies, certificates and links. Use the arrow keys to move and Enter to select.";
 
 /**
- * Trailing "opens in a new tab" arrow. Wrapped in CommandShortcut so it takes
- * the item's right edge: CommandItem renders its own hidden `ml-auto` check
- * icon, and two auto margins would split the space and strand the arrow mid-row.
+ * The panel near the top of the screen, like Spotlight: anchored by its top
+ * edge, so the list can grow and shrink with the results without the field
+ * moving under the cursor.
  */
-function NewTabHint() {
-  return (
-    <CommandShortcut className="flex items-center tracking-normal">
-      <IconArrowUpRight aria-hidden className="size-3.5 text-outline" />
-      <span className="sr-only">, opens in a new tab</span>
-    </CommandShortcut>
-  );
-}
+const panel =
+  "top-[max(4.5rem,14vh)] flex max-h-[calc(100dvh-6rem)] translate-y-0 flex-col gap-0 overflow-hidden rounded-xl border border-border p-0 ring-0 sm:max-w-xl";
 
-export type CommandMenuProps = { className?: string };
+export type CommandMenuProps = {
+  className?: string;
+  /** Told whenever the palette opens or closes (the dock quiets its tooltip meanwhile). */
+  onOpenChange?: (open: boolean) => void;
+};
 
 /**
- * ⌘K / Ctrl+K palette: every section, project, case study, certificate,
- * link and action on the site, searchable by name and keywords. It opens and
- * closes instantly — it's a keyboard tool used repeatedly, so it doesn't animate.
+ * The dock's Search button and the ⌘K / Ctrl+K palette it opens.
+ *
+ * Wide screens get a panel near the top, like Spotlight; phones get a bottom
+ * sheet that follows the finger and slides away on the iOS drawer curve
+ * (Vaul). Opened with a click, the panel settles in from its trigger's side
+ * of the page with its scrim (200ms); opened with the keyboard it appears at
+ * once, and keyboard closes are instant too: a keyboard tool shouldn't make
+ * its user wait.
  */
-export function CommandMenu({ className }: CommandMenuProps) {
+export function CommandMenu({ className, onOpenChange }: CommandMenuProps) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [input, setInput] = useState<PaletteInput>("pointer");
   const isMac = useIsMac();
-  const router = useRouter();
-  const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
+  const wide = useMediaQuery("(min-width: 48rem)");
+  /** A section a jump landed on: focus goes there on close. */
+  const focusTarget = useRef<HTMLElement | null>(null);
+  /** What had focus before the palette opened: it gets focus back otherwise. */
+  const restoreTo = useRef<HTMLElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  const notify = useEffectEvent((next: boolean) => onOpenChange?.(next));
+  useEffect(() => notify(open), [open]);
+
+  const onShortcut = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+    event.preventDefault();
+    setInput("keyboard");
+    if (!open) {
+      const active = document.activeElement;
+      restoreTo.current = active instanceof HTMLElement && active !== document.body ? active : null;
+    }
+    setOpen(!open);
+  });
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault();
-        setOpen((prev) => !prev);
-      }
-    };
+    const onKeyDown = (event: KeyboardEvent) => onShortcut(event);
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(
+    (then?: () => void) => {
+      setOpen(false);
+      if (!then) return;
+      if (wide) then();
+      // Vaul gives the page back on the frame after it closes (it pins the
+      // body on iOS and restores the scroll position), so wait past that.
+      else requestAnimationFrame(() => requestAnimationFrame(then));
+    },
+    [wide],
+  );
+
+  const focusOnClose = useCallback((element: HTMLElement) => {
+    focusTarget.current = element;
+  }, []);
 
   /**
-   * Jump to a homepage section. On the homepage it scrolls (smoothly, unless
-   * reduced motion is on — handled in globals.css) and moves focus into the
-   * section so keyboard and screen-reader users land there too. From any other
-   * page it navigates home with the hash.
+   * On close, focus goes to the section a jump landed on, else back to what
+   * had it before. Left to Radix it would go to a `DialogTrigger`, which this
+   * palette doesn't have, and fall to the page.
    */
-  const goToSection = useCallback(
-    (id: string) => {
-      close();
-      if (pathname !== "/") {
-        router.push(id === "top" ? "/" : `/#${id}`);
-        return;
-      }
-      if (id === "top") {
-        window.scrollTo({ top: 0 });
-        history.replaceState(null, "", "/");
-        return;
-      }
-      const target = document.getElementById(id);
-      if (!target) return;
-      target.scrollIntoView({ block: "start" });
-      history.replaceState(null, "", `#${id}`);
-      window.setTimeout(() => target.focus({ preventScroll: true }), AFTER_CLOSE_MS);
-    },
-    [close, pathname, router],
+  const returnFocus = (event: Event) => {
+    event.preventDefault();
+    const target = focusTarget.current ?? restoreTo.current;
+    focusTarget.current = null;
+    restoreTo.current = null;
+    if (target?.isConnected) target.focus({ preventScroll: true });
+  };
+
+  const keyboard = input === "keyboard";
+  const palette = (
+    <CommandPalette
+      variant={wide ? "dialog" : "sheet"}
+      close={close}
+      focusOnClose={focusOnClose}
+      onInput={setInput}
+    />
   );
-
-  // Popups must open synchronously inside the select event, or browsers block them.
-  const goExternal = useCallback(
-    (href: string) => {
-      close();
-      openExternal(href);
-    },
-    [close],
-  );
-
-  const goInternal = useCallback(
-    (href: string) => {
-      close();
-      router.push(href);
-    },
-    [close, router],
-  );
-
-  const copyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      // Leave the menu open briefly so the confirmation is seen (and announced).
-      window.setTimeout(() => {
-        setOpen(false);
-        setCopied(false);
-      }, 900);
-    } catch {
-      // Clipboard blocked: fall back to the mail client.
-      goExternal(`mailto:${profile.email}`);
-    }
-  }, [goExternal]);
-
-  const bookCall = useCallback(async () => {
-    close();
-    const cal = await getCalApi({ namespace: "book-call" });
-    cal("modal", { calLink: profile.calLink, config: { layout: "month_view" } });
-  }, [close]);
-
-  const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
 
   return (
     <>
+      {/* The dock's lead button. The shortcut hint only shows where there's a keyboard. */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          // A click from Enter or Space has no pointer detail: that's the keyboard.
+          setInput(e.detail === 0 ? "keyboard" : "pointer");
+          // Safari doesn't focus a tapped button, so name it as where focus returns.
+          restoreTo.current = e.currentTarget;
+          setOpen(true);
+        }}
         aria-label="Search the site"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
+        {...sound("tap")}
         className={cn(
-          "group flex cursor-pointer items-center gap-2 border border-outline-variant bg-surface p-2.5 text-outline transition-[color,border-color,scale,translate] duration-150 ease-snappy hover:border-border-strong hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:px-3 md:py-1.5",
+          "flex h-9 cursor-pointer items-center gap-2 rounded-full pr-3.5 pl-3 text-primary transition-[color,background-color,scale] duration-150 ease-snappy hover:bg-(--glass-fill-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:h-8 md:pr-1.5 md:pl-2.5 md:text-on-surface-variant md:hover:text-primary",
           className,
         )}
       >
         <IconSearch aria-hidden className="size-4" />
-        <span aria-hidden className="hidden font-technical text-[11px] md:inline">
-          Search...
+        <span aria-hidden className="font-technical text-xs md:text-[11px]">
+          Search
         </span>
-        <span aria-hidden className="ml-4 hidden items-center gap-0.5 md:flex">
-          <kbd className="border border-outline-variant bg-surface-container px-1 font-technical text-[10px] text-on-surface-variant">
+        <span aria-hidden className="ml-2 hidden items-center gap-0.5 md:flex">
+          <kbd className="rounded-sm bg-primary/6 px-1.5 py-0.5 font-technical text-[10px] leading-none text-on-surface-variant">
             {isMac ? "⌘" : "Ctrl"}
           </kbd>
-          <kbd className="border border-outline-variant bg-surface-container px-1 font-technical text-[10px] text-on-surface-variant">
+          <kbd className="rounded-sm bg-primary/6 px-1.5 py-0.5 font-technical text-[10px] leading-none text-on-surface-variant">
             K
           </kbd>
         </span>
       </button>
 
-      <CommandDialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Search"
-        description="Search sections, projects, case studies, certificates and links. Use the arrow keys to move and Enter to select."
-        className="data-open:animate-none data-closed:animate-none"
-      >
-        <Command>
-          <CommandInput placeholder="Search projects, sections, links…" aria-label="Search" />
-          <CommandList>
-            <CommandEmpty>Nothing matches that. Try a project, a section, or a certificate.</CommandEmpty>
-
-            <CommandGroup heading="Sections">
-              <CommandItem value="Home" keywords={["top", "start", "about"]} onSelect={() => goToSection("top")}>
-                <IconHome aria-hidden className={iconClass} />
-                Home
-              </CommandItem>
-              {sections.map((section) => (
-                <CommandItem
-                  key={section.id}
-                  value={section.label}
-                  keywords={section.keywords}
-                  onSelect={() => goToSection(section.id)}
-                >
-                  <section.icon aria-hidden className={iconClass} />
-                  {section.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator />
-            <CommandGroup heading="Projects">
-              {projects.map((project) => {
-                const Icon = workIcons[project.icon];
-                const href = project.liveUrl ?? `/work/${project.slug}`;
-                return (
-                  <CommandItem
-                    key={project.slug}
-                    value={project.company}
-                    keywords={[project.role, project.liveLabel ?? "", ...project.tags]}
-                    onSelect={() =>
-                      project.liveUrl ? goExternal(href) : goInternal(href)
-                    }
-                  >
-                    <Icon aria-hidden className={iconClass} />
-                    <span className="truncate">{project.company}</span>
-                    <span className="truncate font-technical text-[11px] text-outline">
-                      {project.liveLabel ?? project.role}
-                    </span>
-                    {project.liveUrl && <NewTabHint />}
-                  </CommandItem>
-                );
-              })}
-            </CommandGroup>
-
-            <CommandSeparator />
-            <CommandGroup heading="Case studies">
-              {projects.map((project) => {
-                const Icon = workIcons[project.icon];
-                return (
-                  <CommandItem
-                    key={project.slug}
-                    value={`${project.company} case study`}
-                    keywords={["case study", project.role, ...project.tags]}
-                    onSelect={() => goInternal(`/work/${project.slug}`)}
-                  >
-                    <Icon aria-hidden className={iconClass} />
-                    <span className="truncate">{project.company}</span>
-                    <span className="font-technical text-[11px] text-outline">case study</span>
-                  </CommandItem>
-                );
-              })}
-            </CommandGroup>
-
-            <CommandSeparator />
-            <CommandGroup heading="Actions">
-              <CommandItem value="Copy email" keywords={[profile.email, "mail", "contact"]} onSelect={copyEmail}>
-                {copied ? (
-                  <IconCheck aria-hidden className="size-4 shrink-0 text-emerald-500" />
-                ) : (
-                  <IconCopy aria-hidden className={iconClass} />
-                )}
-                {copied ? "Email copied" : "Copy email"}
-                <CommandShortcut className="truncate font-technical text-[11px] tracking-normal text-outline">
-                  {profile.email}
-                </CommandShortcut>
-              </CommandItem>
-              <CommandItem value="Book a call" keywords={["schedule", "meeting", "cal", "chat"]} onSelect={bookCall}>
-                <IconCalendarEvent aria-hidden className={iconClass} />
-                Book a call
-              </CommandItem>
-              <CommandItem
-                value={`Switch to ${nextTheme} theme`}
-                keywords={["theme", "dark", "light", "mode", "appearance"]}
-                onSelect={() => {
-                  close();
-                  setThemeWithTransition(setTheme, nextTheme);
-                }}
-              >
-                {nextTheme === "light" ? (
-                  <IconSun aria-hidden className={iconClass} />
-                ) : (
-                  <IconMoon aria-hidden className={iconClass} />
-                )}
-                {`Switch to ${nextTheme} theme`}
-                <CommandShortcut aria-hidden className="font-technical text-[10px] text-outline">
-                  <kbd>T</kbd>
-                </CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
-
-            <CommandSeparator />
-            <CommandGroup heading="Pages & links">
-              <CommandItem value="Blog" keywords={["writing", "posts", "articles"]} onSelect={() => goInternal("/blog")}>
-                <IconBook aria-hidden className={iconClass} />
-                Blog
-              </CommandItem>
-              {socialLinks
-                .filter((link) => !link.booking)
-                .map((link) => (
-                  <CommandItem key={link.label} value={`${link.label} profile`} keywords={["social", link.label]} onSelect={() => goExternal(link.href)}>
-                    {link.label === "GitHub" ? (
-                      <IconBrandGithub aria-hidden className={iconClass} />
-                    ) : (
-                      <IconArrowUpRight aria-hidden className={iconClass} />
-                    )}
-                    {link.label}
-                    <NewTabHint />
-                  </CommandItem>
-                ))}
-              <CommandItem value="llms.txt" keywords={["ai", "llm", "summary"]} onSelect={() => goExternal("/llms.txt")}>
-                <IconFileText aria-hidden className={iconClass} />
-                llms.txt
-                <NewTabHint />
-              </CommandItem>
-            </CommandGroup>
-
-            <CommandSeparator />
-            <CommandGroup heading="Certifications">
-              {certifications.map((cert) => (
-                <CommandItem
-                  key={cert.index}
-                  value={cert.title}
-                  keywords={[cert.issuer, cert.year, "certificate", "certification"]}
-                  onSelect={() => (cert.href ? goExternal(cert.href) : goToSection("certifications"))}
-                >
-                  <IconRosetteDiscountCheck aria-hidden className={iconClass} />
-                  <span className="truncate">{cert.title}</span>
-                  <span className="shrink-0 font-technical text-[11px] text-outline">{cert.issuer}</span>
-                  {cert.href && <NewTabHint />}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </CommandList>
-          <p role="status" aria-live="polite" className="sr-only">
-            {copied ? `Email address ${profile.email} copied` : ""}
-          </p>
-        </Command>
-      </CommandDialog>
+      {wide ? (
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent
+            showCloseButton={false}
+            onEscapeKeyDown={() => setInput("keyboard")}
+            onPointerDownOutside={() => setInput("pointer")}
+            onCloseAutoFocus={returnFocus}
+            className={cn(
+              panel,
+              keyboard
+                ? "data-open:animate-none data-closed:animate-none"
+                : "origin-top data-open:animate-palette-in data-closed:animate-palette-out",
+            )}
+            overlayClassName={
+              keyboard
+                ? "data-open:animate-none data-closed:animate-none"
+                : "data-open:animate-scrim-in data-closed:animate-scrim-out"
+            }
+          >
+            <DialogTitle className="sr-only">{TITLE}</DialogTitle>
+            <DialogDescription className="sr-only">{DESCRIPTION}</DialogDescription>
+            {palette}
+          </DialogContent>
+        </Dialog>
+      ) : (
+        <Drawer open={open} onOpenChange={setOpen}>
+          <DrawerContent
+            ref={sheetRef}
+            // Browsing comes first on a phone: the field waits for a tap, so
+            // the keyboard doesn't cover half the list the moment it opens.
+            onOpenAutoFocus={(e) => {
+              e.preventDefault();
+              sheetRef.current?.focus({ preventScroll: true });
+            }}
+            onCloseAutoFocus={returnFocus}
+            className="h-[85dvh]"
+          >
+            <DrawerTitle className="sr-only">{TITLE}</DrawerTitle>
+            <DrawerDescription className="sr-only">{DESCRIPTION}</DrawerDescription>
+            {palette}
+          </DrawerContent>
+        </Drawer>
+      )}
     </>
   );
 }

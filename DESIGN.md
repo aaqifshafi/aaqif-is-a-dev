@@ -10,12 +10,19 @@
 Clean, calm, **single-column** personal portfolio. Modern and tasteful first; personality
 second. The few signatures that carry the "builds software" identity: a **Geist Pixel**
 wordmark/name, small **mono `//` kickers** above section headings, a **single electric-blue
-accent**, an emerald **live-status** color, a ⌘K command menu, and a GitHub-style contribution
-graph. A **blueprint grid frames** the page: two dashed hairline rails at the content column's
+accent**, an emerald **live-status** color, a ⌘K command menu, a GitHub-style contribution
+graph, and a **dithered Kashmir sky** that opens every page (the Pir Panjal under the moon by
+night, under the sun by day). A **blueprint grid frames** the page: two dashed hairline rails at the content column's
 edges, solid full-bleed rules between sections, and diagonal hatching in the margins beside
 each section header. This is structure, deliberately — it is what gives a narrow single column an
-architectural read instead of leaving it floating in space. Density stays **low-to-moderate**
-— the frame does the structural work so whitespace can stay generous inside it.
+architectural read instead of leaving it floating in space. Density stays **low-to-moderate**,
+and the frame does the structural work.
+
+- **Whitespace is moderate, never generous: frames hug their content.** A widget (the contribution
+  graph, a card's media) sits close to the edge of its frame, with no empty band of padding around
+  it, and a section's padding is the only gap between sections.
+  Why: too much space reads as unfinished, not calm.
+  <!-- 2026-12-06: "It looks like so much space, it doesn't look polished." / earlier: "there is so much padding in this GitHub graph we need to improve that also" -->
 
 History: this replaced an earlier dense "Monolith Engine" terminal aesthetic (blueprint grid,
 line-number gutter, `const x = [ … ];` code-bar section framing, sharp 0px corners, two-column
@@ -40,6 +47,11 @@ clashing with a cold blue-grey.
   kickers, focus rings, the certifications check, links. <5% of surface.
 - **Emerald — `#10b981`:** the *live-status* color only — availability dot, the active-job dot.
   Reserving a separate hue for "live/available" reads instantly and keeps blue meaning "interactive".
+- **Scrim — `--scrim`:** the one dim behind dialogs and sheets (a 14% warm dim in light, 50% black
+  in dark). A plain dim, never a backdrop blur.
+  Why: a blurred backdrop is the glossy legacy look, and it repaints the whole page behind it on
+  every frame of the fade.
+  <!-- 2026-12-06: ⌘K palette rebuild, "it still follows legacy design" -->
 - **Heatmap ramp:** `--heat-0…4` (less → more). Tech-stack glyphs may carry incidental brand tints
   at ≤14px; those are glyph colors, not palette.
 
@@ -62,18 +74,25 @@ nothing can fall back to a system face.
 
 ## 4. Layout
 
-- **Single centered column:** `mx-auto max-w-2xl` (~672px), `px-5 sm:px-6`. Top nav and footer
-  share the same max-width. Content is left-aligned.
-- **Structure:** sticky slim `TopNav` (pixel wordmark + in-page links · ⌘K · theme toggle) →
-  `ProfileHeader` (monogram + name, status line, bio, contact row) → stacked sections
-  (`gap-16 sm:gap-20`) → `SiteFooter`.
+- **Single centered column:** `mx-auto max-w-2xl` (~672px), `px-5 sm:px-6`. The footer shares the
+  same max-width. Content is left-aligned.
+- **No top bar.** The site has few pages, so ⌘K search *is* the navigation (every section, project,
+  case study and page is in it). The only chrome is the **control dock** (`control-dock.tsx`): one
+  floating glass capsule with Search · sound · theme.
+- **Structure:** `SiteHeader` (`SkyScene`, then the dock's **sticky rail**: a zero-height
+  `sticky` row at `z-40` holding the dock at the column's right edge, so it sits on the profile row
+  under the sky and then holds to the top right as the page scrolls) → `ProfileHeader` (photo
+  overlapping the sky's bottom edge, name, status line, bio, contact row) → stacked sections →
+  `SiteFooter`. Inner pages show a small photo as the home link in place of the profile.
+- **Sky height is a token:** `--sky-h` (9.5rem → 12rem at `sm`) in `globals.css`. The rails start
+  at `--sky-h` so the frame never cuts through the scene. Change it there, never in a component.
 - **Grid frame:** every block renders a `GridColumn` (`src/components/grid-frame.tsx`) — a centered
   `max-w-2xl` box — and `GridRails` draws the two **dashed** vertical rails that frame them.
   The rails are one absolutely-positioned element spanning `<body>`, not a border per block: a
   dashed border restarts its phase on every element, which would stutter at each section seam.
   Being a body child (not `fixed`) keeps their width on the content width, clear of the scrollbar.
   Rails are gated to `md:` and up, where there is margin to show them, and sit at `z-[45]` — above
-  the sticky nav (`z-40`) so the frame wraps the whole page, below dialogs and tooltips (`z-50`).
+  the dock's sticky rail (`z-40`) so the frame wraps the whole page, below dialogs and tooltips (`z-50`).
   A `GridBand` is the full-bleed variant: it hatches the margins (`bg-hatch`, gated to `md:` too)
   and lets the column read as a clean window cut through them. Its `border-y` rules stay **solid**,
   so horizontal lines read as structure against the dashed vertical guides. Where a rule crosses a
@@ -87,12 +106,27 @@ nothing can fall back to a system face.
   no content (`h-6`): where a seam carries no heading of its own — above the footer — it renders as
   a **double divider**, rule + hatched strip + rule, instead of a lone hairline.
 - **Sections:** each is a `SectionShell` — a `GridBand` carrying a mono `// kicker` (accent-blue)
-  over a Geist heading, then a `GridColumn` of content. No code-bar framing, no closing brackets.
+  over a Geist heading (and, through its `action` slot, a control on the right such as the layout
+  toggle), then a `GridColumn` of content. No code-bar framing, no closing brackets.
   Sections butt directly against each other with **no gap**: vertical rhythm lives inside each
   section's own padding, and each band's top border is the divider.
-- **Cards:** soft-cornered (`rounded-xl`), 1px `--border`, `bg-surface/40`, hover → `bg-surface`
+- **Cards:** soft-cornered (`rounded-xl`), 1px `--border`, `bg-surface/40` (`bg-surface` for cards
+  that move in a layout morph, so they never show through each other), hover one step up
   (tonal, not shadow). Cards top out at ~14px radius; pills are `rounded-full`. **No** nested cards.
 - **Radius:** `--radius: 0.625rem` (10px); shadcn `sm/md/lg/xl` scale derives from it.
+- **Nothing is square-cornered.** Tooltips `rounded-lg`; dialogs and the ⌘K palette `rounded-xl`;
+  bottom sheets `rounded-t-2xl`;
+  menu and list item highlights `rounded-lg`; buttons `rounded-lg`; keycaps (`data-slot="kbd"`)
+  `rounded-sm`; buttons inside a field `rounded-md`. `rounded-none` is allowed only on the
+  underline-only fields (`Input`, `Textarea`, `InputGroup`), which have no corners to show. ESLint
+  enforces it (`no-restricted-syntax` in `eslint.config.mjs`).
+  Why: square corners are the retired terminal look and read as unfinished next to rounded cards
+  and pills.
+  <!-- 2026-12-06: "fix this pointy theme toggle and all give some border radius to this… if we are using more pointy things anywhere else fix there also" -->
+- **Tooltips have no arrow.** Popover surface, 1px `--border`, `shadow-(--glass-shadow)`, text-xs;
+  a shortcut inside is a `data-slot="kbd"` chip. Restyle `components/ui/tooltip.tsx`, never one call site.
+  Why: the arrow was the "pointy" part; an arrowless, rounded tooltip reads cleaner.
+  <!-- 2026-12-06: "fix this pointy theme toggle… make it a little bit cleaner" -->
 
 ## 5. Signature features
 
@@ -107,35 +141,203 @@ nothing can fall back to a system face.
   the `separator` prop) because the parent cannot know whether it will render.
 - **Magnetic** (`magnetic.tsx`): spring-smoothed pointer pull on contact chips; **fine-pointer only**
   and disabled under reduced motion.
-- **⌘K command menu** and **contribution heatmap** carry over from before.
+- **⌘K palette** (`command-menu.tsx` opens it, `command-palette.tsx` is the list; built on
+  `ui/command`, `ui/dialog`, `ui/drawer`). It is the site's navigation, and it should feel like the
+  platform's own search, not a web modal:
+  - **Wide screens (≥48rem):** a Spotlight-style panel near the top (`top-[max(4.5rem,14vh)]`,
+    `max-w-xl`, `rounded-xl`). Its top edge never moves; the list's height follows the results
+    (`--cmdk-list-height`); a footer names what Enter will do (`Open site ↵`). **Phones:** a Vaul
+    bottom sheet at 85dvh with a grabber, a filled search field and a Cancel button, like iOS search.
+  - **Rows:** 40px (44px on touch), a 24px tile for the icon (a project's logo blooms to its brand
+    color while its row is selected: `WorkLogoTile bloomOn="selected"`), the label, then a quiet
+    11px detail that shows in full or not at all (it wraps onto a clipped second line, never
+    squeezing the label into an ellipsis). Group labels are sentence case, 11px `--outline`, and hold
+    to the top of the list while their rows scroll under; the list's top scroll padding equals a
+    label's height so the arrow keys never park a row beneath one. Selection is one tonal step
+    (`bg-primary/6`), pressed one more.
+  - **Search** matches the start of words, as Spotlight does (`match` in `command-palette.tsx`),
+    never cmdk's fuzzy subsequence; the group holding the best match leads, so its top row is what
+    Enter (or the phone keyboard's Go key) opens.
+  - **Phone:** the field waits for a tap, so the keyboard doesn't cover the list on open; while
+    browsing no row is highlighted (a row darkens only while pressed); with a query the top hit is.
+  - **Focus:** closing returns focus to what had it before opening (the Search button when it was
+    clicked or tapped), or to the section a jump landed on. The Search tooltip stays off while the
+    palette is open and for 800ms after (`useSearchTip` in `control-dock.tsx`).
+  Why: the old palette was the stock shadcn dialog (uppercase tracked labels, square corners, an
+  underline field, a blurred backdrop) at every width, which read as a web modal on a phone.
+  <!-- 2026-12-06: "This doesn't feel native at all. We have to make it feel native. And loooks like it still follows legacy design bring it to life make it feel native" -->
+- **Contribution heatmap** is sized to fit the column (9px cells, 2px gaps) and opens scrolled to
+  the latest week when it does overflow.
+- **Kashmir sky** (`sky-scene.tsx`, drawn by `src/lib/dither/kashmir-sky.ts`): procedural,
+  seeded, no image assets. Ordered (8×8 Bayer) dithering (`src/lib/dither/bayer.ts`): every layer
+  is a tone map, and a dot is inked where its tone beats the fixed Bayer threshold, so gradients
+  read as clean graduated texture and nothing shimmers when a layer moves. Each dot is a whole
+  number of device pixels (3 on retina, 2 otherwise), upscaled with `image-rendering: pixelated`.
+  Ink is `--primary` and bodies are the page color, so both themes come free; a theme flip
+  repaints before the view-transition snapshot. A layer can also set its ink strength per dot
+  (`alpha` as a `Float32Array` in `bayer.ts`): that is how a crest fades on its shaded side and
+  valley mist sits dimmer than snow.
+  - Night, a stippled nocturne: a crescent moon in a soft glow (a faint line keeps its dark side
+    round), faces turned to the moon lit and their crests bright, crests dimming on the shaded
+    flanks, mist glowing in the valleys, the near ridge a black silhouette with deodars, stars on
+    three layers (two twinkle out of phase), the odd shooting star.
+    <!-- 2026-12-06: "in Dark the mountains etc looks very bad"; then "https://backgrounds.supply/wallpapers/nocturne Try taking inspiration from this" -->
+  - Day, an aquatint: shaded faces washed in and fading into haze, snow caps on the high peaks,
+    inked deodars on the near ridge, the sun as a ring with eight rays (the toggle's icon), and
+    outline clouds drifting across, starting clear of the sun.
+  - **Crests are always full tone**, an unbroken outline (a dot is crest when the dot above or
+    beside it is sky). Dim a crest with per-dot ink, never by lowering its tone.
+    Why: a crest tone under the Bayer threshold breaks the line into dashes.
+  - Avoid flat low tones over large areas: Bayer turns them into an even mesh of dots. Shade with
+    gradients, or leave the area bare. A glow falls off as a gaussian; a long, low tail turns boxy.
+  - Never let a tone boundary run straight down a slope: Bayer lines its sparse dots up into
+    vertical seams. Slant and wander it (the spur lean in `lightOf`).
+  - **The moon and the sun are a second theme toggle, and show it.** Pointing at the orb brings up
+    its halo (night) or longer rays (day) and a `Lights on` / `Lights off` label with a `T` keycap,
+    after the 140ms hover delay. A first visit plays that cue once by itself (2.5s in, for 4s;
+    `sky-cue-seen` in `localStorage`). A click grows the new theme out of the orb.
+    Why: nothing showed that the orb switches the theme.
+    <!-- 2026-12-06: "we can have something to show moon and sun can turn things into dark and light mode" -->
+- **Liquid glass** (`glass` utility + `--glass-*` tokens): translucent fill, backdrop blur+saturate,
+  inset edge highlights, a masked gradient rim and a faint sheen. Used for the control dock only.
+  - **Frosted, never glossy:** the fill is at least 74% opaque (`--glass-fill`), the backdrop is at
+    most `blur(12px) saturate(120%)`, and the sheen is at most 0.16 (light) / 0.035 (dark). Tune only
+    the `--glass-*` tokens in `globals.css`, never per component.
+    Why: more transparency, saturation or sheen reads as glossy.
+    <!-- 2026-12-06: "the search thing and other buttons you added, it's too glossy. Give it a little bit less glassy." -->
+  Never on something that moves every frame (the hover preview): backdrop blur would repaint each
+  frame. The element must be positioned.
+- **List / grid views** (`view-mode.tsx`, `work-collection.tsx`, `cert-collection.tsx`): Work and
+  Certifications each have a layout toggle in their title band (a radio group: arrow keys move,
+  Tab lands on the checked option). List is the default. Work's grid is one large card per row, led by
+  its product clip; Certifications' grid shows the certificates themselves (real scans and exports in
+  `public/assets/certs`, one per `Certification.image`), each captioned with title, issuer and year.
+  Never stand in a drawn or placeholder card for a real credential.
+  - **A layout toggle's icon shows the layout it opens:** `ViewToggle grid="rows"` for one card per
+    row, the tiles glyph (default) only for a real multi-column grid.
+    Why: a tiles icon that opens a single column misleads.
+    <!-- 2026-12-06: "The icons also should be like that" (the list/grid toggle) -->
+- **Hover preview** (`hover-preview.tsx`): a small window (title bar with the site's host or the
+  issuer, then the clip or document) trails the pointer beside the hovered item. Fine pointers
+  only; keyboard focus opens it beside the focused item. Content mounts on first hover and only the
+  item on show plays its clip. Decorative (`aria-hidden`).
+  - **One window wherever a project is named:** Work's rows (list view) and the product chips in
+    the bio's "Currently building" line both go through `WorkHoverPreview` (`work-preview.tsx`);
+    anything inside marked `data-preview-id={slug}` opens it. Never a second kind of hover card.
+    Why: the bio's chips had their own hover card, which didn't match Work's window.
+    <!-- 2026-12-06: "we are using different hover window in currently building line in the bio. Use the same as we have used in work and other places." -->
+- **The profile photo follows the theme** (`avatar-image.tsx`): `profile.photo` is the portrait for
+  the dark theme and `profile.photoLight` one made for the paper background. The swap is CSS on the
+  `dark` class with both preloaded, so the right photo is there from the first paint and changes
+  inside the theme reveal. The photo is cropped square: keep the face in the centre square. While
+  `photoLight` is `null`, both themes show `photo`.
+  Why: the dark portrait looked heavy in the light theme.
+  <!-- 2026-12-06: "main goal is to switch based on theme cuz current one looks very bad in light mode as it's dark" -->
+- **Hire Me** (`hire-me.tsx` + `hire-actions.tsx`): a one-line lead, what working together looks like
+  as a numbered list in the site's `01` index style, then one card: a status line (availability dot,
+  Kashmir and the live time) over two action rows, **Copy email** (`E`) and **Book a call** (`B`).
+  The keys work from anywhere on the page, like `T` and `M`, and show a keycap only where there's a
+  keyboard. Copy lives in `hire` in `portfolio-data.ts`. No pricing, and **no message form**: email
+  and a booked call are what people hiring use, and a form adds a backend for nothing.
 
 ## 6. Motion
 
 - Shared values in `src/lib/motion.ts`; app-wide `MotionProvider` (`reducedMotion="user"`). The CSS
   guard in `globals.css` is the no-JS fallback.
-- Principles (Emil Kowalski): transform/opacity/blur only; UI durations <300ms; ease-out for
+- Principles (Emil Kowalski): transform/opacity/blur only; UI durations <300ms (one exception:
+  hover-opened floating windows, below, open over ~340ms on request; don't speed them back up); ease-out for
   entrances (`--ease-snappy` = `cubic-bezier(0.23,1,0.32,1)`); exits faster than enters; springs for
   the magnetic/“alive” bits; **never** animate the ⌘K keyboard action; press feedback `active:scale-[0.97]`.
-- Page-load: a coordinated boot cascade (`bootDelay` in motion.ts) reveals nav → header → first
-  section. On scroll: gentle `Reveal` (rise+fade+de-blur), tech-pill stagger, heatmap wave. Every
+- Page-load: a coordinated boot cascade (`bootDelay` in motion.ts) reveals profile → dock →
+  status line → bio → contact row. On scroll: gentle `Reveal` (rise+fade+de-blur), tech-pill stagger, heatmap wave. Every
   effect has a reduced-motion path (collapse to instant/opacity; content always visible).
+- Sky: painted once per size and theme; nothing runs per frame on the main thread. Layers fade in
+  once (700ms) and the ranges settle into place back to front. All motion is CSS on the compositor:
+  the layers sink at different rates as the page scrolls (`sky-depth`, a scroll-driven animation:
+  the moon sets behind the ridges), two star layers twinkle (`sky-twinkle`), clouds drift
+  (`sky-drift`), a meteor crosses now and then (`sky-meteor`). Reduced motion: no parallax, and the
+  global rule ends every loop on a still frame. The orb's cue (halo or rays, and its label) fades in
+  over 200ms after the 140ms hover delay and starts leaving the moment the pointer does; touch gets
+  only the first-visit cue.
+- Theme switch: a circular View Transitions reveal (1s) that grows out of the control that was
+  clicked, the dock's toggle or the sky's orb (`setThemeWithTransition(setTheme, next, origin)`
+  with `centreOf(element)`); `T` and ⌘K grow it from the centre. Mask size and position animate
+  together so the circle stays centred on its origin. Reduced motion: instant swap.
+- List ↔ grid morph: every item is the same element in both layouts, so it travels and resizes to
+  its new place (Motion `layout`, radius corrected through `style`); headers slide unscaled
+  (`layout="position"`); grid-only content fades in late and clears almost at once
+  (`popLayout`); the section's height follows on the same curve (`useHeightMorph`, WAAPI) so the
+  page below glides. One shared timing: `morph` (450ms, `--ease-drawer`); the toggle's thumb uses it
+  too. Reduced motion: instant swap.
+- **⌘K palette:** opened with a click, the panel settles in from 97% and 4px up while its scrim
+  fades (200ms, `--ease-snappy`) and leaves faster (150ms); opened or closed from the keyboard (⌘K,
+  Enter or Space on the trigger, Esc, Enter on a row) it appears and goes at once. One entrance per
+  container: rows never stagger in, and the selection highlight jumps, never slides. The phone
+  sheet is Vaul's own motion (500ms on `--ease-drawer`, following the finger, the scrim fading
+  with it). Reuse `--animate-palette-*` and `--animate-scrim-*` in `globals.css`. Reduced motion:
+  the global rule makes all of it instant.
+  Why: a keyboard tool used many times a day shouldn't make its user wait, and a stagger slows
+  every use after the first.
+  <!-- 2026-12-06: /choreograph on the ⌘K palette, "make it feel native" -->
+- **Anything that opens on hover and floats near the pointer** (preview windows, hover cards) waits
+  at least 140ms before opening, opens over ~340ms, and trails the pointer on the `preview.follow`
+  spring, never tracking it 1:1. Reuse `preview` from `src/lib/motion.ts`; don't invent new values.
+  Why: fast tracking and an instant open feel twitchy.
+  <!-- 2026-12-06: "the hover window should have a little bit of delay, it's too fast moving… it's coming too fast. Increase the delay a bit." -->
+- Hover preview: drifts after the pointer on a soft, critically damped spring (`preview.follow`,
+  about a third of a second behind). It waits 140ms before opening (a quick sweep across the list
+  doesn't flash it), then opens over 340ms from the side nearest the pointer (scale 0.92 + 4px blur
+  → 1); it closes at once in 180ms. Between rows (gaps included) it stays up and crossfades its
+  content (280ms). Reduced motion: no spring, opacity only.
+- **Feedback: every clickable control shows a pointer and makes a sound on click.** `cursor: pointer`
+  comes from the global rule in `globals.css` (`@layer base`); never override it with
+  `cursor-default` on something clickable. The sound comes from `sound()` / `play()` in
+  `@/lib/sound`. A toggle sounds both ways (rising on, falling off).
+  Why: a silent control, or one with the arrow cursor, feels broken next to the ones that respond.
+  <!-- 2026-12-06: "these buttons should get pointer sound" -->
+- **Sounds play on click or press only, never on hover.**
+  Why: people found hover sounds noisy.
+  <!-- commit ae4f8e1: "remove hover sounds everywhere (feedback: people found them noisy)" -->
 
 ## 7. Responsive
 
-- Mobile-first. Single column throughout; nav links collapse `< sm`. Touch targets ≥44px.
+- Mobile-first. Single column throughout. Touch targets ≥44px. The dock is the same capsule at
+  every width (taller buttons below `md`, no ⌘K hint).
+- **Text fields are 16px wherever they can be tapped.** iOS zooms into anything smaller and doesn't
+  zoom back out; never "fix" that with `maximum-scale` or `user-scalable=no`. The ⌘K field is 16px at
+  every width. `ui/input` and `ui/textarea` (unused today) step down to 14px from `md`, which an
+  iPad would zoom into: step them down with `pointer-fine:` instead when they're first used.
+- **Sheets (Vaul) pin the page on iOS** while open and scroll it back on close. Keep the
+  `html:has([data-vaul-drawer]) { scroll-behavior: auto }` rule in `globals.css`, or that restore
+  glides; an action that moves the page from a sheet runs after it closes (`close(then)` in
+  `command-menu.tsx` waits two frames).
+- The sky recomposes on narrow widths (moon and hero peak move in, fewer clouds and bright stars).
+- Grids: Work is one large card per row at every width (its toggle shows a rows glyph, not tiles); Certifications two, then three. No hover preview
+  on touch. Work opens in its card view (`ViewModeProvider defaultMode="grid"`); Certifications
+  opens as a list.
+  <!-- 2026-12-06: "Change this the default view to this" (Work, the large video cards) -->
+
+- **Cards led by a video or screenshot run the full column width, one per row, at every width.**
+  Multi-column grids are only for small, text-light tiles (the certificate scans).
+  Why: the clip is the content; two-up in the ~672px column shrinks it to ~300px.
+  <!-- 2026-12-06: "I think the grid mode should be like this", then chose one card per row over two-column options -->
 - Headlines scale via `clamp()`/responsive steps; body ≥16px. No horizontal overflow (heatmap keeps
   its own `overflow-x-auto`). Test 360 / 768 / 1280 / 1440.
 
 ## 8. Routes
 
-- `/` → `TopNav` + `PortfolioShell` (`ProfileHeader` + `Experience`, `Projects`, `TechStack`,
-  `ContributionsHeatmap`, `Certifications`, `Reading`) + `SiteFooter`.
+- Every route renders `SiteHeader` + content + `SiteFooter`, so every page opens under the sky,
+  even the sparse ones.
+- `/` → `PortfolioShell` (`ProfileHeader` + `Workspace`: `TechStack`, `ContributionsHeatmap`,
+  `Work`, `Certifications`, `Reading`, `Contact` (Hire Me)).
+- `/work/[slug]` → case study (header, media, product, what I built, stack).
 - `/blog` → terminal-window placeholder card (the one place the terminal motif still earns its keep).
-- Nav links are in-page anchors (`#experience`, `#projects`) plus `/blog`.
+- There are no nav links: ⌘K search reaches every section, project, case study and page.
 
 ## 9. Anti-patterns (banned)
 
 No emojis. No Inter/serif. No second styling system or font family outside Geist. No gradient display
-text. No nested cards. No over-rounding (cards ≤14px). No reviving the line-number gutter, `const=[]`
+text. No nested cards. No over-rounding (cards ≤14px), and no square corners either (`rounded-none`
+only on underline-only fields). No tooltip arrows. No hover sounds. No glossy glass. No reviving the line-number gutter, `const=[]`
 section bars, or the two-column app shell. No em dashes in copy. Keep the accent discipline: blue =
 interactive, emerald = live status, everything else neutral.

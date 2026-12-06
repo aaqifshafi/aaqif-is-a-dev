@@ -5,7 +5,7 @@ import { GridColumn } from "@/components/grid-frame";
 export function BlogComingSoon() {
   return (
     <main className="flex w-full grow flex-col">
-      <GridColumn className="flex grow items-center justify-center py-24">
+      <GridColumn className="flex grow items-center justify-center py-12 sm:py-16">
         <BlogTerminal />
       </GridColumn>
     </main>

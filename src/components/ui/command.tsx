@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
+import { IconCheck, IconSearch } from "@tabler/icons-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -11,11 +12,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import {
-  InputGroup,
-  InputGroupAddon,
-} from "@/components/ui/input-group"
-import { IconSearch, IconCheck } from "@tabler/icons-react"
+
+/*
+ * Restyled for the whole site (the ⌘K palette is its one user): sentence-case
+ * group labels in the meta size, rows that highlight in one tonal step, a
+ * plain search field instead of the underline form field, and a list that
+ * never scrolls the page behind it.
+ */
 
 function Command({
   className,
@@ -62,25 +65,32 @@ function CommandDialog({
   )
 }
 
+/**
+ * The search field: icon and input, no frame of its own, so the palette can
+ * set it in a header row (desktop) or a filled field (the phone sheet). The
+ * text is 16px: iOS zooms into any smaller field and never zooms back out.
+ */
 function CommandInput({
   className,
+  wrapperClassName,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+}: React.ComponentProps<typeof CommandPrimitive.Input> & {
+  wrapperClassName?: string
+}) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1">
-      <InputGroup className="border-transparent border-b-input bg-transparent px-3">
-        <CommandPrimitive.Input
-          data-slot="command-input"
-          className={cn(
-            "w-full px-2 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
-            className
-          )}
-          {...props}
-        />
-        <InputGroupAddon>
-          <IconSearch className="size-3.5 shrink-0 opacity-50" />
-        </InputGroupAddon>
-      </InputGroup>
+    <div
+      data-slot="command-input-wrapper"
+      className={cn("flex min-w-0 flex-1 items-center gap-2.5", wrapperClassName)}
+    >
+      <IconSearch aria-hidden className="size-4 shrink-0 text-outline" />
+      <CommandPrimitive.Input
+        data-slot="command-input"
+        className={cn(
+          "h-full min-w-0 flex-1 bg-transparent text-base text-primary outline-hidden placeholder:text-outline disabled:cursor-not-allowed disabled:opacity-50",
+          className
+        )}
+        {...props}
+      />
     </div>
   )
 }
@@ -93,7 +103,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "no-scrollbar scroll-py-2 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
         className
       )}
       {...props}
@@ -108,7 +118,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-6 text-center text-sm", className)}
+      className={cn("px-6 py-10 text-center text-[13px] text-on-surface-variant", className)}
       {...props}
     />
   )
@@ -122,7 +132,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1.5 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:tracking-wider **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group-heading]]:uppercase",
+        "px-2 pb-1 text-on-surface **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-3 **:[[cmdk-group-heading]]:pb-1.5 **:[[cmdk-group-heading]]:text-[11px] **:[[cmdk-group-heading]]:text-outline",
         className
       )}
       {...props}
@@ -137,12 +147,17 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("-mx-1.5 my-1.5 h-px bg-border/50", className)}
+      className={cn("mx-3 my-1 h-px bg-border", className)}
       {...props}
     />
   )
 }
 
+/**
+ * A row: 40px (44px for touch), one tonal step when selected, a deeper one
+ * while pressed. Selection follows the keyboard and the mouse; it never
+ * animates (a palette is used fast, and a sliding highlight lags the keys).
+ */
 function CommandItem({
   className,
   children,
@@ -152,7 +167,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-none px-3 py-2 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex h-10 cursor-pointer items-center gap-3 rounded-lg px-2.5 text-[13px] text-on-surface outline-hidden select-none pointer-coarse:h-11 pointer-coarse:text-sm data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-primary/6 data-selected:text-primary active:bg-primary/9 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -171,7 +186,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
+        "ml-auto flex items-center gap-1 text-[11px] text-outline group-data-selected/command-item:text-on-surface-variant",
         className
       )}
       {...props}

@@ -3,7 +3,6 @@
 import React, { use } from "react"
 import { format } from "date-fns"
 
-import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { ScrambleLink } from "@/components/scramble-link"
@@ -38,11 +37,13 @@ export function GitHubContributions({
   }
 
   return (
+    // 9px blocks on a 2px gap: a full year is 581px, which fits the desktop
+    // column inside the card, so it never clips mid-label. Phones scroll it.
     <ContributionGraph
-      className={cn("w-full", className)}
+      className={className}
       data={data}
-      blockSize={11}
-      blockMargin={3}
+      blockSize={9}
+      blockMargin={2}
       blockRadius={2}
       fontSize={10}
     >

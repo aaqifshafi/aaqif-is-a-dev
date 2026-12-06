@@ -4,7 +4,9 @@ import {
   createContext,
   Fragment,
   useContext,
+  useLayoutEffect,
   useMemo,
+  useRef,
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
@@ -376,8 +378,17 @@ export const ContributionGraphCalendar = ({
     [weeks, labels.months]
   )
 
+  // When the year doesn't fit (phones), open on the latest weeks rather than
+  // last December: recent activity is what a visitor came to see.
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = scrollerRef.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [width])
+
   return (
     <div
+      ref={scrollerRef}
       className={cn("max-w-full overflow-x-auto overflow-y-hidden", className)}
       suppressHydrationWarning
       {...props}

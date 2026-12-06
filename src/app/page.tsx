@@ -1,11 +1,11 @@
 import { PortfolioShell } from "@/components/portfolio-shell";
 import { SiteFooter } from "@/components/site-footer";
-import { TopNav } from "@/components/top-nav";
+import { SiteHeader } from "@/components/site-header";
 
 export default function HomePage() {
   return (
     <>
-      <TopNav />
+      <SiteHeader home />
       <PortfolioShell />
       <SiteFooter />
     </>
