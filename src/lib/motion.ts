@@ -95,3 +95,40 @@ export const preview = {
   close: { duration: 0.18, ease: easeSnappy },
   swap: 280,
 } as const;
+
+/**
+ * Inspect mode (I / ⌘K). The column draws in top to bottom the first time it
+ * opens in a visit (a rare, one-off moment, so it may take longer than UI
+ * motion); later it just fades in. It always leaves at once and faster.
+ */
+export const inspect = {
+  draw: { duration: 0.45, ease: easeSnappy },
+  fade: { duration: 0.3, ease: easeSnappy },
+  /** Gap between the outer column edges and the inner gutter lines, s. */
+  innerDelay: 0.05,
+  /** The width label lands as the lines finish, s. */
+  labelDelay: 0.12,
+  repeat: { duration: 0.15, ease: easeSnappy },
+  exit: { duration: 0.15, ease: easeSnappy },
+} as const;
+
+/**
+ * The control dock's island (a status like "Email copied" replacing the
+ * buttons). The capsule's width springs, with a little life, to fit the
+ * message; the outgoing layer blurs away at once and fast, the incoming one
+ * arrives a beat later so the swap reads as one object. Exits are faster
+ * than entrances and never wait.
+ */
+export const island = {
+  width: { type: "spring", duration: 0.4, bounce: 0.15 },
+  out: { duration: 0.15, ease: easeSnappy },
+  in: { duration: 0.2, ease: easeSnappy, delay: 0.06 },
+  hidden: { opacity: 0, filter: "blur(4px)", transform: "scale(0.96)" },
+  shown: { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+  /**
+   * Reduced motion: the same crossfade without the scale. Motion's
+   * `reducedMotion="user"` only skips named transforms (`scale`, `y`), never a
+   * `transform` string, so the still variant is chosen by hand.
+   */
+  hiddenStill: { opacity: 0, filter: "blur(4px)" },
+} as const;

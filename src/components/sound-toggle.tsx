@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { MorphIcon } from "@/components/morph-icon";
+import { announce } from "@/lib/dock-status";
 import { play, setSoundEnabled, soundPreference, unlockAudio } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
@@ -26,9 +27,11 @@ export function SoundToggle({ className }: SoundToggleProps) {
       // The last sound before going quiet, so turning off is heard too.
       play("toggle-off");
       setSoundEnabled(false);
+      announce({ label: "Sound off", icon: "volumeOff", kbd: "M" });
       return;
     }
     setSoundEnabled(true);
+    announce({ label: "Sound on", icon: "volume", kbd: "M" });
     // Start audio inside this gesture; confirm only if the browser allowed it.
     if (await unlockAudio()) play("toggle-on");
   }, [enabled]);

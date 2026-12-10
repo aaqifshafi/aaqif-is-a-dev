@@ -9,9 +9,11 @@ import {
   IconCpu,
   IconFileText,
   IconHome,
+  IconHourglassLow,
   IconMail,
   IconMoon,
   IconRosetteDiscountCheck,
+  IconScan,
   IconStack2,
   IconSun,
   IconTimeline,
@@ -33,6 +35,7 @@ import { WorkLogoTile } from "@/components/work-logo-tile";
 import { useCopy } from "@/hooks/use-copy";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { centreOf, useToggleTheme } from "@/hooks/use-toggle-theme";
+import { toggleInspect, toggleSlowMotion } from "@/lib/craft-modes";
 import { certifications, profile, socialLinks, work } from "@/lib/portfolio-data";
 import { play, sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -380,6 +383,42 @@ export function CommandPalette({ variant, close, focusOnClose, onInput }: Comman
           ),
           silent: true,
           run: switchTheme,
+        },
+        {
+          value: "Inspect the build",
+          keywords: ["inspect", "grid", "tokens", "devtools", "design", "spacing"],
+          label: "Inspect the build",
+          meta: "grid & tokens",
+          icon: (
+            <Tile>
+              <IconScan />
+            </Tile>
+          ),
+          action: "Toggle inspect",
+          trailing: (
+            <CommandShortcut aria-hidden className="pointer-coarse:hidden">
+              <Key>I</Key>
+            </CommandShortcut>
+          ),
+          run: () => close(toggleInspect),
+        },
+        {
+          value: "Slow motion",
+          keywords: ["slow", "motion", "animation", "easing", "shift"],
+          label: "Slow motion",
+          meta: "every animation at 0.1×",
+          icon: (
+            <Tile>
+              <IconHourglassLow />
+            </Tile>
+          ),
+          action: "Toggle slow motion",
+          trailing: (
+            <CommandShortcut aria-hidden className="pointer-coarse:hidden">
+              <Key>⇧</Key>
+            </CommandShortcut>
+          ),
+          run: () => close(toggleSlowMotion),
         },
       ],
     },

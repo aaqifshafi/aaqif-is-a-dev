@@ -2,6 +2,7 @@
 
 import { MorphIcon } from "@/components/morph-icon";
 import { useCopy } from "@/hooks/use-copy";
+import { announce } from "@/lib/dock-status";
 import { cn } from "@/lib/utils";
 
 export type CopyEmailProps = {
@@ -16,7 +17,9 @@ export function CopyEmail({ email, className }: CopyEmailProps) {
   return (
     <button
       type="button"
-      onClick={copy}
+      onClick={async () => {
+        if (await copy()) announce({ label: "Email copied", icon: "check", tone: "success" });
+      }}
       aria-label={copied ? "Email copied" : `Copy email address ${email}`}
       className={cn(
         "group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-technical text-[11px] text-on-surface-variant transition-[color,border-color,scale,translate] duration-150 ease-snappy hover:border-border-strong hover:text-primary active:scale-[0.97]",

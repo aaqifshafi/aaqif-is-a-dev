@@ -3,7 +3,9 @@ import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { CloudflareAnalytics } from "@/components/cloudflare-analytics";
 import { GridRails } from "@/components/grid-frame";
+import { InspectMode } from "@/components/inspect-mode";
 import { MotionProvider } from "@/components/motion-provider";
+import { SlowMotion } from "@/components/slow-motion";
 import { SoundProvider } from "@/components/sound-provider";
 import { ThemeColorSync } from "@/components/theme-color-sync";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -76,6 +78,8 @@ export default function RootLayout({
           <ThemeColorSync />
           <MotionProvider>
             <TooltipProvider>{children}</TooltipProvider>
+            <SlowMotion />
+            <InspectMode />
           </MotionProvider>
         </ThemeProvider>
         <CloudflareAnalytics />
