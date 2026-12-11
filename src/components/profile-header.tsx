@@ -7,6 +7,7 @@ import { GridColumn } from "@/components/grid-frame";
 import { LiveClock } from "@/components/live-clock";
 import { Reveal } from "@/components/reveal";
 import { SocialChip } from "@/components/social-chip";
+import { TimeGap } from "@/components/time-gap";
 import { TextScramble } from "@/components/ui/text-scramble";
 import { bootDelay } from "@/lib/motion";
 import { profile, socialLinks } from "@/lib/portfolio-data";
@@ -60,6 +61,7 @@ export function ProfileHeader() {
           <span className="inline-flex items-center gap-1.5 text-on-surface-variant">
             <IconClock className="size-3 shrink-0" aria-hidden />
             <LiveClock timeZone={profile.timezone} />
+            <TimeGap timeZone={profile.timezone} />
           </span>
         </Reveal>
 
