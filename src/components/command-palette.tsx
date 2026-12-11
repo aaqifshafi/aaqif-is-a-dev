@@ -209,7 +209,9 @@ export function CommandPalette({ variant, close, focusOnClose, onInput }: Comman
   const touch = useMediaQuery("(pointer: coarse)");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("");
-  const { copied, copy } = useCopy(profile.email, COPIED_MS);
+  // No island status here: the row itself says "Copied" until the menu
+  // closes, and the island would only show for its last half-second.
+  const { copied, copy } = useCopy(profile.email, { ms: COPIED_MS });
   /** Set once the email is copied: the palette stays up a beat, then goes. */
   const [leaving, setLeaving] = useState(false);
   const sheet = variant === "sheet";

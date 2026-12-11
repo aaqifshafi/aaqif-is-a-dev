@@ -8,6 +8,9 @@ const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
  * Returns `[display, scramble]`. Call `scramble()` (e.g. on pointer enter) to run a
  * left-to-right "decode" of the text, then settle back to it. Best on monospace text
  * so the width never shifts. Skipped entirely under `prefers-reduced-motion`.
+ *
+ * Calling it again mid-decode is a no-op: the decode carries on from where it is
+ * rather than re-scrambling the letters it already settled.
  */
 export function useScramble(text: string, speed = 30) {
   const [display, setDisplay] = useState(text);
@@ -20,7 +23,7 @@ export function useScramble(text: string, speed = 30) {
     ) {
       return;
     }
-    if (intervalRef.current) window.clearInterval(intervalRef.current);
+    if (intervalRef.current) return;
 
     const reveal = 3;
     const total = text.length + 8;
@@ -42,6 +45,7 @@ export function useScramble(text: string, speed = 30) {
       step += 1;
       if (step > total) {
         if (intervalRef.current) window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
         setDisplay(text);
       }
     }, speed);

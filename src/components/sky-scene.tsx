@@ -230,6 +230,7 @@ export function SkyScene() {
         <button
           type="button"
           tabIndex={-1}
+          data-theme-toggle
           onClick={(e) => {
             rememberCue();
             delete rootRef.current?.dataset.cue;

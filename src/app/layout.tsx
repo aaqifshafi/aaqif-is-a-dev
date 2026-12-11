@@ -8,6 +8,7 @@ import { SoundProvider } from "@/components/sound-provider";
 import { ThemeColorSync } from "@/components/theme-color-sync";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ViewTransitionClicks } from "@/components/view-transition-clicks";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -57,6 +58,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The page scrolls smoothly (globals.css); this tells Next to turn that
+      // off during route changes, so a view transition's new snapshot (and a
+      // back link's #work jump) lands where the page actually is.
+      data-scroll-behavior="smooth"
       className={cn(
         GeistMono.variable,
         GeistPixelSquare.variable,
@@ -67,6 +72,7 @@ export default function RootLayout({
       <body className="relative flex min-h-dvh flex-col" suppressHydrationWarning>
         <GridRails />
         <SoundProvider />
+        <ViewTransitionClicks />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

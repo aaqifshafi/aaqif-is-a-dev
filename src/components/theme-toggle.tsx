@@ -25,6 +25,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       type="button"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      data-theme-toggle
       onClick={(e) => toggle(centreOf(e.currentTarget))}
       className={cn(
         "flex size-8 items-center justify-center text-on-surface-variant transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary active:scale-90",

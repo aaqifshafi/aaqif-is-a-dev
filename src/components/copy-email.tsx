@@ -11,7 +11,7 @@ export type CopyEmailProps = {
 
 /** Pill button that copies the email to the clipboard with a check-mark swap. */
 export function CopyEmail({ email, className }: CopyEmailProps) {
-  const { copied, copy } = useCopy(email);
+  const { copied, copy } = useCopy(email, { status: "Email copied" });
 
   return (
     <button

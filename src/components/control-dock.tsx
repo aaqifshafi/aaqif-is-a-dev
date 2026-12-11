@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { CommandMenu } from "@/components/command-menu";
+import { DockIsland } from "@/components/dock-island";
 import { Reveal } from "@/components/reveal";
 import { SoundToggle } from "@/components/sound-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -58,7 +59,7 @@ export function ControlDock() {
 
   return (
     <Reveal immediate delay={bootDelay.dock}>
-      <div className="glass relative flex h-11 items-center gap-0.5 rounded-full p-1 md:h-10">
+      <DockIsland>
         <Tooltip open={searchTip.open} onOpenChange={searchTip.onTipChange}>
           <TooltipTrigger asChild>
             <span className="flex">
@@ -93,7 +94,7 @@ export function ControlDock() {
             <kbd data-slot="kbd" className="ml-0.5 font-technical text-[10px]">T</kbd>
           </TooltipContent>
         </Tooltip>
-      </div>
+      </DockIsland>
     </Reveal>
   );
 }

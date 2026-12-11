@@ -95,3 +95,30 @@ export const preview = {
   close: { duration: 0.18, ease: easeSnappy },
   swap: 280,
 } as const;
+
+/**
+ * The control dock's island (a status like "Email copied" replacing the
+ * buttons). The capsule's width springs, with a little life, to fit the
+ * message; the outgoing layer blurs away at once and fast, the incoming one
+ * arrives a beat later so the swap reads as one object. Exits are faster
+ * than entrances and never wait.
+ */
+export const island = {
+  width: { type: "spring", duration: 0.4, bounce: 0.15 },
+  out: { duration: 0.15, ease: easeSnappy },
+  in: { duration: 0.2, ease: easeSnappy, delay: 0.06 },
+  /**
+   * A status replacing a status. It doesn't wait: the old message is already
+   * blurring out, so the two crossfade instead of leaving the capsule empty
+   * for a frame or three.
+   */
+  swap: { duration: 0.2, ease: easeSnappy },
+  hidden: { opacity: 0, filter: "blur(4px)", transform: "scale(0.96)" },
+  shown: { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+  /**
+   * Reduced motion: the same crossfade without the scale. Motion's
+   * `reducedMotion="user"` only skips named transforms (`scale`, `y`), never a
+   * `transform` string, so the still variant is chosen by hand.
+   */
+  hiddenStill: { opacity: 0, filter: "blur(4px)" },
+} as const;

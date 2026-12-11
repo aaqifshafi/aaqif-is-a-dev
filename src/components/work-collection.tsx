@@ -3,6 +3,7 @@
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { ActiveBadge } from "@/components/active-badge";
 import { Reveal } from "@/components/reveal";
@@ -61,6 +62,12 @@ export type WorkCollectionProps = {
  *
  * In the list, hovering a row opens a small preview window with that
  * project's clip.
+ *
+ * Each card's clip and name share view-transition names with its case study
+ * page (`/work/[slug]`), so going there from the home page (the palette's
+ * case studies, a card without a live site) morphs them into its hero and
+ * title, and coming back morphs them home. The cards themselves still link
+ * where they always have.
  */
 export function WorkCollection({ projects }: WorkCollectionProps) {
   const { mode } = useViewMode();
@@ -100,6 +107,9 @@ function WorkItem({ project, grid }: WorkItemProps) {
   return (
     <motion.li
       layout
+      // The case study's back link lands here (`/#work-<slug>`), so you come
+      // back to the card you left, and its clip and name morph home into it.
+      id={`work-${project.slug}`}
       data-preview-id={project.slug}
       style={{ borderRadius: ITEM_RADIUS }}
       className={cn(
@@ -114,7 +124,9 @@ function WorkItem({ project, grid }: WorkItemProps) {
       <AnimatePresence initial={false} mode="popLayout">
         {grid && hasMedia && (
           <motion.div key="media" layout {...gridMedia}>
-            <WorkMedia project={project} className="border-b border-border" />
+            <ViewTransition name={`work-media-${project.slug}`} share="work-morph">
+              <WorkMedia project={project} className="border-b border-border" />
+            </ViewTransition>
           </motion.div>
         )}
       </AnimatePresence>
@@ -125,19 +137,21 @@ function WorkItem({ project, grid }: WorkItemProps) {
             <WorkLogoTile icon={project.icon} />
             <div className="flex min-w-0 flex-col gap-0.5">
               <div className="flex items-center gap-2">
-                <h3 className="font-pixel text-base text-primary">
-                  <Link
-                    href={href}
-                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                    {...sound("click")}
-                    className="outline-none after:absolute after:inset-0 after:content-['']"
-                  >
-                    {project.company}
-                    {external && (
-                      <span className="sr-only">{`, opens ${project.liveLabel ?? "the live product"} in a new tab`}</span>
-                    )}
-                  </Link>
-                </h3>
+                <ViewTransition name={`work-title-${project.slug}`} share="work-morph">
+                  <h3 className="font-pixel text-base text-primary">
+                    <Link
+                      href={href}
+                      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                      {...sound("click")}
+                      className="outline-none after:absolute after:inset-0 after:content-['']"
+                    >
+                      {project.company}
+                      {external && (
+                        <span className="sr-only">{`, opens ${project.liveLabel ?? "the live product"} in a new tab`}</span>
+                      )}
+                    </Link>
+                  </h3>
+                </ViewTransition>
                 {project.active && <ActiveBadge />}
               </div>
               <span className={cn("font-technical text-[11px] text-outline", !grid && "truncate")}>

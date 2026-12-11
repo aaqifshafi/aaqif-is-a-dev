@@ -24,7 +24,8 @@ const row = cn(
  * there's room for new work and what time it is here.
  */
 export function HireActions() {
-  const { copied, copy } = useCopy(profile.email);
+  // Like the pill in the header: the dock's island says "Email copied" too.
+  const { copied, copy } = useCopy(profile.email, { status: "Email copied" });
   const emailRef = useRef<HTMLButtonElement>(null);
   const bookRef = useRef<HTMLButtonElement>(null);
 

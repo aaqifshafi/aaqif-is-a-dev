@@ -35,6 +35,11 @@ function TooltipTrigger({
  * (like the dock and the hover cards), with no pointer arrow. It rises 4px and
  * fades in from its trigger; keyboard hints (`data-slot="kbd"`) sit in a
  * small rounded key chip.
+ *
+ * It moves on a transition, not keyframes, so leaving the trigger halfway
+ * through the entrance fades it back out from where it is, and coming back
+ * mid-exit brings it back from there (`presence-hold`, globals.css). Moving
+ * on to a neighbour's tooltip (`instant-open`) shows it at once.
  */
 function TooltipContent({
   className,
@@ -51,8 +56,9 @@ function TooltipContent({
           "z-50 inline-flex w-fit max-w-xs origin-(--radix-tooltip-content-transform-origin) items-center gap-1.5 rounded-lg border border-border bg-popover px-2.5 py-1.5 text-xs leading-none text-popover-foreground shadow-(--glass-shadow)",
           "has-data-[slot=kbd]:pr-1.5",
           "**:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-primary/8 **:data-[slot=kbd]:px-1.5 **:data-[slot=kbd]:py-1 **:data-[slot=kbd]:leading-none **:data-[slot=kbd]:text-on-surface-variant",
-          "data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
-          "data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "transition-[opacity,scale,translate] duration-150 ease-snappy starting:opacity-0 starting:scale-95",
+          "starting:data-[side=bottom]:-translate-y-1 starting:data-[side=left]:translate-x-1 starting:data-[side=right]:-translate-x-1 starting:data-[side=top]:translate-y-1",
+          "data-[state=instant-open]:transition-none data-closed:opacity-0 data-closed:scale-95 data-closed:animate-[presence-hold_150ms]",
           className
         )}
         {...props}

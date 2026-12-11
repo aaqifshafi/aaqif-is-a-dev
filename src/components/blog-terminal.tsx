@@ -46,7 +46,8 @@ export type BlogTerminalProps = { className?: string };
  *
  * Motion is reserved for this single, rarely-seen moment. Screen readers get
  * the whole message at once (the typed copy is aria-hidden), and reduced
- * motion shows the finished state with no typing.
+ * motion shows the finished state with no typing. Nobody has to sit through
+ * it: any key, or a press on the window, skips straight to the waiting prompt.
  */
 export function BlogTerminal({ className }: BlogTerminalProps) {
   // Only trust the motion preference after hydration, so the server and the
@@ -61,16 +62,20 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
   const [typed2, setTyped2] = useState(0);
   const [typing, setTyping] = useState(false);
   const [printed, setPrinted] = useState(0);
+  const [skipped, setSkipped] = useState(false);
 
-  const finished = reduce || phase === "done";
-  const shown1 = reduce ? FIRST_COMMAND.length : typed1;
-  const shown2 = reduce ? SECOND_COMMAND.length : typed2;
-  const linesShown = reduce ? OUTPUT.length : printed;
-  const secondPromptVisible = reduce || phase === "typing-2" || phase === "done";
+  // Reduced motion and a skip both show the end state with nothing typed out.
+  const atEnd = reduce || skipped;
+  const finished = atEnd || phase === "done";
+  const shown1 = atEnd ? FIRST_COMMAND.length : typed1;
+  const shown2 = atEnd ? SECOND_COMMAND.length : typed2;
+  const linesShown = atEnd ? OUTPUT.length : printed;
+  const secondPromptVisible = atEnd || phase === "typing-2" || phase === "done";
 
-  // The typing script. Runs once after hydration; every timer is cleared on unmount.
+  // The typing script. Runs once after hydration; every timer is cleared on
+  // unmount or on a skip.
   useEffect(() => {
-    if (!mounted || reduce) return;
+    if (!mounted || reduce || skipped) return;
     const timers: number[] = [];
     let t = timing.start;
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
@@ -98,7 +103,20 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
     at(t, () => setPhase("done"));
 
     return () => timers.forEach(window.clearTimeout);
-  }, [mounted, reduce]);
+  }, [mounted, reduce, skipped]);
+
+  // While it types, any key skips to the end. Modifier keys alone don't (they
+  // start a shortcut, like ⌘K), and the key that skips doesn't also run the
+  // command.
+  useEffect(() => {
+    if (!mounted || finished) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || ["Shift", "Meta", "Control", "Alt"].includes(event.key)) return;
+      setSkipped(true);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mounted, finished]);
 
   // Once the prompt is waiting, Return runs it — unless focus is in something else.
   useEffect(() => {
@@ -116,6 +134,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
 
   const caretFor = (line: 1 | 2): Caret | null => {
     if (reduce) return line === 2 ? "solid" : null;
+    if (skipped) return line === 2 ? "settle" : null;
     const onLine1 = phase === "idle" || phase === "typing-1";
     const onLine2 = phase === "typing-2" || phase === "done";
     if (line === 1 && !onLine1) return null;
@@ -135,6 +154,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
         initial={{ opacity: 0, transform: "translateY(12px)" }}
         animate={{ opacity: 1, transform: "translateY(0px)" }}
         transition={{ duration: reduce ? duration.fast : duration.slow, ease: easeSnappy }}
+        onPointerDown={finished ? undefined : () => setSkipped(true)}
         className="overflow-hidden rounded-xl border border-border bg-surface"
       >
         <div aria-hidden className="flex items-center gap-2 border-b border-border bg-surface-container-low px-4 py-2.5">

@@ -101,35 +101,6 @@
     }
   }
 
-  /* ⌘K palette opened by click: it settles 4px down into place from 97%
-     as its scrim fades in, and leaves a little faster than it came. Opened
-     from the keyboard, it appears and goes without either. */
-  --animate-palette-in: palette-in 200ms var(--ease-snappy) both;
-  --animate-palette-out: palette-out 150ms var(--ease-snappy) both;
-  --animate-scrim-in: scrim-in 200ms var(--ease-snappy) both;
-  --animate-scrim-out: scrim-out 150ms var(--ease-snappy) both;
-  @keyframes palette-in {
-    from {
-      opacity: 0;
-      transform: translateY(-4px) scale(0.97);
-    }
-  }
-  @keyframes palette-out {
-    to {
-      opacity: 0;
-      transform: scale(0.98);
-    }
-  }
-  @keyframes scrim-in {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes scrim-out {
-    to {
-      opacity: 0;
-    }
-  }
 
   /* radius scale (shadcn convention) — soft, modern rounding */
   --radius-sm: calc(var(--radius) - 4px);
@@ -374,11 +345,13 @@
       scroll-behavior: auto !important;
     }
   }
-  ::view-transition-group(root) {
+  /* Theme switch only: setThemeWithTransition puts .theme-reveal on <html>
+     for the length of the transition. Route transitions never match these. */
+  .theme-reveal::view-transition-group(root) {
     animation-timing-function: var(--expo-out);
   }
-  ::view-transition-old(root),
-  .dark::view-transition-old(root) {
+  .theme-reveal::view-transition-old(root),
+  .theme-reveal.dark::view-transition-old(root) {
     animation: none;
     animation-fill-mode: both;
     z-index: -1;
@@ -387,13 +360,13 @@
      setThemeWithTransition: the control that was clicked, or the middle of
      the screen). Size and position animate together, so the circle's centre
      stays on the origin while it grows to --reveal-size. */
-  ::view-transition-new(root) {
+  .theme-reveal::view-transition-new(root) {
     mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="20" cy="20" r="18" fill="white" filter="url(%23blur)"/></svg>')
       var(--reveal-x, 50vw) var(--reveal-y, 50vh) / 0 no-repeat;
     animation: theme-reveal 1s;
     animation-fill-mode: both;
   }
-  .dark::view-transition-new(root) {
+  .theme-reveal.dark::view-transition-new(root) {
     animation: theme-reveal 1s;
     animation-fill-mode: both;
   }
@@ -403,6 +376,46 @@
       mask-position:
         calc(var(--reveal-x, 50vw) - var(--reveal-size, 200vmax) / 2)
         calc(var(--reveal-y, 50vh) - var(--reveal-size, 200vmax) / 2);
+    }
+  }
+
+  /* Route transitions (React <ViewTransition>, `experimental.viewTransition`).
+     A work card's clip and name are the same objects as the case study's hero
+     and title, so they travel there (and back) on the morph timing: 450ms on
+     --ease-drawer, like the list/grid morph. A soft 2px blur mid-flight hides
+     the title's resampling. The rest of the page crossfades underneath, fast,
+     and identical pixels (the sky, the dock) hold still through it. */
+  ::view-transition-group(.work-morph) {
+    animation-duration: 450ms;
+    animation-timing-function: var(--ease-drawer);
+    border-radius: 14px;
+    overflow: clip;
+  }
+  ::view-transition-image-pair(.work-morph) {
+    animation: 450ms var(--ease-drawer) both work-morph-soften;
+  }
+  ::view-transition-old(.work-morph),
+  ::view-transition-new(.work-morph) {
+    animation-duration: 450ms;
+    animation-timing-function: var(--ease-drawer);
+  }
+  @keyframes work-morph-soften {
+    35% {
+      filter: blur(2px);
+    }
+  }
+  :root:not(.theme-reveal)::view-transition-old(root),
+  :root:not(.theme-reveal)::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--ease-snappy);
+  }
+  /* Reduced motion: nothing travels; the swap is a plain crossfade. */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) {
+      animation: none !important;
+    }
+    ::view-transition-image-pair(*) {
+      animation: none !important;
     }
   }
 }
@@ -607,4 +620,76 @@
 }
 .dark {
   --scrim: rgb(0 0 0 / 0.5);
+}
+
+/* ===========================================================================
+   INTERRUPTIBLE OVERLAYS — dialogs, tooltips and sheets can turn around
+
+   Keyframes always start from their first frame, so closing a panel halfway
+   through its entrance snapped it fully open before it left. These parts
+   move with CSS transitions instead (entering from `@starting-style`), and a
+   transition reverses from wherever it is.
+
+   Radix keeps a closing part mounted only while a CSS *animation* runs on
+   it, so the closed state also runs `presence-hold`: it changes nothing you
+   can see and lasts as long as the exit, e.g.
+   `data-closed:animate-[presence-hold_150ms]`. Under reduced motion the
+   global rule cuts it to nothing and the part goes at once.
+   =========================================================================== */
+@keyframes presence-hold {
+  to {
+    --presence-hold: 1;
+  }
+}
+
+/* The page is usable the moment a dialog or sheet starts to leave. Radix
+   blocks pointer events on <body> until the closing part unmounts, and the
+   part itself would still catch a click aimed at what's behind it (a row of
+   the ⌘K list, say). */
+body:has(:is([data-slot="dialog-content"], [data-slot="drawer-content"])[data-state="closed"]) {
+  pointer-events: auto !important;
+}
+:is(
+    [data-slot="dialog-content"],
+    [data-slot="dialog-overlay"],
+    [data-slot="drawer-content"],
+    [data-slot="drawer-overlay"],
+    [data-slot="tooltip-content"]
+  )[data-state="closed"] {
+  pointer-events: none !important;
+}
+
+/* Vaul opens and closes its sheet with keyframes too. Here the sheet slides
+   on Vaul's own transition and curve (0.5s, the iOS drawer curve), so
+   closing mid-open slides back down from where it is, and reopening mid-close
+   rises from there. Unlayered, so it outranks Vaul's injected styles. The
+   closed state is `!important` because a drag leaves Vaul's inline transform
+   (and `transition: none`) on the sheet: from there it slides away from the
+   finger's last position, as Vaul's own `to`-only keyframes did. */
+html [data-vaul-drawer][data-vaul-snap-points="false"][data-vaul-drawer-direction="bottom"][data-state="open"] {
+  animation-name: none;
+}
+@starting-style {
+  html [data-vaul-drawer][data-vaul-snap-points="false"][data-vaul-drawer-direction="bottom"][data-state="open"] {
+    transform: translate3d(0, var(--initial-transform, 100%), 0);
+  }
+}
+html [data-vaul-drawer][data-vaul-snap-points="false"][data-vaul-drawer-direction="bottom"][data-state="closed"] {
+  animation: presence-hold 0.5s;
+  transform: translate3d(0, var(--initial-transform, 100%), 0) !important;
+  transition: transform 0.5s var(--ease-drawer) !important;
+}
+html [data-vaul-overlay][data-vaul-snap-points="false"][data-state="open"] {
+  animation-name: none;
+  transition: opacity 0.5s var(--ease-drawer);
+}
+@starting-style {
+  html [data-vaul-overlay][data-vaul-snap-points="false"][data-state="open"] {
+    opacity: 0;
+  }
+}
+html [data-vaul-overlay][data-state="closed"] {
+  animation: presence-hold 0.5s;
+  opacity: 0 !important;
+  transition: opacity 0.5s var(--ease-drawer) !important;
 }
