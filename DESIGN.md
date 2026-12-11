@@ -132,6 +132,15 @@ nothing can fall back to a system face.
 
 - **Live clock** (`live-clock.tsx`): real local time for `profile.timezone`, mono + `tabular-nums`
   so it never jitters; hydration-safe, ticks each second. In the header status line.
+  - **Time gap** (`time-gap.tsx`): right after the header clock, how far it is from the visitor's own
+    clock, in `--outline`: `// 5h 30m ahead`, `// 3h 30m behind`, or `// same time as you`. Screen
+    readers get it in words ("5 hours 30 minutes ahead of your clock"). The server can't know the
+    visitor's timezone, so it renders an empty slot that the browser fills in after hydration. The
+    slot is always 19ch wide (the longest text), so the status line never re-wraps when it fills.
+    Header only: the Hire me card keeps the bare clock, because the Cal booker already shows slots in
+    the visitor's time.
+    <!-- 2026-12-11: idea taken from chanhdai.com's `// 1h ahead`; "Do 5" -->
+    Why: someone hiring from another timezone can see at a glance whether it's a sensible hour in Kashmir.
 - **Availability** (`availability-badge.tsx`): `● Available for work` with a soft pulsing emerald
   dot (`motion-safe:animate-ping`). **Header only** — it is the highest-value signal for the hiring
   audience, so it sits in the first viewport and is not diluted by a second copy in the footer.
