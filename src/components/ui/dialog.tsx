@@ -31,6 +31,11 @@ function DialogClose({
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+/**
+ * Overlay and panel enter from `@starting-style` and leave on a transition,
+ * so a dialog closed mid-entrance (or reopened mid-exit) turns around from
+ * where it is; `presence-hold` keeps it mounted for the exit (globals.css).
+ */
 function DialogOverlay({
   className,
   ...props
@@ -39,7 +44,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-(--scrim) duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-50 bg-(--scrim) transition-opacity duration-100 ease-snappy starting:opacity-0 data-closed:opacity-0 data-closed:animate-[presence-hold_100ms]",
         className
       )}
       {...props}
@@ -64,7 +69,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground shadow-(--glass-shadow) ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground shadow-(--glass-shadow) ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md transition-[opacity,scale,translate] duration-100 ease-snappy starting:opacity-0 starting:scale-95 data-closed:opacity-0 data-closed:scale-95 data-closed:animate-[presence-hold_100ms]",
           className
         )}
         {...props}

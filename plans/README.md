@@ -2,9 +2,11 @@
 
 Written by `improve-animations` against the craft-mode prototypes on `proto/standout-ideas` (dock island, Shift slow motion, inspect mode). Each plan is self-contained.
 
+**Update 2026-12-11:** Shift slow motion and inspect mode were removed from the site (the user decided they didn't make sense for visitors). Plan 001 and the slow-motion notes below are history only; the dock island stays.
+
 | # | Plan | Severity | Status |
 | --- | --- | --- | --- |
-| 001 | [Inspect mode: no layout animation on hover, no per-frame re-renders, draw in once](001-inspect-mode-motion.md) | HIGH | DONE |
+| 001 | [Inspect mode: no layout animation on hover, no per-frame re-renders, draw in once](001-inspect-mode-motion.md) | HIGH | RETIRED (inspect mode removed) |
 | 002 | [Dock island: exits faster than entrances, accelerated transforms, press feedback, shared timings](002-dock-island-motion.md) | MEDIUM | DONE |
 
 ## Execution order

@@ -176,13 +176,13 @@ export function CommandMenu({ className, onOpenChange }: CommandMenuProps) {
             className={cn(
               panel,
               keyboard
-                ? "data-open:animate-none data-closed:animate-none"
-                : "origin-top data-open:animate-palette-in data-closed:animate-palette-out",
+                ? "transition-none data-closed:animate-none"
+                : "origin-top duration-200 starting:-translate-y-1 starting:scale-[0.97] data-closed:scale-[0.98] data-closed:duration-150 data-closed:animate-[presence-hold_150ms]",
             )}
             overlayClassName={
               keyboard
-                ? "data-open:animate-none data-closed:animate-none"
-                : "data-open:animate-scrim-in data-closed:animate-scrim-out"
+                ? "transition-none data-closed:animate-none"
+                : "duration-200 data-closed:duration-150 data-closed:animate-[presence-hold_150ms]"
             }
           >
             <DialogTitle className="sr-only">{TITLE}</DialogTitle>

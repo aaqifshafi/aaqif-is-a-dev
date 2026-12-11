@@ -1,6 +1,5 @@
 "use client";
 
-import { IconHourglassLow, IconScan } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   useLayoutEffect,
@@ -11,7 +10,7 @@ import {
 } from "react";
 
 import { MorphIcon } from "@/components/morph-icon";
-import { clearStatus, dismissStatus, dockStatus, type DockStatus } from "@/lib/dock-status";
+import { clearStatus, dockStatus, type DockStatus } from "@/lib/dock-status";
 import { island } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -23,8 +22,6 @@ export type DockIslandProps = {
 
 function StatusIcon({ status }: { status: DockStatus }) {
   const className = cn("size-4 shrink-0", status.tone === "success" && "text-emerald-500");
-  if (status.icon === "slow") return <IconHourglassLow className={className} aria-hidden />;
-  if (status.icon === "inspect") return <IconScan className={className} aria-hidden />;
   if (status.icon) return <MorphIcon name={status.icon} className={className} />;
   return null;
 }
@@ -47,6 +44,15 @@ export function DockIsland({ children, className }: DockIslandProps) {
   const labelRef = useRef<HTMLSpanElement>(null);
   const [width, setWidth] = useState<number | undefined>(undefined);
 
+  // Whether this status took over from another one (a crossfade, no beat of
+  // delay) or from the buttons (which need a beat to blur out first).
+  const [shown, setShown] = useState(status);
+  const [replacing, setReplacing] = useState(false);
+  if (status !== shown) {
+    setShown(status);
+    setReplacing(shown !== null && status !== null);
+  }
+
   // The capsule's width is whichever layer is showing, measured at its natural size.
   useLayoutEffect(() => {
     const measure = () => {
@@ -63,7 +69,6 @@ export function DockIsland({ children, className }: DockIslandProps) {
 
   return (
     <motion.div
-      data-inspect-ignore
       className={cn("glass relative flex h-11 justify-end overflow-hidden rounded-full md:h-10", className)}
       initial={false}
       animate={width === undefined ? undefined : { width }}
@@ -85,11 +90,11 @@ export function DockIsland({ children, className }: DockIslandProps) {
           <motion.button
             key={status.id}
             type="button"
-            onClick={dismissStatus}
+            onClick={() => clearStatus()}
             aria-label={`${status.label}. Dismiss`}
             className="absolute inset-y-0 right-0 flex cursor-pointer items-center"
             initial={hidden}
-            animate={{ ...island.shown, transition: island.in }}
+            animate={{ ...island.shown, transition: replacing ? island.swap : island.in }}
             exit={{ ...hidden, transition: island.out }}
           >
             <span

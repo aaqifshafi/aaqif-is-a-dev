@@ -97,22 +97,6 @@ export const preview = {
 } as const;
 
 /**
- * Inspect mode (I / ⌘K). The column draws in top to bottom the first time it
- * opens in a visit (a rare, one-off moment, so it may take longer than UI
- * motion); later it just fades in. It always leaves at once and faster.
- */
-export const inspect = {
-  draw: { duration: 0.45, ease: easeSnappy },
-  fade: { duration: 0.3, ease: easeSnappy },
-  /** Gap between the outer column edges and the inner gutter lines, s. */
-  innerDelay: 0.05,
-  /** The width label lands as the lines finish, s. */
-  labelDelay: 0.12,
-  repeat: { duration: 0.15, ease: easeSnappy },
-  exit: { duration: 0.15, ease: easeSnappy },
-} as const;
-
-/**
  * The control dock's island (a status like "Email copied" replacing the
  * buttons). The capsule's width springs, with a little life, to fit the
  * message; the outgoing layer blurs away at once and fast, the incoming one
@@ -123,6 +107,12 @@ export const island = {
   width: { type: "spring", duration: 0.4, bounce: 0.15 },
   out: { duration: 0.15, ease: easeSnappy },
   in: { duration: 0.2, ease: easeSnappy, delay: 0.06 },
+  /**
+   * A status replacing a status. It doesn't wait: the old message is already
+   * blurring out, so the two crossfade instead of leaving the capsule empty
+   * for a frame or three.
+   */
+  swap: { duration: 0.2, ease: easeSnappy },
   hidden: { opacity: 0, filter: "blur(4px)", transform: "scale(0.96)" },
   shown: { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
   /**

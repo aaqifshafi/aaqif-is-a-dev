@@ -1,6 +1,6 @@
 # 001 — Inspect mode: stop animating layout on hover, stop re-rendering every frame, draw in once
 
-- **Status**: DONE
+- **Status**: RETIRED. Inspect mode was removed on 2026-12-11; nothing here applies any more.
 - **Commit**: c8833d7 (plus uncommitted prototype on branch `proto/standout-ideas`)
 - **Severity**: HIGH
 - **Category**: Performance · Purpose & frequency · Interruptibility · Cohesion & tokens

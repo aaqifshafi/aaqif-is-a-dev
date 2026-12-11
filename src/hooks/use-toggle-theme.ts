@@ -2,6 +2,7 @@ import { useTheme } from "next-themes";
 import { useCallback } from "react";
 
 import { useMounted } from "@/hooks/use-mounted";
+import { haptic } from "@/lib/haptics";
 import { play } from "@/lib/sound";
 import { setThemeWithTransition, type RevealOrigin } from "@/lib/theme";
 
@@ -18,10 +19,11 @@ export function useToggleTheme() {
 
   const toggle = useCallback(
     (origin?: RevealOrigin) => {
-      const next = isDark ? "light" : "dark";
-      // Lights on rises, lights off falls.
-      play(next === "light" ? "toggle-on" : "toggle-off");
-      setThemeWithTransition(setTheme, next, origin);
+      // Mid-reveal this turns the reveal around, so sound where it's heading.
+      const heading = setThemeWithTransition(setTheme, isDark ? "light" : "dark", origin);
+      // Lights on rises, lights off falls; a phone also feels it.
+      play(heading === "light" ? "toggle-on" : "toggle-off");
+      haptic();
     },
     [isDark, setTheme],
   );
