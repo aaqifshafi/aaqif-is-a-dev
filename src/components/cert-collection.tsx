@@ -8,6 +8,7 @@ import { HoverPreview, type PreviewItem } from "@/components/hover-preview";
 import { Reveal } from "@/components/reveal";
 import { useViewMode } from "@/components/view-mode";
 import { useHeightMorph } from "@/hooks/use-height-morph";
+import { dateTones, type DateTone } from "@/lib/date-tone";
 import { morph } from "@/lib/motion";
 import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,7 @@ export function CertCollection({ certs }: CertCollectionProps) {
   const { mode } = useViewMode();
   const grid = mode === "grid";
   const frame = useHeightMorph<HTMLDivElement>(mode);
+  const tones = dateTones(certs.map((cert) => Number(cert.year)));
 
   const previews: PreviewItem[] = certs.map((cert) => ({
     id: cert.index,
@@ -59,8 +61,8 @@ export function CertCollection({ certs }: CertCollectionProps) {
                 grid ? "grid grid-cols-2 gap-3 sm:grid-cols-3" : "flex flex-col gap-1",
               )}
             >
-              {certs.map((cert) => (
-                <CertItem key={cert.index} cert={cert} grid={grid} />
+              {certs.map((cert, index) => (
+                <CertItem key={cert.index} cert={cert} grid={grid} yearTone={tones[index]} />
               ))}
             </ul>
           </HoverPreview>
@@ -70,9 +72,14 @@ export function CertCollection({ certs }: CertCollectionProps) {
   );
 }
 
-type CertItemProps = { cert: Certification; grid: boolean };
+type CertItemProps = {
+  cert: Certification;
+  grid: boolean;
+  /** The year's colour: the more recent, the brighter. */
+  yearTone: DateTone;
+};
 
-function CertItem({ cert, grid }: CertItemProps) {
+function CertItem({ cert, grid, yearTone }: CertItemProps) {
   // A linked certificate is read once, through its link's name; the faces
   // repeat it visually and are hidden from assistive tech.
   const linked = cert.href ? true : undefined;
@@ -106,7 +113,7 @@ function CertItem({ cert, grid }: CertItemProps) {
               <p className="line-clamp-2 font-technical text-xs leading-snug text-primary">{cert.title}</p>
               <p className="flex items-baseline justify-between gap-2 font-technical text-[11px] text-outline">
                 <span className="truncate">{cert.issuer}</span>
-                <span className="shrink-0 tabular-nums">{cert.year}</span>
+                <span className={cn("shrink-0 tabular-nums", yearTone)}>{cert.year}</span>
               </p>
             </div>
           </motion.div>
@@ -128,7 +135,7 @@ function CertItem({ cert, grid }: CertItemProps) {
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <span className="font-technical text-[11px] text-outline">{cert.year}</span>
+              <span className={cn("font-technical text-[11px]", yearTone)}>{cert.year}</span>
               {cert.href && (
                 <IconArrowUpRight
                   aria-hidden

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconEye } from "@tabler/icons-react";
 import { motion } from "motion/react";
+import { RollingNumber } from "@/components/rolling-number";
 import { duration, easeSnappy } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -76,7 +77,7 @@ export function VisitorCount({
         className={cn("inline-flex items-center gap-1.5", className)}
       >
         <IconEye className="size-3 shrink-0" aria-hidden />
-        <span className="tabular-nums">{views.toLocaleString("en-US")}</span>
+        <RollingNumber value={views} />
         <span>{views === 1 ? "view" : "views"}</span>
       </motion.span>
       {separator === "trailing" ? dot : null}

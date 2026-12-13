@@ -3,6 +3,7 @@
 import React, { use } from "react"
 import { format } from "date-fns"
 
+import { RollingNumber } from "@/components/rolling-number"
 import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { ScrambleLink } from "@/components/scramble-link"
@@ -76,7 +77,7 @@ export function GitHubContributions({
         <ContributionGraphTotalCount>
           {({ totalCount, year }) => (
             <span className="font-technical text-[11px] text-outline">
-              {totalCount.toLocaleString("en")} contributions in {year} on{" "}
+              <RollingNumber value={totalCount} /> contributions in {year} on{" "}
               <ScrambleLink
                 href={githubProfileUrl}
                 external

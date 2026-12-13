@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { GridColumn, GridDivider } from "@/components/grid-frame";
 import { Signature } from "@/components/ui/signature";
 import { ScrambleLink } from "@/components/scramble-link";
@@ -10,6 +9,9 @@ const inspirations = [
   { label: "chanhdai.com", href: "https://chanhdai.com" },
   { label: "vercel.com", href: "https://vercel.com" },
   { label: "ui.aceternity.com", href: "https://ui.aceternity.com" },
+  { label: "linear.app", href: "https://linear.app" },
+  { label: "resend.com", href: "https://resend.com" },
+  { label: "emilkowal.ski", href: "https://emilkowal.ski" },
 ];
 
 const underline =
@@ -25,7 +27,8 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-baseline gap-x-0 gap-y-0.5 font-technical text-[11px] leading-relaxed text-outline/50">
           <span className="mr-1">Inspired by</span>
           {inspirations.map((item, i) => (
-            <Fragment key={item.href}>
+            // The slash rides with the link before it, so a wrapped line never starts with one.
+            <span key={item.href} className="inline-flex items-baseline">
               <ScrambleLink
                 href={item.href}
                 external
@@ -36,7 +39,7 @@ export function SiteFooter() {
               {i < inspirations.length - 1 && (
                 <span className="mx-1.5 select-none text-outline-variant">/</span>
               )}
-            </Fragment>
+            </span>
           ))}
         </div>
       </GridColumn>

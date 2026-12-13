@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { SantoorStrings } from "@/components/santoor-strings";
 import { cn } from "@/lib/utils";
 
 export type GridColumnProps = {
@@ -74,10 +75,14 @@ const nodeCorners = [
  * them hang ~2px past the right edge. `overflow-x-clip` trims that overhang
  * without adding a horizontal scroll; unlike `hidden` it leaves `overflow-y`
  * visible, so the nodes still cross the rules above and below.
+ *
+ * The hatch can be played: `SantoorStrings` puts a canvas over each margin
+ * (never over the column), and a press and drag strikes the stripes.
  */
 export function GridBand({ children, className }: GridBandProps) {
   return (
     <div className="relative overflow-x-clip border-y border-y-grid-line md:bg-hatch">
+      <SantoorStrings />
       <GridColumn className={cn("bg-background", className)}>
         {children}
       </GridColumn>
