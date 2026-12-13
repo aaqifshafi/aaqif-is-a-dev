@@ -127,14 +127,19 @@ export function RollingNumber({ value, className }: RollingNumberProps) {
           glyph.kind === "separator" ? (
             <span key={glyph.key}>{glyph.char}</span>
           ) : (
-            <span key={glyph.key} className="relative inline-block w-[1ch] [clip-path:inset(0)]">
+            <span key={glyph.key} className="relative inline-block w-[1ch]">
               {/* Sizes the window and sets its baseline; the strip draws the digit. */}
               <span className="invisible">{glyph.digit}</span>
-              <span
-                data-rows={glyph.rows}
-                data-strip={glyph.strip}
-                className="absolute inset-x-0 bottom-0 whitespace-pre before:content-[attr(data-strip)]"
-              />
+              {/* Clips the strip to the window and keeps it out of the page's
+                  size: Safari leaves a page as tall as a parked strip reaches,
+                  even after it has rolled home. */}
+              <span className="absolute inset-0 overflow-hidden">
+                <span
+                  data-rows={glyph.rows}
+                  data-strip={glyph.strip}
+                  className="absolute inset-x-0 bottom-0 whitespace-pre before:content-[attr(data-strip)]"
+                />
+              </span>
             </span>
           ),
         )}
