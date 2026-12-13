@@ -29,7 +29,7 @@ export async function generateMetadata({
   const project = work.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.company} — Aaqif Shafi`,
+    title: `${project.company} · Aaqif Shafi`,
     description: project.blurb,
   };
 }

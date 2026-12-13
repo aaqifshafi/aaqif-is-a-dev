@@ -146,7 +146,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
   return (
     <div className={cn("w-full max-w-md", className)}>
       {/* The message, all at once, for assistive tech. */}
-      <h1 className="sr-only">Blog — coming soon</h1>
+      <h1 className="sr-only">Blog: coming soon</h1>
       <p className="sr-only">{OUTPUT.join(" ")}</p>
 
       {/* The window lands once: a short rise and fade, then the terminal takes over. */}
@@ -163,7 +163,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
             <span className="size-2 rounded-full bg-border-strong/40" />
             <span className="size-2 rounded-full bg-border-strong/30" />
           </span>
-          <span className="ml-1 font-technical text-[11px] text-outline">~/blog — zsh</span>
+          <span className="ml-1 font-technical text-[11px] text-outline">~/blog · zsh</span>
         </div>
 
         <div className="space-y-4 p-6 font-technical text-[11px] leading-relaxed text-on-surface-variant sm:p-8">
