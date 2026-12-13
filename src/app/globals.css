@@ -170,6 +170,11 @@
   --heat-3: #46413a;
   --heat-4: #141210;
 
+  /* the sky's only colors (SkyScene): chinar red in autumn, almond blossom in
+     spring. Muted, and legible as dots on the page (4.8:1 and 3.3:1). */
+  --sky-chinar: #a65a3c;
+  --sky-blossom: #c4708a;
+
   --radius: 0.625rem;
 
   --sidebar: #faf8f4;
@@ -244,6 +249,10 @@
   --heat-2: #64605a;
   --heat-3: #928c83;
   --heat-4: #f5f1ea;
+
+  /* the sky's chinar and almond blossom on the dark page (5.8:1 and 10.6:1) */
+  --sky-chinar: #c07a58;
+  --sky-blossom: #e3b5bf;
 
   --radius: 0.625rem;
 
@@ -465,15 +474,86 @@
   );
 }
 
+/* The hero name's drafting copy (`ScanlineName`): the margins' hatch drawn in
+   ink, its gap closed up so the stripes still read as letters at 24-30px.
+   Pair with `bg-clip-text text-transparent`. */
+@utility bg-hatch-ink {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--primary) 0 var(--hatch-line),
+    transparent var(--hatch-line) calc(var(--hatch-line) + 2px)
+  );
+}
+
+/* Touch screens have no pointer to follow, so scrolling drives the hero
+   name's scanline instead: as the sky scrolls away, the rule sweeps down
+   through the name and leaves it hatched. Each part of `ScanlineName` wears
+   this and names itself with `data-scanline`. Without scroll-driven
+   animations, or with reduced motion, the name stays solid. */
+@utility scanline-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @media not all and (hover: hover) and (pointer: fine) {
+      @supports (animation-timeline: scroll()) {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--sky-h);
+        &[data-scanline="ink"] {
+          animation-name: scanline-ink;
+        }
+        &[data-scanline="draft"] {
+          animation-name: scanline-draft;
+        }
+        &[data-scanline="rule"] {
+          animation-name: scanline-rule;
+        }
+      }
+    }
+  }
+}
+@keyframes scanline-ink {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes scanline-draft {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes scanline-rule {
+  from {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
 /* ===========================================================================
    SKY — the header scene (see `SkyScene`)
 
    The scene opens every page; the profile row overlaps its bottom edge and the
-   grid rails start where it ends. Its layers are painted once, then moved only
-   by the compositor: they sink at different rates as the page scrolls (far
-   layers lag, so the moon sets behind the ridges), and stars, clouds and the
-   odd shooting star move on plain CSS animations. Under reduced motion the
-   parallax is off and the global rule ends every loop on a still frame.
+   grid rails start where it ends. Ranges, Dal Lake and its far shore, sky:
+   every layer is painted once, then moved only by the compositor. They sink
+   at different rates as the page scrolls (far layers lag, so the moon sets
+   behind the ridges), and stars, clouds, falling snow, the moon path's
+   glints, a shikara crossing the lake, chimney smoke and the odd shooting
+   star move on plain CSS animations, in whole-dot steps where they travel.
+   Under reduced motion the parallax is off and the global rule ends every
+   loop on a still frame.
    =========================================================================== */
 :root {
   --sky-h: 9.5rem;
@@ -500,7 +580,8 @@
   }
 }
 
-/* Two star layers breathing out of phase; set --twinkle for the period. */
+/* Two star layers breathing out of phase, and the moon path's two glint
+   layers; set --twinkle for the period. */
 @utility sky-twinkle {
   animation: sky-twinkle var(--twinkle, 6s) ease-in-out infinite;
 }
@@ -521,6 +602,62 @@
 @keyframes sky-drift {
   to {
     translate: -50% 0;
+  }
+}
+
+/* Falling snow, and autumn's leaves. The strip is two scenes tall, with
+   everything on it drawn twice, a scene apart (and --snow-drift apart
+   sideways), so sliding it down one scene and left --snow-drift per loop
+   wraps seamlessly. One step per dot each way (SkyScene sets --snow-steps and
+   --snow-drift-steps), so things fall in hard pixel moves. Set --snow-fall
+   for the period. Under reduced motion the loop ends at once and the strip
+   rests on a still, evenly scattered frame. */
+@utility sky-snow {
+  animation:
+    sky-snow-fall var(--snow-fall, 12s) steps(var(--snow-steps, 1)) infinite,
+    sky-snow-drift var(--snow-fall, 12s) steps(var(--snow-drift-steps, 1)) infinite;
+}
+@keyframes sky-snow-fall {
+  from {
+    translate: 0 -50%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes sky-snow-drift {
+  to {
+    transform: translateX(calc(var(--snow-drift, 0px) * -1));
+  }
+}
+
+/* The shikara crossing the lake. Its strip is two scenes wide with the boat
+   drawn twice, a scene apart, so sliding it one scene to the right brings
+   back the frame it started on. One step per dot (SkyScene sets --sail-steps
+   and --sail-time), so it glides in whole-dot moves. Under reduced motion the
+   loop ends at once on that same frame: the boat at rest on open water. */
+@utility sky-sail {
+  animation: sky-sail var(--sail-time, 150s) steps(var(--sail-steps, 1)) infinite;
+}
+@keyframes sky-sail {
+  from {
+    translate: -50% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Chimney smoke as a flipbook: its frames are stacked down the sheet, and each
+   step lifts the sheet one frame inside its window (SkyScene sets
+   --smoke-frames). Every frame is a whole still, a thin wisp from each chimney
+   up, so the loop can rest on its first under reduced motion. */
+@utility sky-smoke {
+  animation: sky-smoke var(--smoke-time, 5.4s) steps(var(--smoke-frames, 1)) infinite;
+}
+@keyframes sky-smoke {
+  to {
+    translate: 0 -100%;
   }
 }
 
@@ -623,6 +760,74 @@
 }
 
 /* ===========================================================================
+   HINTS — floating notes with a pixel arrow (see `FloatingHint`)
+
+   A hint waits, hidden, until it's due. Then its note rises into place, its
+   arrow draws itself out from the note dot by dot (tail to tip, then the
+   head), and the whole hint floats in whole-pixel steps, like the resident.
+   It stays, however often its thing is used. Only when what it points at
+   steps away (the resident walking off) does it leave, faster than it came,
+   by a fade alone. Reduced motion: it appears and holds still.
+
+   From when it's due:
+       0ms   the note fades up 4px (300ms); the hint fades in with it
+     140     the arrow draws, 18ms a dot (about 400ms for a 22-dot arrow)
+     900     it floats: up 1px, 2px, 1px, back, 600ms each, round and round
+   `--i` on each dot is its place in drawing order (`HintArrow`).
+   =========================================================================== */
+@utility hint {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-snappy);
+  &[data-state="on"] {
+    opacity: 1;
+    transition-duration: 300ms;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state="on"] {
+      animation: hint-float 2400ms steps(1) 900ms infinite;
+    }
+  }
+}
+@utility hint-note {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-state="on"] > & {
+      animation: hint-rise 300ms var(--ease-snappy) both;
+    }
+  }
+}
+@utility hint-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-state="on"] & {
+      animation: hint-dot 1ms calc(140ms + var(--i, 0) * 18ms) both;
+    }
+  }
+}
+@keyframes hint-rise {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes hint-dot {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hint-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25%,
+  75% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* ===========================================================================
    INTERRUPTIBLE OVERLAYS — dialogs, tooltips and sheets can turn around
 
    Keyframes always start from their first frame, so closing a panel halfway
@@ -692,4 +897,423 @@ html [data-vaul-overlay][data-state="closed"] {
   animation: presence-hold 0.5s;
   opacity: 0 !important;
   transition: opacity 0.5s var(--ease-drawer) !important;
+}
+
+/* ===========================================================================
+   RESIDENT — the pixel man on the first rule (see `PixelResident`)
+
+   A young man in a pheran and a karakul cap who sits on the edge of the
+   rule under the profile, his legs over the side. Once a Kashmir day he
+   walks on; later visits find him already sitting. He moves in whole dots
+   (steps()), on transform and opacity only, so he stays crisp. JS only sets
+   state on the root (`data-resident`, `data-look`, `data-wave`,
+   `data-press`) and opens the bubble (`data-open`); every move is here.
+
+   The walk-on, from when he sets off (--lead after his spot is in view):
+       0ms   fades in at the right and walks 56 dots left along the rule,
+             40ms a dot, a stride every 320ms
+     2240    turns to face the page
+     2600    crouches
+     2760    sits; `data-resident` turns "seated" as resident-sit ends
+
+   Seated, each part on its own clock, so the loops never line up:
+     legs    swing a few times every 7.2s, from 1.2s after he sits
+     lids    blink at 1.9s, 5s, and twice at 8.3s, of every 9.6s
+     eyes    glance left at 4.2s, up at 7.6s and right at 10s of every
+             13.6s; a mouse near him overrides that (`data-look`)
+     heat    in winter the kangri's ember shifts and sparks, every 2.8s
+
+   Clicked, he waves for a second (`data-wave`, 220ms a frame) and says a
+   line in his bubble: in over 150ms from 95%, out over 100ms, 2.4s after
+   the last click. Held down (`data-press`), he flinches: head down a dot,
+   eyes shut. Five clicks in 3s and he's had enough (`data-resident` turns
+   "leave"): up at 0ms, facing the page at 120ms, walking off right at
+   360ms, gone at 2600ms. He walks on again 6s later.
+
+   Under reduced motion he's seated from the start and still: the global
+   rule runs each loop once in an instant, and every loop ends at rest. A
+   click still shows the bubble, without the wave or the pop.
+
+   A frame is 18 × 27 dots, the rule under row 22 (`FRAME` in
+   `src/lib/pixel-resident.ts`). `--dot` is set to whole device pixels in JS.
+   =========================================================================== */
+@utility resident {
+  --dot: 2px;
+  --lead: 500ms;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-snappy);
+  &[data-resident] {
+    opacity: 1;
+  }
+}
+
+/* His box on the rule: a frame wide, as tall as the rows above the rule. */
+@utility resident-mover {
+  width: calc(var(--dot) * 18);
+  height: calc(var(--dot) * 22);
+  [data-resident="enter"] & {
+    animation:
+      resident-walk-in 2240ms steps(56) var(--lead) both,
+      resident-arrive 280ms var(--ease-snappy) var(--lead) both;
+  }
+  [data-resident="leave"] & {
+    animation:
+      resident-walk-out 2240ms steps(56) 360ms both,
+      resident-depart 280ms ease-in 2320ms both;
+  }
+}
+
+/* A window one frame wide onto a strip of frames. */
+@utility resident-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--dot) * 18);
+  height: calc(var(--dot) * 27);
+  overflow: hidden;
+}
+
+/* A strip's art: as tall as its window, as wide as all its frames. */
+@utility resident-art {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* Walking on, right to left: four frames, two dots each. */
+@utility resident-walking {
+  opacity: 0;
+  [data-resident="enter"] & {
+    animation: resident-show 2240ms var(--lead);
+    & > svg {
+      animation: resident-stride 320ms steps(4) var(--lead) 7;
+    }
+  }
+}
+
+/* Walking off, left to right. */
+@utility resident-leaving {
+  opacity: 0;
+  [data-resident="leave"] & {
+    animation: resident-show 2240ms 360ms;
+    & > svg {
+      animation: resident-stride 320ms steps(4) 360ms 7;
+    }
+  }
+}
+
+/* Standing, facing the page: on his way down to sit, or getting up to go. */
+@utility resident-acting {
+  opacity: 0;
+  [data-resident="enter"] & {
+    animation: resident-show 520ms calc(var(--lead) + 2240ms);
+    & > svg {
+      animation: resident-sit-down 520ms step-end calc(var(--lead) + 2240ms) both;
+    }
+  }
+  [data-resident="leave"] & {
+    animation: resident-show 360ms;
+    & > svg {
+      animation: resident-get-up 360ms step-end both;
+    }
+  }
+}
+
+/* Sitting: body, legs, kangri heat and eyes stacked, shown together. */
+@utility resident-seat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  [data-resident="enter"] & {
+    animation: resident-sit 1ms calc(var(--lead) + 2760ms) forwards;
+  }
+  [data-resident="seated"] & {
+    opacity: 1;
+  }
+}
+
+/* Body strip: at rest, waving (two frames), flinching. */
+@utility resident-body {
+  [data-wave] & > svg {
+    animation: resident-wave 440ms step-end infinite;
+  }
+  [data-press] & > svg {
+    animation: none;
+    translate: calc(var(--dot) * -54) 0;
+  }
+}
+
+/* Legs strip: at rest, left foot out, right foot out. */
+@utility resident-legs {
+  [data-resident="seated"] & > svg {
+    animation: resident-swing 7200ms step-end 1200ms infinite;
+  }
+}
+
+/* Heat strip, over the kangri: as it is, a second ember, the ember moved, a spark. */
+@utility resident-heat {
+  [data-resident="seated"] & > svg {
+    animation: resident-heat 2800ms step-end infinite;
+  }
+}
+
+/* The eyes' window drops a dot with his head when he flinches. */
+@utility resident-eyes {
+  [data-press] & {
+    translate: 0 var(--dot);
+  }
+}
+
+/* Eyes and lids together, moved through the looks: ahead, left, right,
+   up-left, up-right. Glancing about on their own, or at a near mouse. */
+@utility resident-look {
+  position: relative;
+  width: max-content;
+  height: 100%;
+  [data-resident="seated"] & {
+    animation: resident-glance 13600ms step-end 2400ms infinite;
+  }
+  [data-look] & {
+    animation: none;
+  }
+  [data-look="left"] & {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  [data-look="right"] & {
+    translate: calc(var(--dot) * -36) 0;
+  }
+  [data-look="up-left"] & {
+    translate: calc(var(--dot) * -54) 0;
+  }
+  [data-look="up-right"] & {
+    translate: calc(var(--dot) * -72) 0;
+  }
+}
+
+/* Lids, over the eyes: shut for a blink, and while he flinches. */
+@utility resident-lids {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  [data-resident="seated"] & {
+    animation: resident-blink 9600ms step-end 600ms infinite;
+  }
+  [data-press] & {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* What takes the click: his own box, widened to 44px, once he's sitting. */
+@utility resident-hit {
+  position: absolute;
+  top: calc(var(--dot) * 4 - 4px);
+  left: calc(var(--dot) * 2 - 6px);
+  width: calc(var(--dot) * 16 + 12px);
+  height: calc(var(--dot) * 23 + 8px);
+  pointer-events: none;
+  [data-resident="seated"] & {
+    pointer-events: auto;
+  }
+}
+
+/* His bubble, over his head. It hangs from its tail's tip, which points at
+   his cap, so a longer line grows it leftward; it pops from there too. */
+@utility resident-bubble {
+  position: absolute;
+  right: calc(var(--dot) * 3);
+  bottom: 100%;
+  opacity: 0;
+  scale: 0.95;
+  transform-origin: calc(100% - var(--dot) * 2.5) calc(100% + var(--dot) * 3);
+  transition:
+    opacity 100ms ease-in,
+    scale 0ms 100ms;
+  &[data-open] {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 150ms var(--ease-snappy),
+      scale 150ms var(--ease-snappy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    scale: 1;
+  }
+}
+
+/* A paper box, a dot of outline, its corner dots clipped off. */
+@utility resident-bubble-box {
+  padding: calc(var(--dot) * 3) calc(var(--dot) * 4);
+  border: var(--dot) solid currentColor;
+  background-color: var(--color-background);
+  clip-path: polygon(
+    var(--dot) 0,
+    calc(100% - var(--dot)) 0,
+    calc(100% - var(--dot)) var(--dot),
+    100% var(--dot),
+    100% calc(100% - var(--dot)),
+    calc(100% - var(--dot)) calc(100% - var(--dot)),
+    calc(100% - var(--dot)) 100%,
+    var(--dot) 100%,
+    var(--dot) calc(100% - var(--dot)),
+    0 calc(100% - var(--dot)),
+    0 var(--dot),
+    var(--dot) var(--dot)
+  );
+}
+
+/* The tail, 4 × 4 dots: its top row opens the box's bottom edge. */
+@utility resident-bubble-tail {
+  position: absolute;
+  top: calc(100% - var(--dot));
+  right: calc(var(--dot) * 2);
+  width: calc(var(--dot) * 4);
+  height: calc(var(--dot) * 4);
+}
+
+@keyframes resident-walk-in {
+  from {
+    translate: calc(var(--dot) * 56) 0;
+  }
+}
+@keyframes resident-walk-out {
+  to {
+    translate: calc(var(--dot) * 56) 0;
+  }
+}
+@keyframes resident-arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes resident-depart {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes resident-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+/* Its end is when he's seated. */
+@keyframes resident-sit {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes resident-stride {
+  to {
+    translate: -100% 0;
+  }
+}
+/* Act strip: standing, then crouching. */
+@keyframes resident-sit-down {
+  0% {
+    translate: 0 0;
+  }
+  69.23%,
+  100% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+}
+@keyframes resident-get-up {
+  0% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  33.33%,
+  100% {
+    translate: 0 0;
+  }
+}
+/* Body strip: two wave frames, back and forth. */
+@keyframes resident-wave {
+  0%,
+  100% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  50% {
+    translate: calc(var(--dot) * -36) 0;
+  }
+}
+/* Legs strip: a few swings, a long rest, two more, another rest. */
+@keyframes resident-swing {
+  0%,
+  21.67%,
+  29.17%,
+  36.67%,
+  44.17%,
+  69.72%,
+  78.33%,
+  100% {
+    translate: 0 0;
+  }
+  16.67%,
+  31.67%,
+  63.89% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  24.17%,
+  39.17%,
+  72.5% {
+    translate: calc(var(--dot) * -36) 0;
+  }
+}
+/* Lids: 120ms blinks, unevenly spaced. */
+@keyframes resident-blink {
+  0%,
+  21.04%,
+  53.33%,
+  87.71%,
+  90.83%,
+  100% {
+    opacity: 0;
+  }
+  19.79%,
+  52.08%,
+  86.46%,
+  89.58% {
+    opacity: 1;
+  }
+}
+/* Look track: ahead, a look left, one up at the page, one right. */
+@keyframes resident-glance {
+  0%,
+  39.71%,
+  61.76%,
+  80.15%,
+  100% {
+    translate: 0 0;
+  }
+  30.88% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  55.88% {
+    translate: calc(var(--dot) * -54) 0;
+  }
+  73.53% {
+    translate: calc(var(--dot) * -36) 0;
+  }
+}
+/* Heat strip: the ember brightens, moves along the coals, settles; a spark. */
+@keyframes resident-heat {
+  0%,
+  57.14%,
+  85.71%,
+  100% {
+    translate: 0 0;
+  }
+  28.57% {
+    translate: calc(var(--dot) * -18) 0;
+  }
+  42.86% {
+    translate: calc(var(--dot) * -36) 0;
+  }
+  75% {
+    translate: calc(var(--dot) * -54) 0;
+  }
 }

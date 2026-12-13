@@ -13,6 +13,7 @@ import { WorkLogoTile } from "@/components/work-logo-tile";
 import { WorkMedia } from "@/components/work-media";
 import { WorkHoverPreview } from "@/components/work-preview";
 import { useHeightMorph } from "@/hooks/use-height-morph";
+import { dateTones, periodEnd, type DateTone } from "@/lib/date-tone";
 import { morph } from "@/lib/motion";
 import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -73,6 +74,7 @@ export function WorkCollection({ projects }: WorkCollectionProps) {
   const { mode } = useViewMode();
   const grid = mode === "grid";
   const frame = useHeightMorph<HTMLDivElement>(mode);
+  const tones = dateTones(projects.map((project) => periodEnd(project.period)));
 
   return (
     <Reveal>
@@ -80,8 +82,8 @@ export function WorkCollection({ projects }: WorkCollectionProps) {
         <div ref={frame} className="[overflow-anchor:none]">
           <WorkHoverPreview projects={projects} enabled={!grid}>
             <ul className={cn("group/list flex flex-col", grid ? "gap-4" : "gap-1")}>
-              {projects.map((project) => (
-                <WorkItem key={project.slug} project={project} grid={grid} />
+              {projects.map((project, index) => (
+                <WorkItem key={project.slug} project={project} grid={grid} dateTone={tones[index]} />
               ))}
             </ul>
           </WorkHoverPreview>
@@ -91,7 +93,12 @@ export function WorkCollection({ projects }: WorkCollectionProps) {
   );
 }
 
-type WorkItemProps = { project: WorkProject; grid: boolean };
+type WorkItemProps = {
+  project: WorkProject;
+  grid: boolean;
+  /** The period's colour: the more recent its end, the brighter. */
+  dateTone: DateTone;
+};
 
 /**
  * One project: a row in the list, a card in the grid. The company name is the
@@ -99,7 +106,7 @@ type WorkItemProps = { project: WorkProject; grid: boolean };
  * clickable while the link keeps a short accessible name and the clip's pause
  * button can sit above it without nesting interactive elements.
  */
-function WorkItem({ project, grid }: WorkItemProps) {
+function WorkItem({ project, grid, dateTone }: WorkItemProps) {
   const external = Boolean(project.liveUrl);
   const href = project.liveUrl ?? `/work/${project.slug}`;
   const hasMedia = Boolean(project.video ?? project.image);
@@ -154,9 +161,18 @@ function WorkItem({ project, grid }: WorkItemProps) {
                 </ViewTransition>
                 {project.active && <ActiveBadge />}
               </div>
-              <span className={cn("font-technical text-[11px] text-outline", !grid && "truncate")}>
-                {project.role} · <span className="whitespace-nowrap">{project.period}</span>
-              </span>
+              {grid ? (
+                <span className="font-technical text-[11px] text-outline">
+                  {project.role} · <span className={cn("whitespace-nowrap", dateTone)}>{project.period}</span>
+                </span>
+              ) : (
+                // One line in the list: the role gives way, the dates never do.
+                <span className="flex min-w-0 gap-[1ch] font-technical text-[11px] text-outline">
+                  <span className="truncate">{project.role}</span>
+                  <span>·</span>
+                  <span className={cn("shrink-0 whitespace-nowrap", dateTone)}>{project.period}</span>
+                </span>
+              )}
             </div>
           </div>
           <IconArrowUpRight

@@ -1,4 +1,4 @@
-import { defineSound, ensureReady, setMasterVolume, type PlayOptions } from "@web-kits/audio";
+import { defineSound, ensureReady, getMasterBus, setMasterVolume, type PlayOptions } from "@web-kits/audio";
 
 // The "Minimal" patch from the @web-kits/audio registry, installed with
 // `bunx @web-kits/audio add minimal` (generated into .web-kits/, do not edit):
@@ -70,6 +70,20 @@ export async function unlockAudio(): Promise<boolean> {
 export function play(name: SoundName, options?: PlayOptions) {
   if (!enabled || !unlocked) return;
   sounds[name](options);
+}
+
+/**
+ * The running AudioContext and the master bus to play into, for a sound the
+ * patch doesn't have (the santoor strings synthesise their own). Null while
+ * sound is off or audio isn't unlocked yet, so such a sound follows the same
+ * rules as `play()` and never makes a second context.
+ */
+export function audioOutput(): { context: AudioContext; destination: AudioNode } | null {
+  if (!enabled || !unlocked) return null;
+  // Unlocking already made the context and its master bus; this only looks them up.
+  const destination = getMasterBus();
+  const { context } = destination;
+  return context instanceof AudioContext && context.state === "running" ? { context, destination } : null;
 }
 
 /** Turn sound on or off, persist it, and notify subscribers. */

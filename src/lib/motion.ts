@@ -46,6 +46,22 @@ export const bootDelay = {
   heroTagline: 260,
 } as const;
 
+/**
+ * Counts that roll into place like an odometer the first time they scroll
+ * into view (`RollingNumber`). Every digit column runs the same strong
+ * ease-out for the same time, the ones first and each column to its left a
+ * beat later (`stagger`). On the way, the ones pass through `turns` extra full
+ * laps and each column to their left one lap fewer, so the low digits blur
+ * past while the high ones barely move. For WAAPI (`element.animate`): times
+ * in ms, the curve as a CSS easing.
+ */
+export const odometer = {
+  duration: 1100,
+  stagger: 45,
+  turns: 2,
+  easing: `cubic-bezier(${easeSnappy.join(", ")})`,
+} as const;
+
 /** A container whose children animate in on a stagger (pair with `staggerItem`). */
 export const staggerContainer = (stagger = 0.06, delayChildren = 0): Variants => ({
   hidden: {},
@@ -94,6 +110,22 @@ export const preview = {
   open: { duration: 0.34, ease: easeSnappy, delay: 0.14 },
   close: { duration: 0.18, ease: easeSnappy },
   swap: 280,
+} as const;
+
+/**
+ * The hero name's scanline (`ScanlineName`): a 1px rule at the pointer's
+ * height, solid ink above it and the hatched drafting copy below. It trails
+ * the pointer a touch (about a tenth of a second) on a critically damped
+ * spring, tighter than the preview's: a ruler that overshot the pointer would
+ * read as wobble. It fades in where the pointer enters; on leave it fades out
+ * while it springs down to `rest` (a fraction of the name's height below its
+ * top), so the ink wipes back down over the whole name.
+ */
+export const scanline = {
+  follow: { stiffness: 400, damping: 40, mass: 1 },
+  show: { duration: duration.fast, ease: easeSnappy },
+  hide: { duration: duration.base, ease: easeFluid },
+  rest: 1.4,
 } as const;
 
 /**
