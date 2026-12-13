@@ -68,8 +68,9 @@ const settle =
 
 /**
  * Shown while the pointer is on the orb, after the hover delay floating UI
- * uses, and gone the moment it leaves: the orb's halo (or longer rays), and
- * its hint again once the hint has been used.
+ * uses, and gone the moment it leaves: the orb's halo (or longer rays). On
+ * the orb's hint it only brings the hint early, before it's due; once due,
+ * the hint stays whatever the pointer does.
  */
 const onOrb =
   "[@media(hover:hover)]:group-has-[button:hover]/sky:opacity-100 [@media(hover:hover)]:group-has-[button:hover]/sky:delay-140";
@@ -104,11 +105,11 @@ const orbLabel = (
  *
  * The moon and the sun are drawn like the toggle's icons and are a second
  * theme toggle. A floating hint ("// lights on", or off) points a pixel arrow
- * at the orb until the orb is first clicked; after that, pointing at the orb
- * brings the hint back, with a halo round the moon (or longer rays on the
- * sun). A click grows the new theme out of the orb. The scene is decorative
- * and hidden from assistive tech; the dock's toggle and `T` are the
- * accessible ways to switch.
+ * at the orb 1.8s after it comes into view, and stays, on every visit and
+ * after every click. Pointing at the orb brings a halo round the moon (or
+ * longer rays on the sun). A click grows the new theme out of the orb. The
+ * scene is decorative and hidden from assistive tech; the dock's toggle and
+ * `T` are the accessible ways to switch.
  */
 export function SkyScene() {
   const { toggle } = useToggleTheme();
