@@ -940,6 +940,8 @@ html [data-vaul-overlay][data-state="closed"] {
 @utility resident {
   --dot: 2px;
   --lead: 500ms;
+  /* What hangs below the rule: his legs (five dots) and his hit area's 4px. */
+  --below: calc(var(--dot) * 5 + 4px);
   opacity: 0;
   transition: opacity 400ms var(--ease-snappy);
   &[data-resident] {

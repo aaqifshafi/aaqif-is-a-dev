@@ -409,11 +409,14 @@ export function PixelResident({ className }: PixelResidentProps) {
       ref={rootRef}
       aria-hidden
       className={cn(
-        "resident pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-x-clip select-none",
+        "resident pointer-events-none absolute inset-x-0 top-0 -bottom-(--below) z-10 overflow-x-clip select-none",
         className,
       )}
     >
-      <div className="relative mx-auto w-full max-w-2xl px-5 sm:px-6">
+      {/* His box is the whole header plus what hangs below its rule. It clips
+          him at the page's edges as he walks on and off, and Safari clips an
+          overflow-x box on both axes, so all of him has to fit inside it. */}
+      <div className="absolute inset-x-0 bottom-(--below) mx-auto max-w-2xl px-5 sm:px-6">
         {/* Right-aligned to the column's text edge. */}
         <div ref={spotRef} className="absolute right-5 bottom-0 sm:right-6">
           <div className="resident-mover relative text-primary">
