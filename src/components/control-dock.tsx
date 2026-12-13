@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { bootDelay } from "@/lib/motion";
 
 const iconButton =
-  "size-9 rounded-full transition-[color,background-color,scale] hover:bg-(--glass-fill-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:size-8";
+  "relative size-9 rounded-full tap-target-y transition-[color,background-color,scale] hover:bg-(--glass-fill-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:pointer-fine:size-8";
 
 /**
  * How long after the palette closes its trigger's tooltip stays quiet (ms):
@@ -67,7 +67,7 @@ export function ControlDock() {
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={8}>
-            <span className="font-technical text-[10px]">Search everything</span>
+            <span className="font-technical">Search everything</span>
             <kbd data-slot="kbd" className="ml-0.5 font-technical text-[10px]">⌘K</kbd>
           </TooltipContent>
         </Tooltip>
@@ -79,7 +79,7 @@ export function ControlDock() {
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={8}>
-            <span className="font-technical text-[10px]">Toggle sound</span>
+            <span className="font-technical">Toggle sound</span>
             <kbd data-slot="kbd" className="ml-0.5 font-technical text-[10px]">M</kbd>
           </TooltipContent>
         </Tooltip>
@@ -90,7 +90,7 @@ export function ControlDock() {
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={8}>
-            <span className="font-technical text-[10px]">Toggle theme</span>
+            <span className="font-technical">Toggle theme</span>
             <kbd data-slot="kbd" className="ml-0.5 font-technical text-[10px]">T</kbd>
           </TooltipContent>
         </Tooltip>

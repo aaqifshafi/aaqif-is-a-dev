@@ -146,7 +146,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
   return (
     <div className={cn("w-full max-w-md", className)}>
       {/* The message, all at once, for assistive tech. */}
-      <h1 className="sr-only">Blog — coming soon</h1>
+      <h1 className="sr-only">Blog: coming soon</h1>
       <p className="sr-only">{OUTPUT.join(" ")}</p>
 
       {/* The window lands once: a short rise and fade, then the terminal takes over. */}
@@ -163,7 +163,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
             <span className="size-2 rounded-full bg-border-strong/40" />
             <span className="size-2 rounded-full bg-border-strong/30" />
           </span>
-          <span className="ml-1 font-technical text-[11px] text-outline">~/blog — zsh</span>
+          <span className="ml-1 font-technical text-[11px] text-outline">~/blog · zsh</span>
         </div>
 
         <div className="space-y-4 p-6 font-technical text-[11px] leading-relaxed text-on-surface-variant sm:p-8">
@@ -201,7 +201,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
               aria-label="Back to home"
               onClick={() => play("page-exit")}
               tabIndex={finished ? 0 : -1}
-              className="group/cd inline-flex items-center gap-1 rounded-sm text-on-surface outline-none transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:scale-[0.97]"
+              className="group/cd relative inline-flex tap-target items-center gap-1 rounded-sm text-on-surface transition-[color,scale,translate] duration-150 ease-snappy hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring active:scale-[0.97]"
             >
               <span aria-hidden>{SECOND_COMMAND.slice(0, shown2)}</span>
               <TerminalCaret state={caretFor(2)} />
@@ -216,7 +216,7 @@ export function BlogTerminal({ className }: BlogTerminalProps) {
             <span
               aria-hidden
               className={cn(
-                "ml-auto hidden items-center gap-1 text-[10px] text-outline transition-opacity duration-200 ease-snappy [@media(pointer:fine)]:inline-flex",
+                "ml-auto hidden items-center gap-1 text-[11px] text-outline transition-opacity duration-200 ease-snappy [@media(pointer:fine)]:inline-flex",
                 finished ? "opacity-100" : "opacity-0",
               )}
             >

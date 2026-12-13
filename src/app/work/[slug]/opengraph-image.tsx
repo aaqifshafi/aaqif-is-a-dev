@@ -3,7 +3,7 @@ import { loadOgFonts, OG } from "@/lib/og-fonts";
 import { work } from "@/lib/portfolio-data";
 
 export const runtime = "nodejs";
-export const alt = "Work — Aaqif Shafi";
+export const alt = "Work · Aaqif Shafi";
 export const size = { width: OG.W, height: OG.H };
 export const contentType = "image/png";
 

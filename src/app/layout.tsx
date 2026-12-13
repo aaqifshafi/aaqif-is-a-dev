@@ -17,10 +17,10 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaqif.is-a.dev"),
-  title: "Aaqif Shafi — Full-Stack Product Engineer",
+  title: "Aaqif Shafi · Full-Stack Product Engineer",
   description: DESCRIPTION,
   openGraph: {
-    title: "Aaqif Shafi — Full-Stack Product Engineer",
+    title: "Aaqif Shafi · Full-Stack Product Engineer",
     description: DESCRIPTION,
     url: "/",
     siteName: "Aaqif Shafi",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aaqif Shafi — Full-Stack Product Engineer",
+    title: "Aaqif Shafi · Full-Stack Product Engineer",
     description: DESCRIPTION,
     creator: "@aaqifshafi",
   },

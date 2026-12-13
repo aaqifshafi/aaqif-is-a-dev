@@ -29,7 +29,7 @@ export const profile = {
   /** Work slugs named in the hero's "Currently building" line, in order. */
   currently: ["people-of-bengaluru", "tapaway"],
   tagline:
-    "I ship products that work — APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir.",
+    "I ship products that work: APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir.",
 } as const;
 
 /** The "Hire me" block in the contact section. */
@@ -46,7 +46,7 @@ export const hire = {
 export const manifest: ManifestItem[] = [
   { sigil: "~", value: "Kashmir, IN" },
   { sigil: "@", value: "aaqifshafi@gmail.com" },
-  { sigil: ">", value: "Fullstack Eng @Designfolio" },
+  { sigil: ">", value: "Full-Stack Eng @Designfolio" },
 ];
 
 export const socialLinks: SocialLink[] = [
@@ -73,7 +73,7 @@ export const work: WorkProject[] = [
     company: "Designfolio",
     role: "Full-Stack Product Engineer",
     type: "Full-time",
-    period: "05.2026 — Now",
+    period: "05.2026 – Now",
     icon: "designfolio",
     video: {
       sources: [
@@ -90,14 +90,14 @@ export const work: WorkProject[] = [
     blurb:
       "Portfolio builder for designers and developers. Built the full jobs board (scraping, Kanban + AI match scoring), mock interview, resume tailor, cover letter generation, the Tiptap case study editor, and dynamic templates.",
     product:
-      "Designfolio is a portfolio builder for designers, developers, and anyone building a career in tech. Write case studies in a rich editor, pick from multiple beautiful templates, and let the AI handle the rest — matching you to jobs, tailoring your resume for each application, prepping you for interviews. Everything is grounded in your actual portfolio, not a generic profile.",
+      "Designfolio is a portfolio builder for designers, developers, and anyone building a career in tech. Write case studies in a rich editor, pick from multiple beautiful templates, and let the AI handle the rest: matching you to jobs, tailoring your resume for each application, prepping you for interviews. Everything is grounded in your actual portfolio, not a generic profile.",
     sections: [
       {
         title: "Jobs Board",
         context:
-          "Built the entire jobs system from zero — ingestion through display through AI-powered ranking. This is the feature I'm most proud of on this product.",
+          "Built the entire jobs system from zero: ingestion through display through AI-powered ranking. This is the feature I'm most proud of on this product.",
         bullets: [
-          "Job scraping and aggregation pipeline — pulls listings from multiple sources into a unified feed",
+          "Job scraping and aggregation pipeline that pulls listings from multiple sources into a unified feed",
           "Kanban board for tracking application stages (Applied → Interview → Offer → Rejected)",
           "AI match scoring: compares job requirements against the user's portfolio, experience, and skills",
           "Match reasons: explains why the user is (or isn't) a strong fit for each role",
@@ -107,7 +107,7 @@ export const work: WorkProject[] = [
       {
         title: "AI-Powered Career Tools",
         context:
-          "Three context-aware AI tools that know the user's full portfolio — not just their resume. The AI reads their actual case studies, experience, and projects before generating anything.",
+          "Three context-aware AI tools that know the user's full portfolio, not just their resume. The AI reads their actual case studies, experience, and projects before generating anything.",
         bullets: [
           "Mock interview: generates role-specific questions, evaluates answers, and gives feedback",
           "Resume tailor: rewrites and optimises the resume for each specific job posting",
@@ -117,7 +117,7 @@ export const work: WorkProject[] = [
       {
         title: "Portfolio Editor & Templates",
         context:
-          "Contributed to the core editing experience — the thing users actually spend their time in.",
+          "Contributed to the core editing experience, the thing users actually spend their time in.",
         bullets: [
           "Tiptap-based case study editor with rich text, embedded media, and image handling",
           "Dynamic field system for structured portfolio sections (role, outcomes, process, etc.)",
@@ -142,7 +142,7 @@ export const work: WorkProject[] = [
     company: "People of Bengaluru",
     role: "Full-Stack Product Engineer",
     type: "Freelance",
-    period: "10.2026 — Now",
+    period: "10.2026 – Now",
     icon: "peopleofbengaluru",
     video: {
       sources: [
@@ -158,12 +158,12 @@ export const work: WorkProject[] = [
     blurb:
       "A stylized 3D Bengaluru you walk through to discover the city's designers and builders. Built the game world, live multiplayer on Cloudflare Durable Objects, in-city chat and connections, invites, applications with Dodo Payments, and the admin.",
     product:
-      "People of Bengaluru is a living game world — a stylized, game-quality 3D Bengaluru where designers and builders exist as characters. Instead of scrolling a feed, you walk the city, approach people, open their profiles, see what they're building, and connect. The city is the interface; the people are the network.",
+      "People of Bengaluru is a living game world: a stylized, game-quality 3D Bengaluru where designers and builders exist as characters. Instead of scrolling a feed, you walk the city, approach people, open their profiles, see what they're building, and connect. The city is the interface; the people are the network.",
     sections: [
       {
         title: "The 3D City",
         context:
-          "Built the world in React Three Fiber — a recognisable but stylized Bengaluru that runs smoothly on phones as well as desktops.",
+          "Built the world in React Three Fiber: a recognisable but stylized Bengaluru that runs smoothly on phones as well as desktops.",
         bullets: [
           "Districts (Koramangala, HSR) with travel between them via portals",
           "Characters with floating nameplates, online dots, and status bubbles",
@@ -187,7 +187,7 @@ export const work: WorkProject[] = [
       {
         title: "Connect, Chat & Missions",
         context:
-          "The social layer — turning discovering someone into actually talking to them, without leaving the city.",
+          "The social layer: turning discovering someone into actually talking to them, without leaving the city.",
         bullets: [
           "Connect flow: intent, optional note, mutual match, and introduction",
           "Chat inside the city, with batched unread-message emails",
@@ -198,7 +198,7 @@ export const work: WorkProject[] = [
       {
         title: "Membership, Invites & Admin",
         context:
-          "The whole path from stranger to member — applying, reviewing, inviting, and signing in.",
+          "The whole path from stranger to member: applying, reviewing, inviting, and signing in.",
         bullets: [
           "One-question application and admin review, with Dodo Payments",
           "Founder invites and member invite codes, tracked in the HUD",
@@ -224,7 +224,7 @@ export const work: WorkProject[] = [
     company: "Tapaway",
     role: "iOS & Full-Stack Engineer",
     type: "Freelance",
-    period: "08.2026 — Now",
+    period: "08.2026 – Now",
     icon: "tapaway",
     video: {
       sources: [
@@ -238,14 +238,14 @@ export const work: WorkProject[] = [
     liveUrl: "https://apps.apple.com/us/app/tapaway-digital-detox/id6801114477",
     liveLabel: "App Store",
     blurb:
-      "iOS app that locks your chosen apps behind a physical NFC tag — tap to lock, tap again to unlock. Built the SwiftUI app, Screen Time and Core NFC integration, schedules and auto re-lock, Supabase sync, and the web store. Live on the App Store.",
+      "iOS app that locks your chosen apps behind a physical NFC tag: tap to lock, tap again to unlock. Built the SwiftUI app, Screen Time and Core NFC integration, schedules and auto re-lock, Supabase sync, and the web store. Live on the App Store.",
     product:
-      "Tapaway is a digital-detox app for iPhone. You pick the apps that distract you, and a physical NFC tag becomes the only way to lock and unlock them — the tag has to leave your hand to get your apps back. It's friction, not security: a deliberate pause between you and the scroll.",
+      "Tapaway is a digital-detox app for iPhone. You pick the apps that distract you, and a physical NFC tag becomes the only way to lock and unlock them. The tag has to leave your hand to get your apps back. It's friction, not security: a deliberate pause between you and the scroll.",
     sections: [
       {
         title: "Lock Engine & Screen Time",
         context:
-          "Built the core of the app — a single engine that owns lock state, so shields, sessions, and haptics never disagree.",
+          "Built the core of the app: a single engine that owns lock state, so shields, sessions, and haptics never disagree.",
         bullets: [
           "FamilyControls + ManagedSettings app shielding with the system app picker",
           "Custom Shield Configuration extension for the locked-app screen",
@@ -277,7 +277,7 @@ export const work: WorkProject[] = [
       {
         title: "Backend, Store & Release",
         context:
-          "Everything around the app — accounts, sync, selling tags, and getting through App Review.",
+          "Everything around the app: accounts, sync, selling tags, and getting through App Review.",
         bullets: [
           "Supabase auth and sync engine for tags, sessions, and profiles",
           "Next.js web store for NFC tags with Dodo Payments checkout and an admin",
@@ -291,9 +291,9 @@ export const work: WorkProject[] = [
   {
     slug: "gistr",
     company: "Gistr Technologies",
-    role: "Fullstack Product Engineer",
+    role: "Full-Stack Product Engineer",
     type: "Full-time",
-    period: "01.2025 — 04.2026",
+    period: "01.2025 – 04.2026",
     icon: "gistr",
     video: {
       sources: [
@@ -309,15 +309,15 @@ export const work: WorkProject[] = [
     blurb:
       "AI knowledge workspace. Shipped multi-format ingestion (PDF, EPUB, DOCX, PPTX, podcasts, web), a credit-based billing system with Dodo Payments, BullMQ job queues, PostHog analytics, and core AI features across the product.",
     product:
-      "Gistr is an AI knowledge workspace — not a chatbot. You add sources (PDFs, podcasts, web pages, EPUB, DOCX, PPTX) and Gistr builds a context-aware thread for each one. Inside each thread: smart questions, AI toolkits, response editing, highlights, notes, and export. The goal is to let you think inside the source, not copy it into a separate tool.",
+      "Gistr is an AI knowledge workspace, not a chatbot. You add sources (PDFs, podcasts, web pages, EPUB, DOCX, PPTX) and Gistr builds a context-aware thread for each one. Inside each thread: smart questions, AI toolkits, response editing, highlights, notes, and export. The goal is to let you think inside the source, not copy it into a separate tool.",
     sections: [
       {
         title: "File Ingestion & Source Processing",
         context:
-          "Each source type has a completely different structure — a podcast is not a PDF. Built separate extraction and chunking paths per format so the AI always gets clean, queryable context.",
+          "Each source type has a completely different structure: a podcast is not a PDF. Built separate extraction and chunking paths per format so the AI always gets clean, queryable context.",
         bullets: [
           "PDF text extraction, page chunking, and OCR support for scanned documents",
-          "EPUB and MOBI parsing — navigating spine, chapters, and metadata",
+          "EPUB and MOBI parsing: navigating spine, chapters, and metadata",
           "DOCX and PPTX content extraction (text, headings, slide content)",
           "Markdown and TXT ingestion with frontmatter awareness",
           "Web page scraping with content cleanup and noise removal",
@@ -327,12 +327,12 @@ export const work: WorkProject[] = [
       {
         title: "Pricing System",
         context:
-          "Designed and built the full billing stack — from the credit engine in the backend to the pricing UI and plan enforcement on the frontend.",
+          "Designed and built the full billing stack, from the credit engine in the backend to the pricing UI and plan enforcement on the frontend.",
         bullets: [
-          "Credit-based billing backend in NestJS — tracks usage, deducts on actions, handles top-ups",
+          "Credit-based billing backend in NestJS that tracks usage, deducts on actions, and handles top-ups",
           "Dodo Payments integration for subscriptions and one-time purchases",
           "Frontend pricing page with plan comparison and upgrade flows",
-          "Plan restriction enforcement — feature gates, usage locks, and upgrade prompts across the product",
+          "Plan restriction enforcement: feature gates, usage locks, and upgrade prompts across the product",
         ],
       },
       {
@@ -348,7 +348,7 @@ export const work: WorkProject[] = [
       {
         title: "Profile & State Management",
         context:
-          "Built the user profile dashboard — the identity layer of the product — with complex editing flows and real-time state.",
+          "Built the user profile dashboard (the identity layer of the product) with complex editing flows and real-time state.",
         bullets: [
           "Profile editor with real-time state management across multiple editable fields",
           "Avatar upload, metadata, timezone, and preference management",
@@ -358,7 +358,7 @@ export const work: WorkProject[] = [
       {
         title: "Core Product Features",
         context:
-          "Contributed to most of the active features inside the knowledge workspace — the things users actually spend their time in.",
+          "Contributed to most of the active features inside the knowledge workspace, the things users actually spend their time in.",
         bullets: [
           "Smart questions and AI toolkits (guided prompts per source type)",
           "Auto-highlight and select-ask (highlight text → ask AI about it)",
@@ -368,7 +368,7 @@ export const work: WorkProject[] = [
           "Language translation for AI responses",
           "YouTube screenshots for video sources",
           "Export as PDF, image, or Markdown",
-          "Source in context — AI always knows which source it is reading",
+          "Source in context: AI always knows which source it is reading",
         ],
       },
     ],
@@ -387,18 +387,18 @@ export const work: WorkProject[] = [
     company: "Payoll Payments LLC",
     role: "Software Engineering Intern",
     type: "Intern",
-    period: "09.2024 — 01.2025",
+    period: "09.2024 – 01.2025",
     icon: "wallet",
     hidden: true,
     blurb:
-      "B2B payment consolidation API. Built full-stack features for the multi-biller platform and contributed to Ared — an AI carbon footprint calculator with a carbon credit marketplace.",
+      "B2B payment consolidation API. Built full-stack features for the multi-biller platform and contributed to Ared, an AI carbon footprint calculator with a carbon credit marketplace.",
     product:
-      "Payoll is a B2B payment service that consolidates multiple billers into a single API — one integration for business clients instead of maintaining separate connections to each biller. I also contributed to Ared, a sister product: an AI-powered carbon footprint calculator with an integrated carbon credit marketplace.",
+      "Payoll is a B2B payment service that consolidates multiple billers into a single API: one integration for business clients instead of maintaining separate connections to each biller. I also contributed to Ared, a sister product: an AI-powered carbon footprint calculator with an integrated carbon credit marketplace.",
     sections: [
       {
         title: "Payoll API",
         context:
-          "Payoll consolidates multiple billers into a single API for business clients — one integration instead of many. Built full-stack features across the platform.",
+          "Payoll consolidates multiple billers into a single API for business clients: one integration instead of many. Built full-stack features across the platform.",
         bullets: [
           "Payment routing and biller integration features for the multi-biller consolidation layer",
           "API endpoints handling multi-biller transaction flows",
@@ -406,7 +406,7 @@ export const work: WorkProject[] = [
         ],
       },
       {
-        title: "Ared — Carbon Footprint Platform",
+        title: "Ared: Carbon Footprint Platform",
         context:
           "Ared is an AI-powered carbon footprint calculator with an integrated carbon credit marketplace. Contributed to both the calculator and the marketplace side.",
         bullets: [

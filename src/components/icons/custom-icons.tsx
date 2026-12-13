@@ -108,12 +108,21 @@ export const PeopleOfBengaluruIcon = ({ className }: IconProps) => (
   </svg>
 );
 
+/**
+ * Shared by the raster brand logos. React preloads every eager `<img>` it
+ * renders, and these small logos sit below the fold, so they were preloaded at
+ * high priority on every page, used or not. Low priority skips the preload;
+ * they still load eagerly, so nothing pops in.
+ */
+const logoImage = { fetchPriority: "low", decoding: "async" } as const;
+
 export const ClaudeIcon = ({ className }: IconProps) => (
   <img
     src="/assets/brandlogos/claude.svg"
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );
 
@@ -123,6 +132,7 @@ export const CursorIcon = ({ className }: IconProps) => (
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );
 
@@ -132,6 +142,7 @@ export const T3CodeIcon = ({ className }: IconProps) => (
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );
 
@@ -141,6 +152,7 @@ export const BunIcon = ({ className }: IconProps) => (
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );
 
@@ -165,6 +177,7 @@ export const ZedIcon = ({ className }: IconProps) => (
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );
 
@@ -174,5 +187,6 @@ export const RexIcon = ({ className }: IconProps) => (
     className={className}
     alt=""
     aria-hidden="true"
+    {...logoImage}
   />
 );

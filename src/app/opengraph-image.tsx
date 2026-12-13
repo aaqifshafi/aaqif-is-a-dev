@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { loadOgFonts, OG } from "@/lib/og-fonts";
 
 export const runtime = "nodejs";
-export const alt = "Aaqif Shafi — Full-Stack Product Engineer";
+export const alt = "Aaqif Shafi · Full-Stack Product Engineer";
 export const size = { width: OG.W, height: OG.H };
 export const contentType = "image/png";
 

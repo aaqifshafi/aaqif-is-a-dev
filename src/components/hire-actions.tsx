@@ -131,7 +131,7 @@ function RowContent({ icon, label, detail, swapped, shortcut }: RowContentProps)
           <span
             aria-hidden={!swapped}
             className={cn(
-              "truncate text-emerald-600 transition-opacity duration-200 ease-snappy [grid-area:1/1] dark:text-emerald-400",
+              "truncate text-emerald-700 transition-opacity duration-200 ease-snappy [grid-area:1/1] dark:text-emerald-400",
               !swapped && "opacity-0",
             )}
           >

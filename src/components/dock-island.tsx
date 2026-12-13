@@ -69,7 +69,7 @@ export function DockIsland({ children, className }: DockIslandProps) {
 
   return (
     <motion.div
-      className={cn("glass relative flex h-11 justify-end overflow-hidden rounded-full md:h-10", className)}
+      className={cn("glass relative flex h-11 justify-end overflow-hidden rounded-full md:pointer-fine:h-10", className)}
       initial={false}
       animate={width === undefined ? undefined : { width }}
       transition={reduce ? { duration: 0 } : island.width}

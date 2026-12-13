@@ -3,10 +3,12 @@
 import {
   createContext,
   Fragment,
+  useCallback,
   useContext,
   useLayoutEffect,
   useMemo,
   useRef,
+  useState,
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
@@ -363,14 +365,18 @@ export type ContributionGraphCalendarProps = Omit<
   }) => ReactNode
 }
 
+/** Which ends of the calendar have weeks scrolled out of view. */
+type CalendarOverflow = "start" | "end" | "both"
+
 export const ContributionGraphCalendar = ({
   title = "Contribution Graph",
   hideMonthLabels = false,
   className,
   children,
+  onScroll,
   ...props
 }: ContributionGraphCalendarProps) => {
-  const { weeks, width, height, blockSize, blockMargin, labels } =
+  const { weeks, width, height, blockSize, blockMargin, fontSize, labels } =
     useContributionGraph()
 
   const monthLabels = useMemo(
@@ -379,17 +385,43 @@ export const ContributionGraphCalendar = ({
   )
 
   // When the year doesn't fit (phones), open on the latest weeks rather than
-  // last December: recent activity is what a visitor came to see.
+  // last December: recent activity is what a visitor came to see. Whichever
+  // end has weeks out of view fades out, so a column or month label cut in
+  // half at the edge doesn't show, and the fade says there's more to scroll.
   const scrollerRef = useRef<HTMLDivElement>(null)
+  const [overflow, setOverflow] = useState<CalendarOverflow>()
+  const measureOverflow = useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const start = el.scrollLeft > 1
+    const end = el.scrollLeft < el.scrollWidth - el.clientWidth - 1
+    setOverflow(start && end ? "both" : start ? "start" : end ? "end" : undefined)
+  }, [])
   useLayoutEffect(() => {
     const el = scrollerRef.current
-    if (el) el.scrollLeft = el.scrollWidth
-  }, [width])
+    if (!el) return
+    el.scrollLeft = el.scrollWidth
+    measureOverflow()
+    const observer = new ResizeObserver(measureOverflow)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [width, measureOverflow])
 
   return (
     <div
       ref={scrollerRef}
-      className={cn("max-w-full overflow-x-auto overflow-y-hidden", className)}
+      data-overflow={overflow}
+      className={cn(
+        "max-w-full overflow-x-auto overflow-y-hidden",
+        "data-[overflow=start]:[mask-image:linear-gradient(to_right,transparent,#000_1.5rem)]",
+        "data-[overflow=end]:[mask-image:linear-gradient(to_left,transparent,#000_1.5rem)]",
+        "data-[overflow=both]:[mask-image:linear-gradient(to_right,transparent,#000_1.5rem,#000_calc(100%-1.5rem),transparent)]",
+        className
+      )}
+      onScroll={(event) => {
+        measureOverflow()
+        onScroll?.(event)
+      }}
       suppressHydrationWarning
       {...props}
     >
@@ -401,10 +433,9 @@ export const ContributionGraphCalendar = ({
       >
         <title>{title}</title>
         {!hideMonthLabels && (
-          <g
-            className="fill-outline"
-            style={{ fontFamily: "var(--font-technical)", fontSize: 10 }}
-          >
+          // The size comes from the graph's fontSize prop, which also sets the
+          // label row height, so the two can't drift apart.
+          <g className="fill-outline font-technical" style={{ fontSize }}>
             {monthLabels.map(({ label, weekIndex }) => (
               <text
                 dominantBaseline="hanging"

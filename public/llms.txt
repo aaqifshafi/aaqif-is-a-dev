@@ -1,4 +1,4 @@
-# Aaqif Shafi — Full-Stack Product Engineer
+# Aaqif Shafi: Full-Stack Product Engineer
 
 > Personal portfolio of Aaqif Shafi, a full-stack product engineer based in Kashmir, India. Building end-to-end products across web, realtime, and iOS: Next.js, Node.js, Swift, and everything in between.
 
@@ -16,16 +16,16 @@ This file follows the llms.txt convention (https://llmstxt.org) to give language
 
 ## Experience
 
-- Designfolio — Full-Stack Product Engineer (May 2026 – Present) — https://designfolio.me
+- Designfolio: Full-Stack Product Engineer (May 2026 – Present), https://designfolio.me
   Portfolio builder for designers and developers. Built the full jobs board (scraping, Kanban, AI match scoring), mock interview, resume tailor, cover letter generation, Tiptap case study editor, and dynamic templates. Next.js, Express.js, JavaScript, MongoDB, Vertex AI, Razorpay, Vercel, AWS.
 
-- People of Bengaluru — Full-Stack Product Engineer (Oct 2026 – Present) — https://peopleofbengaluru.com
+- People of Bengaluru: Full-Stack Product Engineer (Oct 2026 – Present), https://peopleofbengaluru.com
   A stylized 3D Bengaluru you walk through to discover the city's designers and builders. Built the game world in React Three Fiber, live multiplayer on Cloudflare Workers + Durable Objects with Cloudflare Rate Limiting, in-city chat and connections, invites, applications with Dodo Payments, sign-in, and the admin. Next.js, TypeScript, Supabase, Resend.
 
-- Tapaway — iOS & Full-Stack Engineer (Aug 2026 – Present) — https://apps.apple.com/us/app/tapaway-digital-detox/id6801114477
-  iOS digital-detox app that locks chosen apps behind a physical NFC tag — tap to lock, tap again to unlock. Built the SwiftUI app, Screen Time (FamilyControls, ManagedSettings, DeviceActivity) and Core NFC integration, schedules and auto re-lock, Supabase sync, the Next.js web store with Dodo Payments, and the App Store release. Swift, SwiftUI, SwiftData, Supabase.
+- Tapaway: iOS & Full-Stack Engineer (Aug 2026 – Present), https://apps.apple.com/us/app/tapaway-digital-detox/id6801114477
+  iOS digital-detox app that locks chosen apps behind a physical NFC tag: tap to lock, tap again to unlock. Built the SwiftUI app, Screen Time (FamilyControls, ManagedSettings, DeviceActivity) and Core NFC integration, schedules and auto re-lock, Supabase sync, the Next.js web store with Dodo Payments, and the App Store release. Swift, SwiftUI, SwiftData, Supabase.
 
-- Gistr Technologies — Fullstack Product Engineer (Jan 2025 – Apr 2026) — https://gistr.so
+- Gistr Technologies: Full-Stack Product Engineer (Jan 2025 – Apr 2026), https://gistr.so
   AI knowledge workspace. File ingestion pipelines (PDF, EPUB, DOCX, PPTX, podcasts, web), credit-based billing with Dodo Payments, BullMQ job queues, PostHog analytics, core AI features. NestJS, Next.js, BullMQ, MongoDB.
 
 Each project has a detailed case study at https://aaqif.is-a.dev/work/<slug> (designfolio, people-of-bengaluru, tapaway, gistr).
@@ -42,13 +42,13 @@ Tools: Git, GitHub, Vite, Bun, VS Code
 
 ## Certifications
 
-- Next.js SEO Fundamentals — Vercel (2025)
-- Full Stack Open Source Cohort 1 — 100xDevs, Harkirat Singh (2023)
-- Python with Data Science & Machine Learning — NIELIT (2023)
-- Responsive Web Design — freeCodeCamp (2023)
-- The Complete 2023 Web Development Bootcamp — Udemy (2023)
-- HTML, CSS, and Javascript for Web Developers — Johns Hopkins University (2022)
-- Fundamentals of Digital Marketing — Google Digital Garage (2021)
+- Next.js SEO Fundamentals (Vercel, 2025)
+- Full Stack Open Source Cohort 1 (100xDevs, Harkirat Singh, 2023)
+- Python with Data Science & Machine Learning (NIELIT, 2023)
+- Responsive Web Design (freeCodeCamp, 2023)
+- The Complete 2023 Web Development Bootcamp (Udemy, 2023)
+- HTML, CSS, and Javascript for Web Developers (Johns Hopkins University, 2022)
+- Fundamentals of Digital Marketing (Google Digital Garage, 2021)
 
 ## Sections
 

@@ -432,6 +432,41 @@
 @utility link-underline {
   @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
 }
+
+/* Touch targets are 44px (DESIGN.md §7) even where a control draws smaller.
+   On a coarse pointer an invisible ::before grows the hit area around the
+   control's centre; nothing changes how it looks. The control must be
+   positioned (`relative`, or already `absolute`) and must not draw with
+   ::before itself.
+     tap-target    at least 44 x 44, for a control with room around it
+     tap-target-y  44 tall at its own width, for controls side by side, so a
+                   tap never lands on the neighbour */
+@utility tap-target {
+  @media (pointer: coarse) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      translate: -50% -50%;
+    }
+  }
+}
+@utility tap-target-y {
+  @media (pointer: coarse) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: max(100%, 44px);
+      translate: 0 -50%;
+    }
+  }
+}
+
 /* ===========================================================================
    GRID FRAME — TUNE HERE
 
