@@ -162,14 +162,18 @@ function WorkItem({ project, grid, dateTone }: WorkItemProps) {
                 {project.active && <ActiveBadge />}
               </div>
               {grid ? (
-                <span className="font-technical text-[11px] text-outline">
-                  {project.role} · <span className={cn("whitespace-nowrap", dateTone)}>{project.period}</span>
+                // Role over dates on a phone, so a wrapped line never starts or
+                // ends on the dot; one line from sm.
+                <span className="flex flex-col font-technical text-[11px] text-outline sm:flex-row sm:flex-wrap sm:gap-x-[1ch]">
+                  <span>{project.role}</span>
+                  <span aria-hidden className="hidden sm:inline">·</span>
+                  <span className={cn("whitespace-nowrap", dateTone)}>{project.period}</span>
                 </span>
               ) : (
                 // One line in the list: the role gives way, the dates never do.
                 <span className="flex min-w-0 gap-[1ch] font-technical text-[11px] text-outline">
                   <span className="truncate">{project.role}</span>
-                  <span>·</span>
+                  <span aria-hidden>·</span>
                   <span className={cn("shrink-0 whitespace-nowrap", dateTone)}>{project.period}</span>
                 </span>
               )}

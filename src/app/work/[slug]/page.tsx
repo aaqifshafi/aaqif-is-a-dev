@@ -53,7 +53,7 @@ export default async function WorkDetailPage({
             {/* Back to this project's own card (hidden projects have none: the list's top). */}
             <Link
               href={project.hidden ? "/#work" : `/#work-${project.slug}`}
-              className="inline-flex items-center gap-1.5 font-technical text-[11px] text-outline transition-colors hover:text-primary"
+              className="relative inline-flex tap-target items-center gap-1.5 font-technical text-[11px] text-outline transition-colors hover:text-primary"
             >
               <IconChevronLeft className="size-3.5" />
               Work

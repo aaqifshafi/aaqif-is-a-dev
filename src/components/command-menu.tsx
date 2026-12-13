@@ -148,15 +148,15 @@ export function CommandMenu({ className, onOpenChange }: CommandMenuProps) {
         aria-keyshortcuts="Meta+K Control+K"
         {...sound("tap")}
         className={cn(
-          "flex h-9 cursor-pointer items-center gap-2 rounded-full pr-3.5 pl-3 text-primary transition-[color,background-color,scale] duration-150 ease-snappy hover:bg-(--glass-fill-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:h-8 md:pr-1.5 md:pl-2.5 md:text-on-surface-variant md:hover:text-primary",
+          "relative flex h-9 tap-target-y cursor-pointer items-center gap-2 rounded-full pr-3.5 pl-3 text-primary transition-[color,background-color,scale] duration-150 ease-snappy hover:bg-(--glass-fill-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] md:pointer-fine:h-8 md:pointer-fine:pr-1.5 md:pointer-fine:pl-2.5 md:pointer-fine:text-on-surface-variant md:pointer-fine:hover:text-primary",
           className,
         )}
       >
         <IconSearch aria-hidden className="size-4" />
-        <span aria-hidden className="font-technical text-xs md:text-[11px]">
+        <span aria-hidden className="font-technical text-xs md:pointer-fine:text-[11px]">
           Search
         </span>
-        <span aria-hidden className="ml-2 hidden items-center gap-0.5 md:flex">
+        <span aria-hidden className="ml-2 hidden items-center gap-0.5 md:pointer-fine:flex">
           <kbd className="rounded-sm bg-primary/6 px-1.5 py-0.5 font-technical text-[10px] leading-none text-on-surface-variant">
             {isMac ? "⌘" : "Ctrl"}
           </kbd>

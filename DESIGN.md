@@ -91,9 +91,11 @@ nothing can fall back to a system face.
   The rails are one absolutely-positioned element spanning `<body>`, not a border per block: a
   dashed border restarts its phase on every element, which would stutter at each section seam.
   Being a body child (not `fixed`) keeps their width on the content width, clear of the scrollbar.
-  Rails are gated to `md:` and up, where there is margin to show them, and sit at `z-[45]` — above
-  the dock's sticky rail (`z-40`) so the frame wraps the whole page, below dialogs and tooltips (`z-50`).
-  A `GridBand` is the full-bleed variant: it hatches the margins (`bg-hatch`, gated to `md:` too)
+  Rails show at every width. From `md:` they frame the column in the page's margins; below it the
+  column is full-bleed, so they sit flush on the viewport edges and frame the screen itself. They sit
+  at `z-[45]` — above the dock's sticky rail (`z-40`) so the frame wraps the whole page, below dialogs
+  and tooltips (`z-50`).
+  A `GridBand` is the full-bleed variant: it hatches the margins (`bg-hatch`, gated to `md:`)
   and lets the column read as a clean window cut through them. Its `border-y` rules stay **solid**,
   so horizontal lines read as structure against the dashed vertical guides. Where a rule crosses a
   rail, a 4px **node square** marks the junction at `z-[46]`, one layer above the rails so a passing
@@ -311,7 +313,16 @@ nothing can fall back to a system face.
 ## 7. Responsive
 
 - Mobile-first. Single column throughout. Touch targets ≥44px. The dock is the same capsule at
-  every width (taller buttons below `md`, no ⌘K hint).
+  every width. Touch screens get the taller buttons and no ⌘K hint at any width; the compact dock
+  with the ⌘K hint is for a mouse or trackpad from `md` up (`md:pointer-fine:`), so an iPad gets the
+  phone's dock.
+  - A control that draws smaller than 44px gets the `tap-target` utility (`globals.css`): on a
+    coarse pointer an invisible `::before` grows its hit area to 44 × 44 around its centre, and
+    nothing changes how it looks. Controls side by side (dock buttons, rows of chips) use
+    `tap-target-y`, 44px tall at their own width, so a tap never lands on the neighbour. Rows of
+    chips 8px apart share the gap between them, so there's no dead zone; the upper row's area comes
+    to about 38px. The control must be positioned and must not draw with `::before`. Links inside
+    running text are exempt.
 - **Text fields are 16px wherever they can be tapped.** iOS zooms into anything smaller and doesn't
   zoom back out; never "fix" that with `maximum-scale` or `user-scalable=no`. The ⌘K field is 16px at
   every width. `ui/input` and `ui/textarea` (unused today) step down to 14px from `md`, which an
@@ -341,6 +352,8 @@ nothing can fall back to a system face.
   `Work`, `Certifications`, `Reading`, `Contact` (Hire Me)).
 - `/work/[slug]` → case study (header, media, product, what I built, stack).
 - `/blog` → terminal-window placeholder card (the one place the terminal motif still earns its keep).
+- Any other path → the 404 (`NotFoundSection`): one `SectionShell` whose title is the page's `h1`
+  (`titleAs="h1"`), a line of explanation and a link home.
 - There are no nav links: ⌘K search reaches every section, project, case study and page.
 
 ## 9. Anti-patterns (banned)

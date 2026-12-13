@@ -155,7 +155,7 @@ export function HoverPreview({ items, enabled, frameClassName, className, childr
                   <span className="size-1.5 rounded-full bg-outline-variant" />
                   <span className="size-1.5 rounded-full bg-outline-variant" />
                 </span>
-                <span className="grid min-w-0 flex-1 font-technical text-[10px] text-outline">
+                <span className="grid min-w-0 flex-1 font-technical text-[11px] text-outline">
                   {items.map((item) => (
                     <span
                       key={item.id}

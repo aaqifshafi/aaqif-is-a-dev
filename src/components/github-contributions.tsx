@@ -46,7 +46,7 @@ export function GitHubContributions({
       blockSize={9}
       blockMargin={2}
       blockRadius={2}
-      fontSize={10}
+      fontSize={11}
     >
       <ContributionGraphCalendar className="no-scrollbar w-full">
         {({ activity, dayIndex, weekIndex }) => (
@@ -61,10 +61,7 @@ export function GitHubContributions({
                 />
               </g>
             </TooltipTrigger>
-            <TooltipContent
-              className="font-technical text-[11px]"
-              side="top"
-            >
+            <TooltipContent side="top">
               {activity.count === 0
                 ? `No contributions on ${format(new Date(activity.date), "MMM d, yyyy")}`
                 : `${activity.count} contribution${activity.count > 1 ? "s" : ""} on ${format(new Date(activity.date), "MMM d, yyyy")}`}
@@ -75,9 +72,9 @@ export function GitHubContributions({
 
       <ContributionGraphFooter className="mt-1 items-center">
         <ContributionGraphTotalCount>
-          {({ totalCount, year }) => (
+          {({ totalCount }) => (
             <span className="font-technical text-[11px] text-outline">
-              <RollingNumber value={totalCount} /> contributions in {year} on{" "}
+              <RollingNumber value={totalCount} /> contributions in the last year on{" "}
               <ScrambleLink
                 href={githubProfileUrl}
                 external

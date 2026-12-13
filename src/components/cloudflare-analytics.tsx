@@ -34,6 +34,10 @@ export function CloudflareAnalytics() {
     <Script
       src="https://static.cloudflareinsights.com/beacon.min.js"
       type="module"
+      // A module script is always fetched in CORS mode, but the preload Next
+      // adds for it isn't unless this is set: the two didn't match, so the
+      // browser threw the preload away and downloaded the beacon twice.
+      crossOrigin="anonymous"
       strategy="afterInteractive"
       data-cf-beacon={JSON.stringify({ token: BEACON_TOKEN })}
     />

@@ -29,7 +29,7 @@ export function SiteHeader({ home = false }: SiteHeaderProps) {
       <SkyScene />
       <div className="pointer-events-none sticky top-[calc(env(safe-area-inset-top)+0.75rem)] z-40 h-0">
         <GridColumn className="relative">
-          <div className="pointer-events-auto absolute -top-1 right-5 sm:right-6 md:top-0">
+          <div className="pointer-events-auto absolute -top-1 right-5 sm:right-6 md:pointer-fine:top-0">
             <ControlDock />
           </div>
         </GridColumn>

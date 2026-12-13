@@ -100,7 +100,7 @@ export function WorkVideo({ video, label, priority, className }: WorkVideoProps)
         onClick={toggle}
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
         className={cn(
-          "absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full",
+          "absolute right-3 bottom-3 z-10 flex size-8 tap-target cursor-pointer items-center justify-center rounded-full",
           "border border-border bg-background/80 text-primary backdrop-blur-sm",
           "transition-[opacity,scale,translate] duration-150 ease-snappy active:scale-[0.97]",
           "focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",

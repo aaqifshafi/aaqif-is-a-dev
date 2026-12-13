@@ -32,8 +32,12 @@ export function WorkDetailHeader({ project }: WorkDetailHeaderProps) {
               </ViewTransition>
               {project.active && <ActiveBadge />}
             </div>
-            <span className="font-technical text-[11px] text-outline">
-              {project.role} · {project.period}
+            {/* Role over dates on a phone, where the pair never fits one line (a
+                wrapped line would start or end on the dot); one line from sm. */}
+            <span className="flex flex-col font-technical text-[11px] text-outline sm:flex-row sm:flex-wrap sm:gap-x-[1ch]">
+              <span>{project.role}</span>
+              <span aria-hidden className="hidden sm:inline">·</span>
+              <span className="whitespace-nowrap">{project.period}</span>
             </span>
           </div>
         </div>
@@ -42,7 +46,7 @@ export function WorkDetailHeader({ project }: WorkDetailHeaderProps) {
             <ScrambleLink
               href={project.liveUrl}
               external
-              className="transition-colors hover:text-primary"
+              className="relative tap-target transition-colors hover:text-primary"
             >
               {project.liveLabel ?? project.liveUrl}
             </ScrambleLink>

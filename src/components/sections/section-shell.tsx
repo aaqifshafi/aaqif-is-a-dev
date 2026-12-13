@@ -14,9 +14,19 @@ export type SectionShellProps = {
   contentClassName?: string;
   /** A control for the section's content (a layout toggle), set on the right of the title band. */
   action?: ReactNode;
+  /** The title's level: `h1` when the section is the whole page (the 404). */
+  titleAs?: "h1" | "h2";
 };
 
-export function SectionShell({ id, kicker, title, children, contentClassName, action }: SectionShellProps) {
+export function SectionShell({
+  id,
+  kicker,
+  title,
+  children,
+  contentClassName,
+  action,
+  titleAs: Title = "h2",
+}: SectionShellProps) {
   return (
     // tabIndex -1 lets the ⌘K menu move focus here after jumping, so keyboard
     // and screen-reader users land in the section, not just scroll past it.
@@ -27,7 +37,7 @@ export function SectionShell({ id, kicker, title, children, contentClassName, ac
             <span aria-hidden className="font-technical text-[11px] uppercase tracking-widest text-outline">
               {"// "}{kicker}
             </span>
-            <h2 id={`${id}-title`} className="font-pixel text-xl text-primary sm:text-2xl">{title}</h2>
+            <Title id={`${id}-title`} className="font-pixel text-xl text-primary sm:text-2xl">{title}</Title>
           </div>
           {action}
         </Reveal>

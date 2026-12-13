@@ -24,7 +24,7 @@ export function SiteFooter() {
 
       {/* Inspired by */}
       <GridColumn className="overflow-hidden pt-8 pb-2">
-        <div className="flex flex-wrap items-baseline gap-x-0 gap-y-0.5 font-technical text-[11px] leading-relaxed text-outline/50">
+        <div className="flex flex-wrap items-baseline gap-x-0 gap-y-0.5 font-technical text-[11px] leading-relaxed text-outline">
           <span className="mr-1">Inspired by</span>
           {inspirations.map((item, i) => (
             // The slash rides with the link before it, so a wrapped line never starts with one.
@@ -37,7 +37,7 @@ export function SiteFooter() {
                 {item.label}
               </ScrambleLink>
               {i < inspirations.length - 1 && (
-                <span className="mx-1.5 select-none text-outline-variant">/</span>
+                <span aria-hidden className="mx-1.5 select-none text-outline-variant">/</span>
               )}
             </span>
           ))}
@@ -58,11 +58,11 @@ export function SiteFooter() {
       <GridColumn className="flex flex-col items-center justify-between gap-4 border-t border-t-border/40 pt-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] font-technical text-[11px] text-outline sm:flex-row sm:items-center">
         <div className="flex flex-wrap justify-center gap-4">
           {footer.links.map((link) => (
-            <ScrambleLink key={link.label} href={link.href} external className={underline}>
+            <ScrambleLink key={link.label} href={link.href} external className={`${underline} tap-target`}>
               {link.label}
             </ScrambleLink>
           ))}
-          <ScrambleLink href="/llms.txt" external className={underline}>
+          <ScrambleLink href="/llms.txt" external className={`${underline} tap-target`}>
             llms.txt
           </ScrambleLink>
         </div>
