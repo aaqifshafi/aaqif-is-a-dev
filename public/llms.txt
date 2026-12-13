@@ -1,6 +1,6 @@
 # Aaqif Shafi: Full-Stack Product Engineer
 
-> Personal portfolio of Aaqif Shafi, a full-stack product engineer based in Kashmir, India. Building end-to-end products across web, realtime, and iOS: Next.js, Node.js, Swift, and everything in between.
+> Personal portfolio of Aaqif Shafi, a full-stack product engineer based in Kashmir and Bengaluru, India, working remotely with teams anywhere. Building end-to-end products across web, realtime, and iOS: Next.js, Node.js, Swift, and everything in between.
 
 This file follows the llms.txt convention (https://llmstxt.org) to give language models a concise, structured summary of the site.
 
@@ -8,7 +8,7 @@ This file follows the llms.txt convention (https://llmstxt.org) to give language
 
 - Name: Aaqif Shafi (@aaqifshafi)
 - Role: Full-Stack Product Engineer
-- Location: Kashmir, India
+- Location: Kashmir and Bengaluru, India; works remotely with teams anywhere
 - Status: Available for work
 - Contact: aaqifshafi@gmail.com
 - GitHub: https://github.com/aaqifshafi

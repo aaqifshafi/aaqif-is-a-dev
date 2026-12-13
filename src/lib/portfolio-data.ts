@@ -19,7 +19,7 @@ export const profile = {
    * them with the theme). Null until there is one: both themes show `photo`.
    */
   photoLight: null,
-  location: "Kashmir, India",
+  location: "Kashmir ↔ Bengaluru",
   timezone: "Asia/Kolkata",
   available: true,
   email: "aaqifshafi@gmail.com",
@@ -29,7 +29,7 @@ export const profile = {
   /** Work slugs named in the hero's "Currently building" line, in order. */
   currently: ["people-of-bengaluru", "tapaway"],
   tagline:
-    "I ship products that work: APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir.",
+    "I ship products that work: APIs, event-driven pipelines, modern frontends, and everything in between. Building full-stack from Kashmir and Bengaluru, with teams anywhere.",
 } as const;
 
 /** The "Hire me" block in the contact section. */
@@ -44,7 +44,7 @@ export const hire = {
 } as const;
 
 export const manifest: ManifestItem[] = [
-  { sigil: "~", value: "Kashmir, IN" },
+  { sigil: "~", value: "Kashmir ↔ Bengaluru" },
   { sigil: "@", value: "aaqifshafi@gmail.com" },
   { sigil: ">", value: "Full-Stack Eng @Designfolio" },
 ];
