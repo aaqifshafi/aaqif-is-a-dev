@@ -282,7 +282,7 @@ nothing can fall back to a system face.
     <!-- 2026-12-06: "if you are not good at generating images give me the prompt to give GPT or gemini"; on the regrade: "Not nice at all"; on the dot portrait: "For now keep the old image only. This is very bad… I'll give you a new picture later." -->
 - **Hire Me** (`hire-me.tsx` + `hire-actions.tsx`): a one-line lead, what working together looks like
   as a numbered list in the site's `01` index style, then one card: a status line (availability dot,
-  Kashmir and the live time) over two action rows, **Copy email** (`E`) and **Book a call** (`B`).
+  location and the live time) over two action rows, **Copy email** (`E`) and **Book a call** (`B`).
   The keys work from anywhere on the page, like `T` and `M`, and show a keycap only where there's a
   keyboard. Copy lives in `hire` in `portfolio-data.ts`. No pricing, and **no message form**: email
   and a booked call are what people hiring use, and a form adds a backend for nothing.
