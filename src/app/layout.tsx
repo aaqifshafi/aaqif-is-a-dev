@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const DESCRIPTION =
-  "Full-Stack Product Engineer based in Kashmir, India. Building end-to-end products with NestJS, Next.js, and everything in between.";
+  "Full-Stack Product Engineer in Kashmir and Bengaluru, working with teams anywhere. Building end-to-end products with NestJS, Next.js, and everything in between.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aaqif.is-a.dev"),

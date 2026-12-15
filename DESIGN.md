@@ -23,6 +23,13 @@ and the frame does the structural work.
   it, and a section's padding is the only gap between sections.
   Why: too much space reads as unfinished, not calm.
   <!-- 2026-12-06: "It looks like so much space, it doesn't look polished." / earlier: "there is so much padding in this GitHub graph we need to improve that also" -->
+- **A reference is a brief, not a template.** When building from something Aaqif shares (a
+  screenshot, another site), keep its idea and rebuild it from this site's own parts: `SectionShell`,
+  the `//` kicker, the `01` index list, the cards in §4. Add one touch only this site has. Never
+  reproduce a reference's layout, structure or copy.
+  Why: a Hire Me section copied from a reference was sent back, to be made better in the site's own
+  taste and with unique bits.
+  <!-- 2026-12-06: "You have completely copied the hire me section I gave you can you make it better according to out taste unique bits" -->
 
 History: this replaced an earlier dense "Monolith Engine" terminal aesthetic (blueprint grid,
 line-number gutter, `const x = [ … ];` code-bar section framing, sharp 0px corners, two-column
@@ -203,12 +210,25 @@ nothing can fall back to a system face.
     gradients, or leave the area bare. A glow falls off as a gaussian; a long, low tail turns boxy.
   - Never let a tone boundary run straight down a slope: Bayer lines its sparse dots up into
     vertical seams. Slant and wander it (the spur lean in `lightOf`).
-  - **The moon and the sun are a second theme toggle, and show it.** Pointing at the orb brings up
-    its halo (night) or longer rays (day) and a `Lights on` / `Lights off` label with a `T` keycap,
-    after the 140ms hover delay. A first visit plays that cue once by itself (2.5s in, for 4s;
-    `sky-cue-seen` in `localStorage`). A click grows the new theme out of the orb.
+  - **The moon and the sun are a second theme toggle, and show it.** A floating hint
+    (`// lights on` at night, `// lights off` by day; see Floating hints, below) points a pixel arrow
+    at the orb 1.8s after the sky comes into view, and stays. Pointing at the orb also brings up its
+    halo (night) or longer rays (day) after the 140ms hover delay. A click grows the new theme out of
+    the orb.
     Why: nothing showed that the orb switches the theme.
     <!-- 2026-12-06: "we can have something to show moon and sun can turn things into dark and light mode" -->
+    <!-- 2026-12-13: the hover-only "Lights on" label and its once-per-visitor cue (`sky-cue-seen`) were replaced by the floating hint, which never goes away: "The hints should no go away" -->
+- **Floating hints** (`floating-hint.tsx`): anything you can click, drag or hover that doesn't look
+  like a control carries a `FloatingHint`, a `// note` with a pixel arrow pointing at it. Today that
+  is the moon/sun, the name, the santoor strings (the hatched margins of the band under the header)
+  and the resident. The note says what to do (`// hover over my name`, `// drag across the
+  strings`), and the thing reacts visibly the first time it's tried. A hint shows on every visit,
+  however often its thing is used: never hide one after use and never store a "seen" flag. The one
+  exception is the resident's, which fades while the resident has walked off and draws again on
+  return (its `ready` prop). Being in ⌘K alone doesn't make a feature discoverable.
+  Why: otherwise people can't know the thing exists, and one that doesn't react when tried can't be
+  understood.
+  <!-- 2026-12-10: "how will people know there is something like that exists"; 2026-12-12: "Add those floating arrow hints for whatever we can", "I couldn't understand that bunny thing you have added what to do with that that's not moving. I tried everything nothing changed with that."; 2026-12-13: "The hints should no go away" -->
 - **Liquid glass** (`glass` utility + `--glass-*` tokens): translucent fill, backdrop blur+saturate,
   inset edge highlights, a masked gradient rim and a faint sheen. Used for the control dock only.
   - **Frosted, never glossy:** the fill is at least 74% opaque (`--glass-fill`), the backdrop is at
@@ -237,6 +257,15 @@ nothing can fall back to a system face.
     anything inside marked `data-preview-id={slug}` opens it. Never a second kind of hover card.
     Why: the bio's chips had their own hover card, which didn't match Work's window.
     <!-- 2026-12-06: "we are using different hover window in currently building line in the bio. Use the same as we have used in work and other places." -->
+- **One component per job.** When the same action or element appears in more than one place, every
+  instance uses the one existing component, never a lookalike. Copying text goes through `useCopy`
+  (`src/hooks/use-copy.ts`) with a `status`, so the dock island (the control dock's status capsule,
+  `dock-island.tsx`; `announce` in `src/lib/dock-status.ts`) confirms it. Other status changes, like
+  sound on/off, announce there too. Project previews go through `WorkHoverPreview` (above). ESLint
+  allows `navigator.clipboard` only inside `use-copy.ts`.
+  Why: the Hire Me copy button confirmed differently from the header's email pill, and the bio's
+  chips had their own hover card. Both were sent back to match the original.
+  <!-- 2026-12-11: "Copy button from the Hire me section why is that not doing same dynamic island action"; 2026-12-06: "we are using different hover window in currently building line in the bio. Use the same as we have used in work and other places." -->
 - **The profile photo follows the theme** (`avatar-image.tsx`): `profile.photo` is the portrait for
   the dark theme and `profile.photoLight` one made for the paper background. The swap is CSS on the
   `dark` class with both preloaded, so the right photo is there from the first paint and changes
@@ -244,9 +273,16 @@ nothing can fall back to a system face.
   `photoLight` is `null`, both themes show `photo`.
   Why: the dark portrait looked heavy in the light theme.
   <!-- 2026-12-06: "main goal is to switch based on theme cuz current one looks very bad in light mode as it's dark" -->
+  - **Never make a version of the photo yourself:** no regrade, cut-out, filter, halftone, dither or
+    generated portrait. `photoLight` is only ever a photo Aaqif supplies; until then both themes show
+    `photo`. When an image can't be made polished, say so first and hand over a prompt for GPT or
+    Gemini instead.
+    Why: a daylight regrade and a dot portrait made from the photo were both rejected, and Aaqif had
+    asked for a prompt rather than a weak attempt.
+    <!-- 2026-12-06: "if you are not good at generating images give me the prompt to give GPT or gemini"; on the regrade: "Not nice at all"; on the dot portrait: "For now keep the old image only. This is very bad… I'll give you a new picture later." -->
 - **Hire Me** (`hire-me.tsx` + `hire-actions.tsx`): a one-line lead, what working together looks like
   as a numbered list in the site's `01` index style, then one card: a status line (availability dot,
-  Kashmir and the live time) over two action rows, **Copy email** (`E`) and **Book a call** (`B`).
+  location and the live time) over two action rows, **Copy email** (`E`) and **Book a call** (`B`).
   The keys work from anywhere on the page, like `T` and `M`, and show a keycap only where there's a
   keyboard. Copy lives in `hire` in `portfolio-data.ts`. No pricing, and **no message form**: email
   and a booked call are what people hiring use, and a form adds a backend for nothing.
@@ -259,6 +295,13 @@ nothing can fall back to a system face.
   hover-opened floating windows, below, open over ~340ms on request; don't speed them back up); ease-out for
   entrances (`--ease-snappy` = `cubic-bezier(0.23,1,0.32,1)`); exits faster than enters; springs for
   the magnetic/“alive” bits; **never** animate the ⌘K keyboard action; press feedback `active:scale-[0.97]`.
+- **Every animation can be interrupted.** A click, tap, key or hover during an animation takes
+  effect at once, and the motion turns around from where it is. Never make input wait for an
+  animation to finish, and never use keyframes for anything that can be triggered again before it
+  ends (toggles, the dock island, hover states): use transitions or springs, which retarget.
+  Why (inferred, not yet confirmed by Aaqif): a page that ignores you until its motion ends feels
+  slow and broken.
+  <!-- 2026-12-10: "most importantly we need to /interrupt-ui wherever it's possible in the app every where" -->
 - Page-load: a coordinated boot cascade (`bootDelay` in motion.ts) reveals profile → dock →
   status line → bio → contact row. On scroll: gentle `Reveal` (rise+fade+de-blur), tech-pill stagger, heatmap wave. Every
   effect has a reduced-motion path (collapse to instant/opacity; content always visible).
@@ -267,9 +310,9 @@ nothing can fall back to a system face.
   the layers sink at different rates as the page scrolls (`sky-depth`, a scroll-driven animation:
   the moon sets behind the ridges), two star layers twinkle (`sky-twinkle`), clouds drift
   (`sky-drift`), a meteor crosses now and then (`sky-meteor`). Reduced motion: no parallax, and the
-  global rule ends every loop on a still frame. The orb's cue (halo or rays, and its label) fades in
-  over 200ms after the 140ms hover delay and starts leaving the moment the pointer does; touch gets
-  only the first-visit cue.
+  global rule ends every loop on a still frame. The orb's halo or rays fade in over 200ms after the
+  140ms hover delay and start leaving the moment the pointer does. Touch has no hover, so there the
+  orb's floating hint does the job.
 - Theme switch: a circular View Transitions reveal (1s) that grows out of the control that was
   clicked, the dock's toggle or the sky's orb (`setThemeWithTransition(setTheme, next, origin)`
   with `centreOf(element)`); `T` and ⌘K grow it from the centre. Mask size and position animate
@@ -351,6 +394,14 @@ nothing can fall back to a system face.
 - `/` → `PortfolioShell` (`ProfileHeader` + `Workspace`: `TechStack`, `ContributionsHeatmap`,
   `Work`, `Certifications`, `Reading`, `Contact` (Hire Me)).
 - `/work/[slug]` → case study (header, media, product, what I built, stack).
+- **Work cards link out.** A Work card opens the live product in a new tab (`liveUrl`); only a
+  project with no live site opens its `/work/[slug]` case study. Case studies are reached from ⌘K's
+  "Case studies" rows and their own "Work" back link; the view-transition morph between a card and
+  its case study plays only on those routes and on browser back. Keep it this way until Aaqif says
+  the cards should open the case studies.
+  Why: the cards stay as they are in production; opening the case study from a card is "not needed
+  for now".
+  <!-- 2026-12-11: "make sure we keep the click as links for now as it is in prod instead of going to case study page as that's not needed for now" -->
 - `/blog` → terminal-window placeholder card (the one place the terminal motif still earns its keep).
 - Any other path → the 404 (`NotFoundSection`): one `SectionShell` whose title is the page's `h1`
   (`titleAs="h1"`), a line of explanation and a link home.
@@ -361,5 +412,28 @@ nothing can fall back to a system face.
 No emojis. No Inter/serif. No second styling system or font family outside Geist. No gradient display
 text. No nested cards. No over-rounding (cards ≤14px), and no square corners either (`rounded-none`
 only on underline-only fields). No tooltip arrows. No hover sounds. No glossy glass. No reviving the line-number gutter, `const=[]`
-section bars, or the two-column app shell. No em dashes in copy. Keep the accent discipline: blue =
-interactive, emerald = live status, everything else neutral.
+section bars, or the two-column app shell. No em dashes in copy (ESLint enforces it in `src`). Keep
+the accent discipline: blue = interactive, emerald = live status, everything else neutral. No
+section copied from a reference. No floating hint that hides after use. No made-up versions of the
+profile photo. No second component for a job one already does.
+
+## 10. Copy
+
+- **Where Aaqif is based: Kashmir and Bengaluru, working remotely with teams anywhere.** Copy that
+  says where Aaqif is (bio, status line, `llms.txt`, share text, the GitHub README) names both places
+  and the remote work, like the README's `Kashmir ↔ Bengaluru, shipping with teams anywhere`. Never
+  Kashmir alone. The Kashmir sky and its scene are design, not a location claim, and stay.
+  Why: copy shouldn't make it "feel like I am rigid to Kashmir only"; Kashmir is part of the
+  identity, not all of it.
+  <!-- 2026-12-09 (GitHub README): "Kashmir India is fine but somewhere I need to mention that I am often in Bangalore … it shouldn't feel like I am rigid to Kashmir only working remote only. Mention it in a cooler sense. Don't make Kashmir my identity, just a part of it." -->
+- **Stack and skills lists name only tools Aaqif listed or confirmed** (`TechStack`, case-study
+  stacks, `llms.txt`, the README). Never add one to round out a set or to stand in for a missing
+  icon.
+  Why: Three.js was added to the README to fill a gap in an icon set, and Aaqif doesn't know it
+  well enough to list it.
+  <!-- 2026-12-09: "remove 3js? I don't know that completely. That's completely claw generated." -->
+- **Describe a product in its own words.** Before writing a line about one of Aaqif's products
+  (Designfolio, People of Bengaluru, Tapaway, Gistr), read that product's own site or repo copy and
+  reuse its wording. Never describe a product from memory or add details its copy doesn't state.
+  Why: Aaqif asked for the products to be described the way their own copy describes them.
+  <!-- 2026-12-09: "Do you have the repository access? Just see what we are saying, writing in copies." -->
