@@ -8,9 +8,8 @@ import { setThemeWithTransition, type RevealOrigin } from "@/lib/theme";
 
 /**
  * Flip between light and dark with the site's sound and circular reveal.
- * Shared by the dock's toggle, the `T` shortcut and the moon in the header
- * scene; a click passes its control's centre so the new theme grows from
- * there. `isDark` assumes dark until mounted, matching the server render.
+ * Shared by the dock's toggle and the `T` shortcut; a click passes its
+ * control's centre so the new theme grows from there. `isDark` assumes dark until mounted, matching the server render.
  */
 export function useToggleTheme() {
   const { resolvedTheme, setTheme } = useTheme();

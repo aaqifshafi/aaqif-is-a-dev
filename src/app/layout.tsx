@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { CloudflareAnalytics } from "@/components/cloudflare-analytics";
+import { EclipseHeader } from "@/components/eclipse-header";
 import { GridRails } from "@/components/grid-frame";
 import { MotionProvider } from "@/components/motion-provider";
 import { SoundProvider } from "@/components/sound-provider";
@@ -70,6 +71,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="relative flex min-h-dvh flex-col" suppressHydrationWarning>
+        <EclipseHeader />
         <GridRails />
         <SoundProvider />
         <ViewTransitionClicks />
@@ -81,7 +83,9 @@ export default function RootLayout({
         >
           <ThemeColorSync />
           <MotionProvider>
-            <TooltipProvider>{children}</TooltipProvider>
+            <TooltipProvider>
+              {children}
+            </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>
         <CloudflareAnalytics />

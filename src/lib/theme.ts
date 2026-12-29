@@ -4,12 +4,12 @@ export type RevealOrigin = { x: number; y: number };
 export type ThemeName = "light" | "dark";
 
 /** The reveal's final size as a multiple of its reach, sized so it sweeps at the same pace from anywhere. */
-const REVEAL_SPAN = 3.4;
+const REVEAL_SPAN = 4.08;
 
 /**
  * How far through the reveal (a fraction of its time) the circle has covered
- * the far corner. Its solid part is about 0.34 of the mask's size, so it gets
- * there once the mask is 1 / (0.34 × REVEAL_SPAN) ≈ 0.87 of its final size,
+ * the far corner. Its solid part is about 0.28 of the mask's size, so it gets
+ * there once the mask is 1 / (0.28 × REVEAL_SPAN) ≈ 0.87 of its final size,
  * which the `ease` curve reaches 57% of the way in. The rest of the growth
  * happens off screen, so the reveal ends here.
  */
@@ -31,7 +31,7 @@ const other = (theme: ThemeName): ThemeName => (theme === "light" ? "dark" : "li
 /**
  * Wraps a next-themes setTheme call with the View Transitions API so the
  * circle-blur reveal in globals.css fires on every theme change. The new
- * theme grows from `origin` (the moon, the dock's button) or, without one,
+ * theme grows from `origin` (the dock's button) or, without one,
  * from the middle of the screen. Falls back to an instant swap where view
  * transitions aren't supported, and under reduced motion.
  *

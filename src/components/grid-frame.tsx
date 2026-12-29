@@ -33,14 +33,15 @@ export function GridColumn({ children, className }: GridColumnProps) {
  * Below `md:` the column is full-bleed, so the rails land flush on the
  * viewport edges and frame the screen itself.
  *
- * They start where the sky scene ends and fade in and out at both ends, so
- * the frame holds the content without cutting through the illustration.
+ * They come out of the eclipse at the top: two of its glass ribs stand on the
+ * same lines, and as the glass melts away the dashes take over from them. They
+ * fade out at the foot of the page.
  */
 export function GridRails() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute top-(--sky-h) right-0 bottom-0 left-0 z-[45] mx-auto w-full max-w-2xl [mask-image:linear-gradient(to_bottom,transparent,#000_4rem,#000_calc(100%-4rem),transparent)]"
+      className="pointer-events-none absolute inset-x-0 top-[calc(var(--page-top)*0.6)] bottom-0 z-[45] mx-auto w-full max-w-2xl [mask-image:linear-gradient(to_bottom,transparent,#000_calc(var(--page-top)*0.6),#000_calc(100%-4rem),transparent)]"
     >
       <span className="bg-rail absolute inset-y-0 left-0 w-px" />
       <span className="bg-rail absolute inset-y-0 right-0 w-px" />

@@ -45,7 +45,7 @@ function useSearchTip() {
 
 /**
  * The site's only chrome: search, sound and theme in one floating glass
- * capsule. It sits on the profile row under the sky, then holds to the top
+ * capsule. It sits on the profile row, then holds to the top
  * right of the column as the page scrolls (the sticky rail in `SiteHeader`).
  * Search is the navigation: every section, project and page is in ⌘K.
  *

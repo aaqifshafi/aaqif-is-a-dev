@@ -6,7 +6,6 @@ import { CurrentlyBuilding } from "@/components/currently-building";
 import { FloatingHint } from "@/components/floating-hint";
 import { GridColumn } from "@/components/grid-frame";
 import { LiveClock } from "@/components/live-clock";
-import { PixelResident } from "@/components/pixel-resident";
 import { Reveal } from "@/components/reveal";
 import { ScanlineName } from "@/components/scanline-name";
 import { SocialChip } from "@/components/social-chip";
@@ -22,14 +21,14 @@ const STRINGS_ARROW = { from: [0, 0], via: [10, 0], to: [10, 15] } as const sati
 export function ProfileHeader() {
   return (
     <header className="relative">
-      {/* The photo overlaps the sky's bottom edge; the dock floats on its right. */}
+      {/* The photo rises into the eclipse as it melts away; the dock floats on its right. */}
       <GridColumn className="flex flex-col gap-6 pb-14 sm:pb-20">
         <Reveal immediate delay={bootDelay.profile} className="flex flex-col gap-4">
           <AvatarImage
             photo={profile.photo}
             photoLight={profile.photoLight}
             name={profile.name}
-            className="-mt-8 ring-4 ring-background sm:-mt-[2.375rem]"
+            className="-mt-8 sm:-mt-[2.375rem]"
           />
           <div className="flex flex-col gap-0.5">
             <ScanlineName name={profile.name} />
@@ -87,7 +86,6 @@ export function ProfileHeader() {
           <CopyEmail email={profile.email} />
         </Reveal>
       </GridColumn>
-      <PixelResident />
       {/* The next band's hatched margins are santoor strings. Its top rule is
           this header's bottom edge, so the hint hangs off it: the note in the
           left margin above the rule, the arrow curling down onto the strings.
