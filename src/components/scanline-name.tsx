@@ -41,8 +41,8 @@ const onName = (p: number) => Math.min(Math.max(p, 0), 1);
  *   behind; the name is solid above it and hatched below. On leave the rule
  *   fades out while it springs down past the name, so the ink wipes back down.
  * - Touch: scrolling drives it instead (`scanline-scroll` in globals.css). As
- *   the sky scrolls away the rule sweeps down through the name and leaves it
- *   hatched.
+ *   the page starts to scroll the rule sweeps down through the name and
+ *   leaves it hatched.
  * - At rest, and under reduced motion, the name is solid and there's no rule.
  * - Until the pointer first finds it, a floating hint in the left margin
  *   points at the name (fine pointers, wide screens, motion allowed).

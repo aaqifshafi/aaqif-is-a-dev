@@ -10,9 +10,9 @@
 Clean, calm, **single-column** personal portfolio. Modern and tasteful first; personality
 second. The few signatures that carry the "builds software" identity: a **Geist Pixel**
 wordmark/name, small **mono `//` kickers** above section headings, a **single electric-blue
-accent**, an emerald **live-status** color, a ⌘K command menu, a GitHub-style contribution
-graph, and a **dithered Kashmir sky** that opens every page (the Pir Panjal under the moon by
-night, under the sun by day). A **blueprint grid frames** the page: two dashed hairline rails at the content column's
+accent**, an emerald **live-status** color, a ⌘K command menu and a GitHub-style contribution
+graph. Every page opens on the **eclipse**, a ring of light behind fluted glass: silver by night, a
+spectrum by day. A **blueprint grid frames** the page: two dashed hairline rails at the content column's
 edges, solid full-bleed rules between sections, and diagonal hatching in the margins beside
 each section header. This is structure, deliberately — it is what gives a narrow single column an
 architectural read instead of leaving it floating in space. Density stays **low-to-moderate**,
@@ -86,13 +86,15 @@ nothing can fall back to a system face.
 - **No top bar.** The site has few pages, so ⌘K search *is* the navigation (every section, project,
   case study and page is in it). The only chrome is the **control dock** (`control-dock.tsx`): one
   floating glass capsule with Search · sound · theme.
-- **Structure:** `SiteHeader` (`SkyScene`, then the dock's **sticky rail**: a zero-height
-  `sticky` row at `z-40` holding the dock at the column's right edge, so it sits on the profile row
-  under the sky and then holds to the top right as the page scrolls) → `ProfileHeader` (photo
-  overlapping the sky's bottom edge, name, status line, bio, contact row) → stacked sections →
+- **Structure:** `SiteHeader`
+  (the dock's **sticky rail**: a zero-height `sticky` row at `z-40` holding the dock at the column's
+  right edge, so it sits on the profile row and then holds to the top right as the
+  page scrolls) → `ProfileHeader` (photo, name, status line, bio, contact row) → stacked sections →
   `SiteFooter`. Inner pages show a small photo as the home link in place of the profile.
-- **Sky height is a token:** `--sky-h` (9.5rem → 12rem at `sm`) in `globals.css`. The rails start
-  at `--sky-h` so the frame never cuts through the scene. Change it there, never in a component.
+- **The eclipse's height is a token:** `--page-top` (10.5rem → 14rem at `sm`) in `globals.css`, the
+  room the eclipse takes (`EclipseHeader`, rendered once in the layout so moving between pages never
+  restarts it). The profile photo rises 2rem into it, so the dock on the same row lines up with the
+  photo's lower half. Change it there, never in a component.
 - **Grid frame:** every block renders a `GridColumn` (`src/components/grid-frame.tsx`) — a centered
   `max-w-2xl` box — and `GridRails` draws the two **dashed** vertical rails that frame them.
   The rails are one absolutely-positioned element spanning `<body>`, not a border per block: a
@@ -186,49 +188,29 @@ nothing can fall back to a system face.
   <!-- 2026-12-06: "This doesn't feel native at all. We have to make it feel native. And loooks like it still follows legacy design bring it to life make it feel native" -->
 - **Contribution heatmap** is sized to fit the column (9px cells, 2px gaps) and opens scrolled to
   the latest week when it does overflow.
-- **Kashmir sky** (`sky-scene.tsx`, drawn by `src/lib/dither/kashmir-sky.ts`): procedural,
-  seeded, no image assets. Ordered (8×8 Bayer) dithering (`src/lib/dither/bayer.ts`): every layer
-  is a tone map, and a dot is inked where its tone beats the fixed Bayer threshold, so gradients
-  read as clean graduated texture and nothing shimmers when a layer moves. Each dot is a whole
-  number of device pixels (3 on retina, 2 otherwise), upscaled with `image-rendering: pixelated`.
-  Ink is `--primary` and bodies are the page color, so both themes come free; a theme flip
-  repaints before the view-transition snapshot. A layer can also set its ink strength per dot
-  (`alpha` as a `Float32Array` in `bayer.ts`): that is how a crest fades on its shaded side and
-  valley mist sits dimmer than snow.
-  - Night, a stippled nocturne: a crescent moon in a soft glow (a faint line keeps its dark side
-    round), faces turned to the moon lit and their crests bright, crests dimming on the shaded
-    flanks, mist glowing in the valleys, the near ridge a black silhouette with deodars, stars on
-    three layers (two twinkle out of phase), the odd shooting star.
-    <!-- 2026-12-06: "in Dark the mountains etc looks very bad"; then "https://backgrounds.supply/wallpapers/nocturne Try taking inspiration from this" -->
-  - Day, an aquatint: shaded faces washed in and fading into haze, snow caps on the high peaks,
-    inked deodars on the near ridge, the sun as a ring with eight rays (the toggle's icon), and
-    outline clouds drifting across, starting clear of the sun.
-  - **Crests are always full tone**, an unbroken outline (a dot is crest when the dot above or
-    beside it is sky). Dim a crest with per-dot ink, never by lowering its tone.
-    Why: a crest tone under the Bayer threshold breaks the line into dashes.
-  - Avoid flat low tones over large areas: Bayer turns them into an even mesh of dots. Shade with
-    gradients, or leave the area bare. A glow falls off as a gaussian; a long, low tail turns boxy.
-  - Never let a tone boundary run straight down a slope: Bayer lines its sparse dots up into
-    vertical seams. Slant and wander it (the spur lean in `lightOf`).
-  - **The moon and the sun are a second theme toggle, and show it.** A floating hint
-    (`// lights on` at night, `// lights off` by day; see Floating hints, below) points a pixel arrow
-    at the orb 1.8s after the sky comes into view, and stays. Pointing at the orb also brings up its
-    halo (night) or longer rays (day) after the 140ms hover delay. A click grows the new theme out of
-    the orb.
-    Why: nothing showed that the orb switches the theme.
-    <!-- 2026-12-06: "we can have something to show moon and sun can turn things into dark and light mode" -->
-    <!-- 2026-12-13: the hover-only "Lights on" label and its once-per-visitor cue (`sky-cue-seen`) were replaced by the floating hint, which never goes away: "The hints should no go away" -->
+- **The eclipse** (`eclipse-header.tsx`, drawn by `lib/eclipse.ts`): one shader pass, no library, no
+  words on it. **Night:** the moon covers the sun and only its silver rim shows; it draws nothing at
+  rest. **Day:** the glass splits the sunlight into a spectrum, the one colourful thing on the page,
+  and its light travels round the ring every 24s (30fps, only in view). A theme change slides the
+  moon off or on; by day an ink line then opens into the colours. On a mouse the ring leans toward
+  the pointer. **It has no edge:** no rule under it, the ribs thin
+  out away from the ring, and the glass runs on behind the profile and melts into the page. Its ribs
+  divide the column evenly, so two of them turn into the grid rails. Reduced
+  motion: the same pictures, still. Keep each theme its own picture, never an inversion of the other.
+  Why: it is the ring from Aaqif's LinkedIn cover. Every earlier header (Kashmir scenes, dots,
+  Light Rays) was rejected; don't bring one back or add another effect up here.
+  <!-- 2026-12-16: on the hand-built scenes: "I am not happy with the top thing, which we have the Kashmir thing"; the dots: "It sucks a big time"; Dal Lake: "It's worse extremely worsee"; then "Don't make any custom-made solutions. I am done with it." 2026-12-17, on a Backgrounds Supply picture under React Bits' Light Rays: "Don't like it Still clean it up full feel whaat we had on top" (voice; read as: clear away fully what we had on top) -->
+  <!-- 2026-12-30: "now let's redo my portfolio's top section with this" (the LinkedIn eclipse); on a pale disc for the light theme: "light mode looks bad and it should have it's beautiful own atimation"; on the spectrum: "really nice"; on a band closed by a rule: "can we somehow merge it better with the app" -->
 - **Floating hints** (`floating-hint.tsx`): anything you can click, drag or hover that doesn't look
   like a control carries a `FloatingHint`, a `// note` with a pixel arrow pointing at it. Today that
-  is the moon/sun, the name, the santoor strings (the hatched margins of the band under the header)
-  and the resident. The note says what to do (`// hover over my name`, `// drag across the
+  is the name and the santoor strings (the hatched margins of the band under the
+  header). The note says what to do (`// hover over my name`, `// drag across the
   strings`), and the thing reacts visibly the first time it's tried. A hint shows on every visit,
-  however often its thing is used: never hide one after use and never store a "seen" flag. The one
-  exception is the resident's, which fades while the resident has walked off and draws again on
-  return (its `ready` prop). Being in ⌘K alone doesn't make a feature discoverable.
+  however often its thing is used: never hide one after use and never store a "seen" flag. Being in ⌘K alone doesn't make a feature discoverable.
   Why: otherwise people can't know the thing exists, and one that doesn't react when tried can't be
   understood.
   <!-- 2026-12-10: "how will people know there is something like that exists"; 2026-12-12: "Add those floating arrow hints for whatever we can", "I couldn't understand that bunny thing you have added what to do with that that's not moving. I tried everything nothing changed with that."; 2026-12-13: "The hints should no go away" -->
+  <!-- 2026-12-16: the pixel resident (the man with the kangri) and his hint were removed: "I don't like that. [...] Delete that completely." -->
 - **Liquid glass** (`glass` utility + `--glass-*` tokens): translucent fill, backdrop blur+saturate,
   inset edge highlights, a masked gradient rim and a faint sheen. Used for the control dock only.
   - **Frosted, never glossy:** the fill is at least 74% opaque (`--glass-fill`), the backdrop is at
@@ -305,18 +287,11 @@ nothing can fall back to a system face.
 - Page-load: a coordinated boot cascade (`bootDelay` in motion.ts) reveals profile → dock →
   status line → bio → contact row. On scroll: gentle `Reveal` (rise+fade+de-blur), tech-pill stagger, heatmap wave. Every
   effect has a reduced-motion path (collapse to instant/opacity; content always visible).
-- Sky: painted once per size and theme; nothing runs per frame on the main thread. Layers fade in
-  once (700ms) and the ranges settle into place back to front. All motion is CSS on the compositor:
-  the layers sink at different rates as the page scrolls (`sky-depth`, a scroll-driven animation:
-  the moon sets behind the ridges), two star layers twinkle (`sky-twinkle`), clouds drift
-  (`sky-drift`), a meteor crosses now and then (`sky-meteor`). Reduced motion: no parallax, and the
-  global rule ends every loop on a still frame. The orb's halo or rays fade in over 200ms after the
-  140ms hover delay and start leaving the moment the pointer does. Touch has no hover, so there the
-  orb's floating hint does the job.
 - Theme switch: a circular View Transitions reveal (1s) that grows out of the control that was
-  clicked, the dock's toggle or the sky's orb (`setThemeWithTransition(setTheme, next, origin)`
+  clicked, the dock's toggle (`setThemeWithTransition(setTheme, next, origin)`
   with `centreOf(element)`); `T` and ⌘K grow it from the centre. Mask size and position animate
-  together so the circle stays centred on its origin. Reduced motion: instant swap.
+  together so the circle stays centred on its origin, and its soft edge is a gradient, never a blur
+  filter: Safari drops half its frames on one. Reduced motion: instant swap.
 - List ↔ grid morph: every item is the same element in both layouts, so it travels and resizes to
   its new place (Motion `layout`, radius corrected through `style`); headers slide unscaled
   (`layout="position"`); grid-only content fades in late and clears almost at once
@@ -374,7 +349,6 @@ nothing can fall back to a system face.
   `html:has([data-vaul-drawer]) { scroll-behavior: auto }` rule in `globals.css`, or that restore
   glides; an action that moves the page from a sheet runs after it closes (`close(then)` in
   `command-menu.tsx` waits two frames).
-- The sky recomposes on narrow widths (moon and hero peak move in, fewer clouds and bright stars).
 - Grids: Work is one large card per row at every width (its toggle shows a rows glyph, not tiles); Certifications two, then three. No hover preview
   on touch. Work opens in its card view (`ViewModeProvider defaultMode="grid"`); Certifications
   opens as a list.
@@ -389,8 +363,7 @@ nothing can fall back to a system face.
 
 ## 8. Routes
 
-- Every route renders `SiteHeader` + content + `SiteFooter`, so every page opens under the sky,
-  even the sparse ones.
+- Every route renders `SiteHeader` + content + `SiteFooter`.
 - `/` → `PortfolioShell` (`ProfileHeader` + `Workspace`: `TechStack`, `ContributionsHeatmap`,
   `Work`, `Certifications`, `Reading`, `Contact` (Hire Me)).
 - `/work/[slug]` → case study (header, media, product, what I built, stack).
@@ -422,7 +395,7 @@ profile photo. No second component for a job one already does.
 - **Where Aaqif is based: Kashmir and Bengaluru, working remotely with teams anywhere.** Copy that
   says where Aaqif is (bio, status line, `llms.txt`, share text, the GitHub README) names both places
   and the remote work, like the README's `Kashmir ↔ Bengaluru, shipping with teams anywhere`. Never
-  Kashmir alone. The Kashmir sky and its scene are design, not a location claim, and stay.
+  Kashmir alone.
   Why: copy shouldn't make it "feel like I am rigid to Kashmir only"; Kashmir is part of the
   identity, not all of it.
   <!-- 2026-12-09 (GitHub README): "Kashmir India is fine but somewhere I need to mention that I am often in Bangalore … it shouldn't feel like I am rigid to Kashmir only working remote only. Mention it in a cooler sense. Don't make Kashmir my identity, just a part of it." -->

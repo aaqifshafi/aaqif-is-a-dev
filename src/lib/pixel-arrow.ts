@@ -1,7 +1,7 @@
 /**
  * Pixel arrows for the page's hints (`FloatingHint`): a line one dot thick
  * along a quadratic curve, ending in a two-winged head, rasterised to whole
- * dots so it draws crisp at any dot size, like the resident and the sky.
+ * dots so it draws crisp at any dot size.
  *
  * The dots come in drawing order, tail to tip and then the head's wings
  * outward from the tip, so a hint can draw its arrow dot by dot.

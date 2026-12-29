@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const sizes = {
   /** The home link on inner pages. */
   sm: { px: 44, box: "size-11 rounded-xl", mark: "text-base" },
-  /** The profile photo, overlapping the sky. */
+  /** The profile photo. */
   lg: { px: 76, box: "size-16 rounded-2xl sm:size-[4.75rem]", mark: "text-2xl" },
 } as const;
 
